@@ -46,7 +46,8 @@ jobs:
           if [ -f package-lock.json ] || [ -f npm-shrinkwrap.json ]; then
             npm ci
           elif [ -f yarn.lock ]; then
-            yarn install --frozen-lockfile
+            corepack enable
+            yarn install --immutable
           else
             npm install
           fi
