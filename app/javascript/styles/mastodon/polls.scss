@@ -68,10 +68,6 @@
       display: none;
     }
 
-    .autosuggest-input {
-      flex: 1 1 auto;
-    }
-
     input[type='text'] {
       display: block;
       box-sizing: border-box;
@@ -86,7 +82,7 @@
       padding: 8px 12px;
 
       &:focus {
-        border-color: var(--color-text-brand);
+        border-color: var(--color-border-brand);
       }
 
       @media screen and (width <= 600px) {

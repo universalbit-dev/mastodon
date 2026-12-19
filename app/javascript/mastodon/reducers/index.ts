@@ -11,7 +11,6 @@ import announcements from './announcements';
 import { composeReducer } from './compose';
 import { contextsReducer } from './contexts';
 import conversations from './conversations';
-import custom_emojis from './custom_emojis';
 import { dropdownMenuReducer } from './dropdown_menu';
 import filters from './filters';
 import height_cache from './height_cache';
@@ -21,7 +20,6 @@ import { markersReducer } from './markers';
 import media_attachments from './media_attachments';
 import meta from './meta';
 import { modalReducer } from './modal';
-import { navigationReducer } from './navigation';
 import { notificationGroupsReducer } from './notification_groups';
 import { notificationPolicyReducer } from './notification_policy';
 import { notificationRequestsReducer } from './notification_requests';
@@ -31,9 +29,10 @@ import { pollsReducer } from './polls';
 import push_notifications from './push_notifications';
 import { relationshipsReducer } from './relationships';
 import { searchReducer } from './search';
-import server from './server';
+import { serverReducer } from './server';
 import settings from './settings';
 import { sliceReducers } from './slices';
+import { navigationReducer } from './slices/navigation';
 import status_lists from './status_lists';
 import statuses from './statuses';
 import { suggestionsReducer } from './suggestions';
@@ -59,7 +58,7 @@ const reducers = {
   relationships: relationshipsReducer,
   settings,
   push_notifications,
-  server,
+  server: serverReducer,
   contexts: contextsReducer,
   compose: composeReducer,
   search: searchReducer,
@@ -67,7 +66,6 @@ const reducers = {
   notifications,
   notificationGroups: notificationGroupsReducer,
   height_cache,
-  custom_emojis,
   lists: listsReducer,
   followedTags: followedTagsReducer,
   filters,

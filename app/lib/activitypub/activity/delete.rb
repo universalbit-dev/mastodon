@@ -2,11 +2,10 @@
 
 class ActivityPub::Activity::Delete < ActivityPub::Activity
   def perform
-    if @account.uri == object_uri
-      delete_person
-    else
-      delete_object
-    end
+    return delete_person if @account.uri == object_uri
+    return delete_feature_authorization! unless feature_authorization_from_object.nil?
+
+    delete_object
   end
 
   private
@@ -49,7 +48,8 @@ class ActivityPub::Activity::Delete < ActivityPub::Activity
 
     return if @status.nil?
 
-    forwarder.forward! if forwarder.forwardable?
+    forwarder = ActivityPub::Forwarder.new(@account, @options[:forwardable_json], @status) if @options[:forwardable_json].present?
+    forwarder.forward! if forwarder&.forwardable?
     RemoveStatusService.new.call(@status, redraft: false)
 
     true
@@ -59,14 +59,21 @@ class ActivityPub::Activity::Delete < ActivityPub::Activity
     @quote = Quote.find_by(approval_uri: object_uri, quoted_account: @account, state: [:pending, :accepted])
     return if @quote.nil?
 
-    ActivityPub::Forwarder.new(@account, @json, @quote.status).forward! if @quote.status.present?
+    ActivityPub::Forwarder.new(@account, @options[:forwardable_json], @quote.status).forward! if @quote.status.present?
 
     @quote.reject!
 
     DistributionWorker.perform_async(@quote.status_id, { 'update' => true }) if @quote.status.present?
   end
 
-  def forwarder
-    @forwarder ||= ActivityPub::Forwarder.new(@account, @json, @status)
+  def delete_feature_authorization!
+    collection_item = feature_authorization_from_object
+    DeleteCollectionItemService.new.call(collection_item, revoke: true)
+  end
+
+  def feature_authorization_from_object
+    return @collection_item if instance_variable_defined?(:@collection_item)
+
+    @collection_item = CollectionItem.local.find_by(approval_uri: value_or_id(@object), account_id: @account.id)
   end
 end

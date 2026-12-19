@@ -2,19 +2,20 @@ import { useCallback } from 'react';
 
 import { FormattedMessage } from 'react-intl';
 
-import { unblockDomain } from 'mastodon/actions/domain_blocks';
-import { useAppDispatch } from 'mastodon/store';
-
-import { Button } from './button';
+import { unblockDomain } from '@/mastodon/actions/domain_blocks';
+import { Button } from '@/mastodon/components/button';
+import { useAppDispatch } from '@/mastodon/store';
 
 export const Domain: React.FC<{
   domain: string;
-}> = ({ domain }) => {
+  onUnblock?: (domain: string) => void;
+}> = ({ domain, onUnblock }) => {
   const dispatch = useAppDispatch();
 
   const handleDomainUnblock = useCallback(() => {
     dispatch(unblockDomain(domain));
-  }, [dispatch, domain]);
+    onUnblock?.(domain);
+  }, [dispatch, domain, onUnblock]);
 
   return (
     <div className='domain'>
@@ -23,7 +24,7 @@ export const Domain: React.FC<{
       </div>
 
       <div className='domain__buttons'>
-        <Button onClick={handleDomainUnblock}>
+        <Button size='sm' onClick={handleDomainUnblock}>
           <FormattedMessage
             id='account.unblock_domain_short'
             defaultMessage='Unblock'

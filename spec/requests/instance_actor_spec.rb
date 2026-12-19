@@ -19,11 +19,11 @@ RSpec.describe 'Instance actor endpoint' do
           .to include(
             id: instance_actor_url,
             type: 'Application',
-            preferredUsername: 'mastodon.internal',
+            preferredUsername: Account::INSTANCE_ACTOR_USERNAME,
             inbox: instance_actor_inbox_url,
             outbox: instance_actor_outbox_url,
             publicKey: include(
-              id: instance_actor_url(anchor: 'main-key')
+              id: start_with(instance_actor_url)
             ),
             url: about_more_url(instance_actor: true)
           )

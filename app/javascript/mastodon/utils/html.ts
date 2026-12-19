@@ -24,7 +24,7 @@ interface AllowedTag {
 }
 
 type AllowedTagsType = {
-  [Tag in keyof React.ReactHTML]?: AllowedTag;
+  [Tag in keyof React.JSX.IntrinsicElements]?: AllowedTag;
 };
 
 const globalAttributes: Record<string, boolean | string> = htmlConfig.global;
@@ -74,7 +74,7 @@ export function htmlStringToComponents<Arg extends Record<string, unknown>>(
   const wrapper = document.createElement('template');
   wrapper.innerHTML = htmlString;
 
-  const rootChildren: React.ReactNode[] = [];
+  const rootChildren: Awaited<React.ReactNode>[] = [];
   const queue: QueueItem[] = [
     { node: wrapper.content, parent: rootChildren, depth: 0 },
   ];
@@ -88,6 +88,17 @@ export function htmlStringToComponents<Arg extends Record<string, unknown>>(
     extraArgs = {} as Arg,
   } = options;
 
+  const handleText = (node: Node, parent: React.ReactNode[]) => {
+    const text = node.textContent;
+    if (text) {
+      if (onText) {
+        parent.push(onText(text, extraArgs));
+      } else {
+        parent.push(text);
+      }
+    }
+  };
+
   while (queue.length > 0) {
     const item = queue.shift();
     if (!item) {
@@ -95,8 +106,9 @@ export function htmlStringToComponents<Arg extends Record<string, unknown>>(
     }
 
     const { node, parent, depth } = item;
-    // If maxDepth is exceeded, skip processing this node.
+    // If maxDepth is exceeded, just produce the text.
     if (depth > maxDepth) {
+      handleText(node, parent);
       continue;
     }
 
@@ -111,14 +123,7 @@ export function htmlStringToComponents<Arg extends Record<string, unknown>>(
 
       // Text can be added directly if it has any non-whitespace content.
       case Node.TEXT_NODE: {
-        const text = node.textContent;
-        if (text) {
-          if (onText) {
-            parent.push(onText(text, extraArgs));
-          } else {
-            parent.push(text);
-          }
-        }
+        handleText(node, parent);
         break;
       }
 

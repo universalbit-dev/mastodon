@@ -63,6 +63,10 @@ sq:
         prompt_html: "%{client_name} do të donte leje të hyjë në llogarinë tuaj. <strong>Miratojeni këtë kërkesë vetëm nëse e njihni dhe e besoni këtë burim.</strong>"
         review_permissions: Shqyrtoni leje
         title: Lypset autorizim
+      require_reauth:
+        log_out_and_continue: Dilni dhe vazhdoni
+        prompt_html: Tani jeni i futur si <strong>%{handle}</strong>, por që të vazhdohet, duhet të bëni daljen.
+        title: Lypset rimirëfilltësim
       show:
         title: Kopjojeni këtë kod autorizimi dhe ngjiteni te aplikacioni.
     authorized_applications:
@@ -83,7 +87,10 @@ sq:
         access_denied: I zoti i burimit ose shërbyesi i autorizimit e hodhi poshtë kërkesën.
         credential_flow_not_configured: Rrjedha për Kredenciale Fjalëkalimi të të Zotit të Burimit dështoi për shkak se Doorkeeper.configure.resource_owner_from_credentials është i paformësuar.
         invalid_client: Mirëfilltësimi i klientit dështoi për shkak klienti të panjohur, mospërfshirjeje mirëfilltësimi klienti, ose metode të pambuluar mirëfilltësimi.
-        invalid_code_challenge_method: Metoda me kod duhet të jetë e llojit S256, e thjeshta nuk mbulohet.
+        invalid_code_challenge_method:
+          one: code_challenge_method duhet të jetë %{challenge_methods}.
+          other: code_challenge_method duhet të jetë një nga %{challenge_methods}.
+          zero: Shërbyesi i autorizimeve s’mbulon PKCE, ngaqë s’ka vlera code_challenge_method të pranuara.
         invalid_grant: Autorizimi i dhënë është i pavlefshëm, ka skaduar, është shfuqizuar, s’përputhet me URI-n e ridrejtimit të përdorur te kërkesa e autorizimit, ose është emetuar për klient tjetër.
         invalid_redirect_uri: URI e ridrejtimit s’është e vlefshme.
         invalid_request:

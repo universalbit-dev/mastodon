@@ -17,7 +17,6 @@ module Mastodon::CLI
     LONG_DESC
     def rotate(username = nil)
       if options[:all]
-        processed = 0
         delay     = 0
         scope     = Account.local.without_suspended
         progress  = create_progress_bar(scope.count)
@@ -26,14 +25,13 @@ module Mastodon::CLI
           accounts.each do |account|
             rotate_keys_for_account(account, delay)
             progress.increment
-            processed += 1
           end
 
           delay += 5.minutes
         end
 
         progress.finish
-        say("OK, rotated keys for #{processed} accounts", :green)
+        say("OK, rotated keys for #{progress.progress} accounts", :green)
       elsif username.present?
         rotate_keys_for_account(Account.find_local(username))
         say('OK', :green)
@@ -67,7 +65,7 @@ module Mastodon::CLI
       With the --approve option, the account will be approved.
     LONG_DESC
     def create(username)
-      role_id  = nil
+      role_id = nil
 
       if options[:role]
         role = UserRole.find_by(name: options[:role])
@@ -102,7 +100,8 @@ module Mastodon::CLI
       end
 
       account.suspended_at = nil
-      user.account         = account
+      account.requested_deletion_at = nil
+      user.account = account
 
       if user.save
         if options[:confirmed]
@@ -126,6 +125,7 @@ module Mastodon::CLI
     option :enable, type: :boolean
     option :disable, type: :boolean
     option :disable_2fa, type: :boolean
+    option :disable_sign_in_token, type: :boolean
     option :approve, type: :boolean
     option :reset_password, type: :boolean
     desc 'modify USERNAME', 'Modify a user account'
@@ -146,6 +146,16 @@ module Mastodon::CLI
 
       With the --disable-2fa option, the two-factor authentication
       requirement for the user can be removed.
+
+      With the --disable-sign-in-token option, an account that has been
+      inactive for a long time won't have to introduce a security code that
+      has been sent to their email when trying to log in. This option
+      only disables the security code check for a limited amount of time
+      (up to 92 hours)
+
+      With the --enable-sign-in-token option, ensure that the account
+      generates a security code challenge if it has been inactive for too
+      long.
 
       With the --reset-password option, the user's password is replaced by
       a randomly-generated one, printed in the output.
@@ -170,6 +180,8 @@ module Mastodon::CLI
       user.disabled = true if options[:disable]
       user.approved = true if options[:approve]
       user.disable_two_factor! if options[:disable_2fa]
+      user.disable_sign_in_token! if options[:disable_sign_in_token]
+      user.enable_sign_in_token! if options[:enable_sign_in_token]
 
       # Password changes are a little different, as we also need to ensure
       # sessions, subscriptions, and access tokens are revoked after changing:
@@ -215,60 +227,6 @@ module Mastodon::CLI
       say("Deleting user with #{account.statuses_count} statuses, this might take a while...#{dry_run_mode_suffix}")
       DeleteAccountService.new.call(account, reserve_email: false) unless dry_run?
       say("OK#{dry_run_mode_suffix}", :green)
-    end
-
-    option :force, type: :boolean, aliases: [:f], description: 'Override public key check'
-    desc 'merge FROM TO', 'Merge two remote accounts into one'
-    long_desc <<-LONG_DESC
-      Merge two remote accounts specified by their username@domain
-      into one, whereby the TO account is the one being merged into
-      and kept, while the FROM one is removed. It is primarily meant
-      to fix duplicates caused by other servers changing their domain.
-
-      The command by default only works if both accounts have the same
-      public key to prevent mistakes. To override this, use the --force.
-    LONG_DESC
-    def merge(from_acct, to_acct)
-      username, domain = from_acct.split('@')
-      from_account = Account.find_remote(username, domain)
-
-      fail_with_message "No such account (#{from_acct})" if from_account.nil? || from_account.local?
-
-      username, domain = to_acct.split('@')
-      to_account = Account.find_remote(username, domain)
-
-      fail_with_message "No such account (#{to_acct})" if to_account.nil? || to_account.local?
-
-      if from_account.public_key != to_account.public_key && !options[:force]
-        fail_with_message <<~ERROR
-          Accounts don't have the same public key, might not be duplicates!
-          Override with --force
-        ERROR
-      end
-
-      to_account.merge_with!(from_account)
-      from_account.destroy
-
-      say('OK', :green)
-    end
-
-    desc 'fix-duplicates', 'Find duplicate remote accounts and merge them'
-    option :dry_run, type: :boolean
-    long_desc <<-LONG_DESC
-      Merge known remote accounts sharing an ActivityPub actor identifier.
-
-      Such duplicates can occur when a remote server admin misconfigures their
-      domain configuration.
-    LONG_DESC
-    def fix_duplicates
-      Account.remote.duplicate_uris.pluck(:uri).each do |uri|
-        say("Duplicates found for #{uri}")
-        begin
-          ActivityPub::FetchRemoteAccountService.new.call(uri) unless dry_run?
-        rescue => e
-          say("Error processing #{uri}: #{e}", :red)
-        end
-      end
     end
 
     desc 'backup USERNAME', 'Request a backup for a user'
@@ -442,7 +400,6 @@ module Mastodon::CLI
       total    += account.following.reorder(nil).count if options[:follows]
       total    += account.followers.reorder(nil).count if options[:followers]
       progress  = create_progress_bar(total)
-      processed = 0
 
       if options[:follows]
         account.following.reorder(nil).find_each do |target_account|
@@ -451,7 +408,6 @@ module Mastodon::CLI
           progress.log pastel.red("Error processing #{target_account.id}: #{e}")
         ensure
           progress.increment
-          processed += 1
         end
 
         BootstrapTimelineWorker.perform_async(account.id)
@@ -464,12 +420,11 @@ module Mastodon::CLI
           progress.log pastel.red("Error processing #{target_account.id}: #{e}")
         ensure
           progress.increment
-          processed += 1
         end
       end
 
       progress.finish
-      say("Processed #{processed} relationships", :green, true)
+      say("Processed #{progress.progress} relationships", :green, true)
     end
 
     option :number, type: :numeric, aliases: [:n]
@@ -514,10 +469,6 @@ module Mastodon::CLI
     LONG_DESC
     def prune
       _, deleted = parallelize_with_progress(prunable_accounts) do |account|
-        next if account.bot? || account.group?
-        next if account.suspended?
-        next if account.silenced?
-
         account.destroy unless dry_run?
         1
       end
@@ -582,6 +533,9 @@ module Mastodon::CLI
       Account
         .remote
         .non_automated
+        .without_suspended
+        .without_silenced
+        .where.not(actor_type: 'Group')
         .where.not(referencing_account(Mention, :account_id))
         .where.not(referencing_account(Favourite, :account_id))
         .where.not(referencing_account(Status, :account_id))
@@ -617,10 +571,22 @@ module Mastodon::CLI
     def rotate_keys_for_account(account, delay = 0)
       fail_with_message 'No such account' if account.nil?
 
-      old_key = account.private_key
+      old_key = account.keypair
       new_key = OpenSSL::PKey::RSA.new(2048)
-      account.update(private_key: new_key.to_pem, public_key: new_key.public_key.to_pem)
-      ActivityPub::UpdateDistributionWorker.perform_in(delay, account.id, { 'sign_with' => old_key })
+
+      account.update(public_key: '', keypairs: [account.keypairs.build(local_fragment: '#main-key', type: :rsa, public_key: new_key.public_key.to_pem, private_key: new_key.to_pem)])
+
+      ActivityPub::UpdateDistributionWorker.perform_in(
+        delay,
+        account.id,
+        {
+          'sign_with' => {
+            'private_key' => old_key.private_key,
+            'local_fragment' => old_key.local_fragment,
+            'type' => old_key.type,
+          },
+        }
+      )
     end
   end
 end

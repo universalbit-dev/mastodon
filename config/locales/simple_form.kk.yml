@@ -1,18 +1,11 @@
 ---
 kk:
   simple_form:
-    hints:
-      defaults:
-        setting_display_media_hide_all: Always hide all media
-        setting_display_media_show_all: Always show media marked as sensitive
     labels:
       account:
         fields:
           value: Мазмұн
-      account_warning_preset:
-        text: Алдын ала белгіленген мәтін
       admin_account_action:
-        text: Жеке ескерту
         type: Әрекет
         types:
           disable: Ажырату

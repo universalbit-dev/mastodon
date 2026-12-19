@@ -3,12 +3,16 @@
   extends: [
     'config:recommended',
     'customManagers:dockerfileVersions',
+    'customManagers:githubActionsVersions',
+    'helpers:pinGitHubActionDigests',
     ':labels(dependencies)',
     ':prConcurrentLimitNone', // Remove limit for open PRs at any time.
     ':enableVulnerabilityAlertsWithLabel(security)',
+    ':maintainLockFilesWeekly',
   ],
   rebaseWhen: 'conflicted',
-  minimumReleaseAge: '3', // Wait 3 days after the package has been published before upgrading it
+  minimumReleaseAge: '3 days', // Wait 3 days after the package has been published before upgrading it
+  minimumReleaseAgeBehaviour: 'timestamp-optional',
   // packageRules order is important, they are applied from top to bottom and are merged,
   // meaning the most important ones must be at the bottom, for example grouping rules
   // If we do not want a package to be grouped with others, we need to set its groupName
@@ -17,7 +21,15 @@
   postUpdateOptions: ['yarnDedupeHighest'],
   // The types are now included in recent versions,we ignore them here until we upgrade and remove the dependency
   ignoreDeps: ['@types/emoji-mart'],
+  ignorePresets: ['group:eslintMonorepo'],
   packageRules: [
+    {
+      // Disable lock file maintenance for bundler for now, as we do not yet pin gems to their exact versions
+      matchManagers: ['bundler'],
+      lockFileMaintenance: {
+        enabled: false,
+      },
+    },
     {
       // Require Dependency Dashboard Approval for major version bumps of these node packages
       matchManagers: ['npm'],
@@ -25,9 +37,6 @@
         // react-router: Requires manual upgrade
         'history',
         'react-router-dom',
-
-        // react-spring: Requires manual upgrade when upgrading react
-        '@react-spring/web',
       ],
       matchUpdateTypes: ['major'],
       dependencyDashboardApproval: true,
@@ -46,15 +55,8 @@
     },
     {
       // Update GitHub Actions and Docker images weekly
-      matchManagers: ['github-actions', 'dockerfile', 'docker-compose'],
+      matchManagers: ['dockerfile', 'docker-compose'],
       extends: ['schedule:weekly'],
-    },
-    {
-      // Require Dependency Dashboard Approval for major & minor bumps for the ruby image, this needs to be synced with .ruby-version
-      matchManagers: ['dockerfile'],
-      matchPackageNames: ['moritzheiber/ruby-jemalloc'],
-      matchUpdateTypes: ['minor', 'major'],
-      dependencyDashboardApproval: true,
     },
     {
       // Require Dependency Dashboard Approval for major bumps for the node image, this needs to be synced with .nvmrc
@@ -71,14 +73,6 @@
       dependencyDashboardApproval: true,
     },
     {
-      // Update devDependencies every week, with one grouped PR
-      matchManagers: ['npm'],
-      matchDepTypes: 'devDependencies',
-      matchUpdateTypes: ['patch', 'minor'],
-      groupName: 'devDependencies (non-major)',
-      extends: ['schedule:weekly'],
-    },
-    {
       // Group all eslint-related packages with `eslint` in the same PR
       matchManagers: ['npm'],
       matchPackageNames: [
@@ -92,10 +86,18 @@
       groupName: 'eslint (non-major)',
     },
     {
+      // Group all vitest-related packages with `vitest` in the same PR
+      matchManagers: ['npm'],
+      matchPackageNames: ['vitest', '@vitest/*'],
+      matchUpdateTypes: ['patch', 'minor'],
+      groupName: 'vitest (non-major)',
+    },
+    {
       // Group all Storybook-related packages in the same PR
       matchManagers: ['npm'],
       matchPackageNames: [
         'chromatic',
+        'eslint-plugin-storybook',
         'storybook',
         '@storybook/*',
         'msw',
@@ -112,12 +114,12 @@
         'actions/upload-artifact',
       ],
       matchUpdateTypes: ['major'],
-      groupName: 'artifact actions (major)',
+      groupName: 'artifact actions',
     },
     {
       // Update @types/* packages every week, with one grouped PR
       matchManagers: ['npm'],
-      matchPackageNames: '@types/*',
+      matchPackageNames: ['@types/*'],
       matchUpdateTypes: ['patch', 'minor'],
       groupName: 'DefinitelyTyped types (non-major)',
       extends: ['schedule:weekly'],
@@ -153,11 +155,39 @@
       groupName: 'opentelemetry-ruby (non-major)',
     },
     {
-      // Group Playwright Ruby & JS deps in the same PR, as they need to be in sync
-      matchManagers: ['bundler', 'npm'],
-      matchPackageNames: ['playwright-ruby-client', 'playwright'],
+      // Unified Playwright group across Node and Ruby ecosystems
+      matchManagers: ['npm', 'bundler'],
+      matchPackageNames: ['playwright', 'playwright-ruby-client'],
+      matchUpdateTypes: ['patch', 'minor'],
       groupName: 'Playwright',
     },
+    {
+      // Update devDependencies with one grouped PR
+      matchManagers: ['npm'],
+      matchDepTypes: ['devDependencies'],
+      matchUpdateTypes: ['patch', 'minor'],
+      // Keep these exclusions synchronized with the dedicated groups above
+      matchPackageNames: [
+        '!@eslint/*',
+        '!@vitest/*',
+        '!@storybook/*',
+        '!@types/*',
+        '!@typescript/typescript6',
+        '!chromatic',
+        '!eslint-*',
+        '!eslint',
+        '!vitest',
+        '!globals',
+        '!msw-storybook-addon',
+        '!msw',
+        '!playwright',
+        '!storybook',
+        '!typescript-eslint',
+        '!typescript',
+      ],
+      groupName: 'devDependencies (non-major)',
+    },
+
     // Add labels depending on package manager
     { matchManagers: ['npm', 'nvm'], addLabels: ['javascript'] },
     { matchManagers: ['bundler', 'ruby-version'], addLabels: ['ruby'] },

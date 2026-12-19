@@ -4,9 +4,18 @@ cs:
     about_mastodon_html: 'Sociální síť budoucnosti: žádné reklamy, žádné korporátní sledování, etický design a decentralizace! S Mastodonem vlastníte svoje data!'
     contact_missing: Nenastaveno
     contact_unavailable: Neuvedeno
+    default_thumbnail_description: Dva usmívající se kreslení mastodonti (kteří vypadají jako sloni) si mezi sebou házejí papírové letadélko. Jsou obklopeni jasně modrou oblohou a létajícími planetami se stromy, na kterých jsou další mastodonti.
     hosted_on: Mastodon na doméně %{domain}
     title: O službě
   accounts:
+    api_errors:
+      2fa_required: Váš účet nelze používat bez nastavení dvoufaktorového ověření
+      account_deleted: Váš účet byl smazán
+      account_suspended: Váš účet byl pozastaven
+      login_disabled: Váš účet je momentálně deaktivován
+      memorial: Z vašeho účtu se stal památník
+      pending_approval: Váš účet čeká na schválení moderátorem
+      pending_confirmation: Vašemu účtu chybí potvrzená e-mailová adresa
     errors:
       cannot_be_added_to_collections: Tento účet nelze přidat do kolekcí.
     followers:
@@ -14,7 +23,11 @@ cs:
       many: Sledujících
       one: Sledující
       other: Sledujících
-    following: Sledovaných
+    following:
+      few: Sleduje
+      many: Sleduje
+      one: Sleduje
+      other: Sleduje
     instance_actor_flash: Tento účet je virtuální aktér, který představuje server samotný, nikoliv jednotlivého uživatele. Používá se pro účely federace a neměl by být pozastaven.
     last_active: naposledy aktivní
     link_verified_on: Vlastnictví tohoto odkazu bylo zkontrolováno %{date}
@@ -30,10 +43,19 @@ cs:
     self_follow_error: Sledování vašeho vlastního účtu není povoleno
   admin:
     account_actions:
-      action: Vykonat akci
       already_silenced: Tento účet je již omezený.
       already_suspended: Tento účet již byl pozastaven.
-      title: Vykonat moderátorskou akci pro účet %{acct}
+      notification_title: Notifikace & zpráva uživateli
+      text_box_title: Důsledky této akce
+      title: 'Provést moderační akci na @%{acct}:'
+      types:
+        delete: Smazat příspěvky
+        disable: Zmrazit účet
+        mark_as_sensitive: Označit příspěvky jako citlivé
+        none: Odeslat varování
+        sensitive: Označit účet jako citlivý
+        silence: Omezit účet
+        suspend: Pozastavit účet
     account_moderation_notes:
       create: Zanechat poznámku
       created_msg: Moderátorská poznámka byla úspěšně vytvořena!
@@ -58,27 +80,43 @@ cs:
         label: Změnit roli
         no_role: Žádná role
         title: Změnit roli pro %{username}
+      collections: Kolekce
       confirm: Potvrdit
       confirmed: Potvrzeno
       confirming: Potvrzuji
       custom: Vlastní
       delete: Smazat data
       deleted: Smazáno
+      deletion_irreversible: Data tohoto účtu byla nevratně smazána.
+      deletion_reversible_hint_html: Tento účet čeká na odstranění a jeho data budou plně odstraněna %{date}.
       demote: Degradovat
       destroyed_msg: Data účtu %{username} jsou nyní ve frontě k okamžitému smazání
       disable: Zmrazit
+      disable_sign_in_token: Dočasně zakázat výzvu bezpečnostního kódu
       disable_sign_in_token_auth: Zrušit ověřování e-mailovým tokenem
       disable_two_factor_authentication: Vypnout 2FA
       disabled: Zmrazen
+      discoverable:
+        disabled: Autor si nezvolil, aby byl objevitelný
+        enabled: Autor si zvolil, že chce být objevitelný
+        title: Objevitelný
       display_name: Zobrazované jméno
       domain: Doména
       edit: Upravit
       email: E-mail
       email_status: Stav e-mailu
       enable: Rozmrazit
+      enable_sign_in_token: Povolit výzvu bezpečnostního kódu
       enable_sign_in_token_auth: Povolit ověřování e-mailovým tokenem
+      enable_unconfirmed: Povolit potvrzovací e-mail
       enabled: Povoleno
       enabled_msg: Účet %{username} byl úspěšně rozmrazen
+      follow_recommendations:
+        allowed: Povoleno
+        suppress: Potlačit doporučování ke sledování
+        suppressed: Potlačeno
+        title: Sledovat doporučení
+        unsuppress: Obnovit doporučování ke sledování
       followers: Sledující
       follows: Sledovaní
       header: Záhlaví
@@ -126,6 +164,7 @@ cs:
       push_subscription_expires: Odebírání PuSH vyprší
       redownload: Obnovit profil
       redownloaded_msg: Profil účtu %{username} byl úspěšně obnoven ze zdroje
+      registration_app: Registrační aplikace
       reject: Zamítnout
       rejected_msg: Žádost o registraci uživatele %{username} úspěšně zamítnuta
       remote_suspension_irreversible: Data tohoto účtu byla nevratně smazána.
@@ -165,6 +204,12 @@ cs:
       suspension_irreversible: Data tohoto účtu byla nevratně smazána. Účet můžete obnovit, aby byl použitelný, ale nebudou obnovena žádná jeho dřívější data.
       suspension_reversible_hint_html: Účet byl pozastaven a jeho data budou kompletně smazána %{date}. Do té doby může být tento účet kompletně obnoven do původního stavu. Chcete-li smazat všechna data účtu ihned, můžete tak učinit níže.
       title: Účty
+      trends:
+        allow: Povolit
+        allowed: Povoleno
+        disallow: Zakázat
+        disallowed: Zakázáno
+        title: Trendující příspěvky
       unblock_email: Odblokovat e-mailovou adresu
       unblocked_email_msg: E-mailová adresa %{username} byla úspěšně odblokována
       unconfirmed_email: Nepotvrzený e-mail
@@ -200,8 +245,10 @@ cs:
         create_user_role: Vytvořit roli
         create_username_block: Vytvořit pravidlo pro uživatelská jména
         demote_user: Snížit roli uživatele
+        destroy_account: Smazat data účtu
         destroy_announcement: Odstranit oznámení
         destroy_canonical_email_block: Odblokovat email
+        destroy_collection: Odstranit kolekci
         destroy_custom_emoji: Odstranit vlastní emoji
         destroy_domain_allow: Odstranit povolení domény
         destroy_domain_block: Odstranit blokaci domény
@@ -216,11 +263,11 @@ cs:
         disable_2fa_user: Vypnout 2FA
         disable_custom_emoji: Zakázat vlastní emoji
         disable_relay: Deaktivovat relay
-        disable_sign_in_token_auth_user: Zrušit uživatelovo ověřování e-mailovým tokenem
+        disable_sign_in_token_user: Zakázat autentizaci emailovým tokenem
         disable_user: Deaktivovat uživatele
         enable_custom_emoji: Povolit vlastní emoji
         enable_relay: Aktivovat relay
-        enable_sign_in_token_auth_user: Povolit uživatelovo ověřování e-mailovým tokenem
+        enable_sign_in_token_user: Povolit autentizaci emailovým tokenem
         enable_user: Povolit uživatele
         memorialize_account: Změna na „in memoriam“
         promote_user: Povýšit uživatele
@@ -228,6 +275,7 @@ cs:
         reject_appeal: Zamítnout odvolání
         reject_user: Odmítnout uživatele
         remove_avatar_user: Odstranit avatar
+        remove_header_user: Odebrat záhlaví
         reopen_report: Znovu otevřít hlášení
         resend_user: Znovu odeslat potvrzovací e-mail
         reset_password_user: Obnovit heslo
@@ -241,11 +289,13 @@ cs:
         unsilence_account: Zrušit omezení účtu
         unsuspend_account: Zrušit pozastavení účtu
         update_announcement: Aktualizovat oznámení
+        update_collection: Aktualizovat kolekci
         update_custom_emoji: Aktualizovat vlastní emoji
         update_domain_block: Změnit blokaci domény
         update_ip_block: Aktualizovat pravidlo IP
         update_report: Upravit hlášení
         update_status: Aktualizovat Příspěvek
+        update_tag: Aktualizovat hashtag
         update_user_role: Aktualizovat roli
         update_username_block: Aktualizovat pravidlo pro uživatelská jména
       actions:
@@ -263,19 +313,23 @@ cs:
         create_domain_block_html: Uživatel %{name} zablokoval doménu %{target}
         create_email_domain_block_html: Uživatel %{name} zablokoval e-mailovou doménu %{target}
         create_ip_block_html: Uživatel %{name} vytvořil pravidlo pro IP %{target}
+        create_moderation_subscription_html: "%{name} vytvořil/a moderovaný odběr %{target}"
         create_relay_html: "%{name} vytvořil*a relay %{target}"
         create_unavailable_domain_html: "%{name} zastavil doručování na doménu %{target}"
         create_user_role_html: "%{name} vytvořil %{target} roli"
         create_username_block_html: "%{name} přidali pravidlo pro uživatelská jména obsahující %{target}"
         demote_user_html: Uživatel %{name} degradoval uživatele %{target}
+        destroy_account_html: "%{name} smazal data účtu pro %{target}"
         destroy_announcement_html: Uživatel %{name} odstranil oznámení %{target}
         destroy_canonical_email_block_html: "%{name} odblokoval*a e-mail s hashem %{target}"
+        destroy_collection_html: "%{name} odstranil kolekci od %{target}"
         destroy_custom_emoji_html: "%{name} odstranil emoji %{target}"
         destroy_domain_allow_html: Uživatel %{name} zakázal federaci s doménou %{target}
         destroy_domain_block_html: Uživatel %{name} odblokoval doménu %{target}
         destroy_email_domain_block_html: "%{name} odblokoval*a e-mailovou doménu %{target}"
         destroy_instance_html: Uživatel %{name} odmazal doménu %{target}
         destroy_ip_block_html: Uživatel %{name} odstranil pravidlo pro IP %{target}
+        destroy_moderation_subscription_html: "%{name} smazal moderovaný odběr %{target}"
         destroy_relay_html: "%{name} odstranil*a relay %{target}"
         destroy_status_html: Uživatel %{name} odstranil příspěvek uživatele %{target}
         destroy_unavailable_domain_html: "%{name} obnovil doručování na doménu %{target}"
@@ -284,18 +338,23 @@ cs:
         disable_2fa_user_html: Uživatel %{name} vypnul dvoufázové ověřování pro uživatele %{target}
         disable_custom_emoji_html: Uživatel %{name} zakázal emoji %{target}
         disable_relay_html: "%{name} deaktivoval*a relay %{target}"
-        disable_sign_in_token_auth_user_html: "%{name} deaktivoval*a ověřování e-mailovým tokenem pro %{target}"
+        disable_sign_in_token_user_html: "%{name} deaktivoval/a autentizaci emailovým tokenem pro %{target}"
         disable_user_html: Uživatel %{name} zakázal přihlašování pro uživatele %{target}
         enable_custom_emoji_html: Uživatel %{name} povolil emoji %{target}
         enable_relay_html: "%{name} aktivoval*a relay %{target}"
-        enable_sign_in_token_auth_user_html: "%{name} aktivoval*a ověřování e-mailovým tokenem pro %{target}"
+        enable_sign_in_token_user_html: "%{name} povolil/a autentizaci emailovým tokenem pro %{target}"
         enable_user_html: Uživatel %{name} povolil přihlašování pro uživatele %{target}
+        listable_tag_html: může být doporučován
         memorialize_account_html: Uživatel %{name} změnil účet %{target} na „in memoriam“ stránku
+        not_listable_tag_html: nebude doporučován
+        not_trendable_tag_html: nebude se zobrazovat v trendech
+        not_usable_tag_html: nelze použít
         promote_user_html: Uživatel %{name} povýšil uživatele %{target}
         publish_terms_of_service_html: "%{name} zveřejnil*a aktualizace podmínek služby"
         reject_appeal_html: Uživatel %{name} zamítl odvolání proti rozhodnutí moderátora %{target}
         reject_user_html: "%{name} odmítl registraci od %{target}"
         remove_avatar_user_html: Uživatel %{name} odstranil avatar uživatele %{target}
+        remove_header_user_html: "%{name} odstranil záhlaví %{target}"
         reopen_report_html: Uživatel %{name} znovu otevřel hlášení %{target}
         resend_user_html: "%{name} znovu odeslal*a potvrzovací e-mail pro %{target}"
         reset_password_user_html: Uživatel %{name} obnovil heslo uživatele %{target}
@@ -303,23 +362,35 @@ cs:
         sensitive_account_html: "%{name} označil média účtu %{target} jako citlivá"
         silence_account_html: Uživatel %{name} omezil účet %{target}
         suspend_account_html: Uživatel %{name} pozastavil účet uživatele %{target}
+        trendable_tag_html: může se objevit v trendech
         unassigned_report_html: Uživatel %{name} odebral hlášení %{target}
         unblock_email_account_html: Uživatel %{name} odblokoval e-mailovou adresu %{target}
         unsensitive_account_html: "%{name} zrušil označení médií účtu %{target} jako citlivých"
         unsilence_account_html: Uživatel %{name} zrušil omezení účtu %{target}
         unsuspend_account_html: Uživatel %{name} zrušil pozastavení účtu uživatele %{target}
         update_announcement_html: Uživatel %{name} aktualizoval oznámení %{target}
+        update_collection_html: "%{name} aktualizoval kolekci od %{target}"
         update_custom_emoji_html: Uživatel %{name} aktualizoval emoji %{target}
         update_domain_block_html: "%{name} aktualizoval blokaci domény %{target}"
         update_ip_block_html: "%{name} změnil pravidlo pro IP %{target}"
         update_report_html: "%{name} aktualizoval hlášení %{target}"
         update_status_html: Uživatel %{name} aktualizoval příspěvek uživatele %{target}
+        update_tag_html: "%{name} změnil/a nastavení %{target} na: "
         update_user_role_html: "%{name} změnil %{target} roli"
         update_username_block_html: "%{name} aktualizovali pravidlo pro uživatelská jména obsahující %{target}"
+        usable_tag_html: lze použít;
+      automated_actions:
+        create_domain_allow_html: Automaticky povolená federace s doménou %{target}
+        create_domain_block_html: Automaticky blokovaná doména %{target}
+        destroy_domain_allow_html: Automaticky nepovolená federace s doménou %{target}
+        destroy_domain_block_html: Automaticky odblokovaná doména %{target}
+        update_domain_block_html: Automaticky aktualizovaný doménový blok pro %{target}
       deleted_account: smazaný účet
+      deleted_suggestion: smazaný moderační odběr
       empty: Nebyly nalezeny žádné záznamy.
       filter_by_action: Filtrovat podle akce
       filter_by_user: Filtrovat podle uživatele
+      suggested_by_html: Akce doporučená %{subscription}
       title: Protokol auditu
       unavailable_instance: "(doména není k dispozici)"
     announcements:
@@ -344,6 +415,25 @@ cs:
       unpublish: Skrýt
       unpublished_msg: Zveřejněné oznámení bylo úspěšně skryto!
       updated_msg: Oznámení bylo úspěšně aktualizováno!
+    collections:
+      accounts: Účty
+      back_to_account: Zpět na stránku účtu
+      back_to_report: Zpět na stránku hlášení
+      batch:
+        add_to_report: 'Přidat do hlášení #%{id}'
+        remove_from_report: Odebrat z hlášení
+        report: Hlášení
+      collection_title: Kolekce od %{name}
+      contents: Obsah
+      no_collection_selected: Žádná kolekce nebyla změněna, jelikož nebyla ani žádná vybrána
+      number_of_accounts:
+        few: "%{count} účty"
+        many: "%{count} účtů"
+        one: 1 účet
+        other: "%{count} účtů"
+      open: Otevřít
+      title: Kolekce účtu - @%{name}
+      view_publicly: Zobrazit veřejně
     critical_update_pending: Čeká se na kritickou aktualizaci
     custom_emojis:
       assign_category: Přiřadit kategorii
@@ -426,6 +516,11 @@ cs:
       undo: Zakázat federaci s doménou
     domain_blocks:
       add_new: Přidat novou blokaci domény
+      confirm_downgrade:
+        cancel: Zrušit
+        confirm: Downgrade
+        preamble_html: Chystáte se na downgrade existujícího bloku na <strong>%{domain}</strong> and jeho subdomén.
+        title: Potvrďte downgrade doménového bloku pro %{domain}
       confirm_suspension:
         cancel: Zrušit
         confirm: Pozastavit
@@ -486,9 +581,89 @@ cs:
         title: Blokovat novou e-mailovou doménu
       no_email_domain_block_selected: Žádné blokace e-mailové domény nebyly změněny, protože žádné nebyly vybrány
       not_permitted: Nepovoleno
+      reset: Obnovit
       resolved_dns_records_hint_html: Doménové jméno vede na následující MX domény, které mají nakonec na starost přijímání e-mailů. Blokování MX domény zablokuje registrace z jakékoliv e-mailové adresy, která používá stejnou MX doménu, i když je viditelné doménové jméno jiné. <strong>Dejte si pozor, abyste nezablokovali velké e-mailové poskytovatele.</strong>
       resolved_through_html: Přeložena přes %{domain}
+      search: Hledat
       title: Blokované e-mailové domény
+    email_subscriptions:
+      accounts:
+        account: Účet
+        empty:
+          hint: Žádný účet zatím nemá odběratele.
+          no_lists_yet: Zatím žádné seznamy
+        last_email: Poslední e-mail
+        lead: Účty, které tuto vlastnost povolily a mají sledující, se ukáží níže.
+        show:
+          confirm_disable_feature: Zakázat emailové newslettery pro %{name}? Emailové aktualizace nebudou tomuto účtu zasílány. Uživatel stále bude moci tuto vlastnost ve svém nastavení. Pro úplné odstranění přístupu k této vlastnosti upravte uživatelská práva v Rolích.
+          confirm_remove_subscriber: "%{email} již nebude dostávat emaily od %{name}. Tuto akci nelze vzít zpět."
+          consent: Odběratelé vyjádřili souhlas pouze s přijímáním příspěvků emailem. Nepoužívejte tento seznam k jiným účelům.
+          date: Datum registrace
+          disable_feature: Zakázat vlastnost
+          disabled: Tato funkce byla zakázána a emaily již nejsou na tento seznam zasílány.
+          email: Emailová adresa
+          empty:
+            hint: Nikdo se zatím u tohoto účtu nepřihlásil k odběru.
+            no_subscribers_yet: Zatím žádní odběratelé
+          enable_feature: Povolit funkci
+          no_access_html: Tento účet již nemá oprávnění potřebné k zapnutí funkce. Změňte to v <a href="%{roles_path}">Role</a>.
+          title: "%{name} email newslettery"
+          view_account: Zobrazit účet
+        status: Status
+        subscribers: Odběratelé
+        title: Mailové seznamy
+      additional_footer_texts:
+        show:
+          title: Dodatečný text v zápatí
+      compliance_settings:
+        additional_footer_text:
+          action: Spravovat
+          hint: Volitelný text, který se zobrazí pouze v zápatí newsletter e-mailů
+          title: Dodatečný text v zápatí
+        lead: E-mailové newslettery mohou být považovány za marketingové e-maily v závislosti na jurisdikcích, kde působíte.
+        privacy_policy:
+          action: Spravovat
+          hint: Tyto zásady jsou uvedeny v zápatí každého e-mailu
+          title: Zásady ochrany osobních údajů
+        title: Nastavení souladu s předpisy
+      danger_zone:
+        disable_feature:
+          action: Vypnout
+          hint: Vypnout funkci pro všechny účty
+          title: Vypnout funkci
+        erase_all_data:
+          action: Vymazat data
+          hint: Trvale smaže všechny e-maily ve všech mailových seznamech
+          title: Vymazat všechna data
+        title: Nebezpečná zóna
+      disabled_msg: E-mailové odběry byly úspěšně vypnuty.
+      index:
+        disabled:
+          cannot_be_enabled: Váš poskytovatel technických služeb tuto funkci pro váš server nepovolil.
+          description: Tato funkce umožňuje vybraným účtům přidat si na profil widget, díky kterému mohou návštěvníci bez účtu na Mastodonu odebírat jejich příspěvky e-mailem.
+          get_started: Začít
+        lead: Umožnit návštěvníkům přijímat příspěvky e-mailem z vybraných účtů na tomto serveru.
+        title: Email newslettery
+      purged_msg: Všechna data o odběrech e-mailů se mažou.
+      roles:
+        accounts: Účty
+        edit_role: Upravit roli
+        empty:
+          hint: Nikdo nemá oprávnění k užívání této funkce.
+          no_roles_added: Nebyly přidány žádné role
+        lead: Účty s následujícími rolemi si mohou tuto funkci aktivovat ve svých profilech.
+        manage_roles: Spravovat role
+        role_name: Název role
+        title: Role
+      setups:
+        show:
+          enable_feature: Povolit funkci
+          important_information: Důležité informace
+          list:
+            1_permission_explanation: Když je tato funkce zapnutá, účty s příslušným oprávněním mohou na své profily přidat formulář pro sběr e-mailů.
+            2_feature_explanation: Jakmile se návštěvníci příhlásí na profilové stránce účtu k odběru a potvrdí ho, začnou dostávat e-mailová upozornění pokaždé, když daný účet vytvoří nový veřejný příspěvek.
+            3_privacy_policy_warning: Administrátoři serveru budou mít přístup k PII (e-mailové adresy). Zásady ochrany osobních údajů a Smluvní podmínky pro server musí být tudíž aktualizovány před použitím této funkce.
+            4_cost_warning: Za odesílání e-mailů si váš hosting může účtovat poplatky. Před spuštěním se raději poraďte s podporou hostingu, jelikož tato funkce může razantně zvýšit počet e-mailů odeslaných z vašeho serveru.
     export_domain_allows:
       new:
         title: Importovat povolené domény
@@ -505,6 +680,11 @@ cs:
         title: Importovat blokované domény
       no_file: Nebyl vybrán žádný soubor
     fasp:
+      capabilities:
+        activation_msg: Vlastnost úspěšně povolena.
+        deactivation_msg: Vlastnost úspěšně deaktivována.
+        disable: Deaktivovat
+        enable: Povolit
       debug:
         callbacks:
           created_at: Vytvořeno
@@ -516,6 +696,7 @@ cs:
         active: Aktivní
         base_url: Základní URL
         callback: Callback
+        capabilities: Vlastnosti
         delete: Smazat
         edit: Upravit poskytovatele
         finish_registration: Dokončit registraci
@@ -528,8 +709,6 @@ cs:
           description: Obdrželi jste registraci od FASP. Odmítněte ji, pokud jste ji neiniciovali. Pokud jste ji iniciovali, pečlivě porovnejte jméno a otisk klíče před jejím potvrzením.
           reject: Zamítnout
           title: Potvrdit registraci FASP
-        save: Uložit
-        select_capabilities: Vybrat možnosti
         sign_in: Přihlásit se
         status: Stav
         title: Fediverse Auxiliary Service Providers
@@ -570,6 +749,7 @@ cs:
         comment: Interní poznámka
         description_html: Můžete definovat politiky obsahu, které budou aplikovány na všechny účty z této domény i jakoukoliv z jejích subdomén.
         limited_federation_mode_description_html: Můžete si vybrat, zda povolit federaci s touto doménou.
+        moderation_subscription: Moderační odběry
         policies:
           reject_media: Odmítat média
           reject_reports: Odmítat hlášení
@@ -646,10 +826,51 @@ cs:
         '31556952': 1 rok
         '86400': 1 den
         '94670856': 3 roky
+      format_error: Použijte úplnou IP adresu nebo blok CIDR.
       new:
         title: Vytvořit nové IP pravidlo
       no_ip_block_selected: Nebyla změněna žádná IP pravidla, protože nebylo žádné zaškrtnuto
+      reset: Obnovit
+      search: Hledat
       title: IP pravidla
+    moderation_subscriptions:
+      add_new: Přidat odběr
+      advisory_action: 'Akce: %{action}'
+      advisory_actions:
+        accept: povolit
+        limit: ztišit
+        reject: pozastavit
+      apply_conditions:
+        always: Vždy
+        never: Nikdy
+      delete: Smazat
+      empty: Ještě jste se nepřihlásil/a k žádnému moderačnímu seznamu.
+      last_synced_at: Naposledy synchronizováno v
+      list_action: Typ odběru
+      name: Název
+      new:
+        create: Odebírat
+        title: Nový moderační odběr
+      priority: Priorita
+      tabs:
+        logs: Logy
+        subscriptions: Odběry
+        suggestions: Návrhy
+      title: Moderační odběry
+      type: Typ
+      types:
+        csv_list: Seznam CSV
+      url: URL
+    moderation_subscriptions_logs:
+      title: Logy moderačních odběrů
+    moderation_suggestions:
+      actions:
+        accept: Povolit
+        limit: Omezit
+        reject: Pozastavit
+      apply_accept: Povolit
+      apply_limit: Omezit
+      apply_reject: Pozastavit
     relationships:
       title: Vztahy uživatele %{acct}
     relays:
@@ -659,9 +880,7 @@ cs:
       disable: Zakázat
       disabled: Zakázáno
       enable: Povolit
-      enable_hint: Po zapnutí začne váš server odebírat všechny veřejné příspěvky z tohoto mostu a odesílat na něj své vlastní veřejné příspěvky.
       enabled: Povoleno
-      inbox_url: URL mostu
       pending: Čeká na souhlas mostu
       save_and_enable: Uložit a povolit
       setup: Nastavit připojení k mostu
@@ -681,13 +900,9 @@ cs:
       action_log: Protokol auditu
       action_taken_by: Akci vykonal uživatel
       actions:
-        delete_description_html: Nahlášené příspěvky budou smazány a prohřešek zaznamenán pro pomoc s eskalací v případě budoucích porušení stejným účtem.
+        delete_description_html: Nahlášené příspěvky a/nebo kolekce budou smazány a prohřešek zaznamenán pro pomoc s případnou eskalací v případě budoucích přestupků stejného účtu.
         mark_as_sensitive_description_html: Média v nahlášených příspěvcích budou označena jako citlivá a bude zaznamenán prohřešek pro pomoc s eskalací v případě budoucích porušení stejným účtem.
-        other_description_html: Podívejte se na další možnosti kontroly chování účtu a přizpůsobte komunikaci k nahlášenému účtu.
         resolve_description_html: Nebudou učiněny žádné kroky proti nahlášenému účtu, žádný prohřešek zaznamenán a hlášení bude uzavřeno.
-        silence_description_html: Účet bude viditelný pouze těm, kdo jej již sledují nebo si jej ručně vyhledají, což výrazně omezí jeho dosah. Vždy lze vrátit zpět. Uzavře všechna hlášení proti tomuto účtu.
-        suspend_description_html: Účet a veškerý jeho obsah se znepřístupní a bude nakonec smazán, interakce s ním nebude možná. Lze vrátit zpět do 30 dnů. Uzavře všechna hlášení proti tomuto účtu.
-      actions_description_html: Rozhodněte, který krok učinit pro vyřešení tohoto hlášení. Pokud podniknete kárný krok proti nahlášenému účtu, bude mu zasláno e-mailové oznámení, s výjimkou případu, kdy je zvolena kategorie <strong>Spam</strong>.
       actions_description_remote_html: Rozhodněte, co podniknout pro vyřešení tohoto hlášení. Toto ovlivní pouze to, jak <strong>váš</strong> server komunikuje s tímto vzdáleným účtem, a zpracuje jeho obsah.
       actions_no_posts: Toto hlášení nemá žádné související příspěvky k odstranění
       add_to_report: Přidat do hlášení další
@@ -701,13 +916,14 @@ cs:
       cancel: Zrušit
       category: Kategorie
       category_description_html: Důvod nahlášení tohoto účtu a/nebo obsahu bude uveden v komunikaci s nahlášeným účtem
+      collections: Kolekce (%{count})
       comment:
         none: Žádné
       comment_description_html: 'Pro upřesnění uživatel %{name} napsal:'
       confirm: Potvrdit
       confirm_action: Potvrdit moderátorskou akci vůči @%{acct}
       created_at: Nahlášené
-      delete_and_resolve: Smazat příspěvky
+      delete_and_resolve: Odstranit obsah
       forwarded: Přeposláno
       forwarded_replies_explanation: Toto hlášení je od uživatele z jiného serveru, a je o obsahu z jeho serveru. Byl převeden na vás, protože nahlášený obsah odpovídá jednomu z vašich uživatelů.
       forwarded_to: Přeposláno na %{domain}
@@ -730,12 +946,13 @@ cs:
       report: 'Hlášení #%{id}'
       reported_account: Nahlášený účet
       reported_by: Nahlášeno uživatelem
+      reported_content: Nahlášený obsah
       reported_with_application: Nahlášeno aplikací
       resolved: Vyřešeno
       resolved_msg: Hlášení úspěšně vyřešeno!
       skip_to_actions: Přeskočit k akcím
       status: Stav
-      statuses: Nahlášený obsah
+      statuses: Příspěvky (%{count})
       statuses_description_html: Obsah porušující pravidla bude uveden v komunikaci s nahlášeným účtem
       summary:
         action_preambles:
@@ -772,6 +989,7 @@ cs:
       categories:
         administration: Administrace
         devops: DevOps
+        email: E-mail
         invites: Pozvánky
         moderation: Moderování
         special: Speciální
@@ -790,6 +1008,8 @@ cs:
         administrator_description: Uživatelé s tímto oprávněním obejdou všechna oprávnění
         delete_user_data: Mazat uživatelská data
         delete_user_data_description: Umožňuje uživatelům bezodkladně mazat data jiných uživatelů
+        invite_bypass_approval: Pozvat uživatele bez kontroly
+        invite_bypass_approval_description: Umožňuje lidem pozvaným na server těmito uživateli obejít schválení moderováním
         invite_users: Pozvat uživatele
         invite_users_description: Umožňuje uživatelům zvát na server nové lidi
         manage_announcements: Spravovat oznámení
@@ -800,6 +1020,8 @@ cs:
         manage_blocks_description: Umožňuje uživatelům blokovat poskytovatele e-mailů a IP adresy
         manage_custom_emojis: Spravovat vlastní emoji
         manage_custom_emojis_description: Umožňuje uživatelům spravovat vlastní emoji na serveru
+        manage_email_subscriptions: Spravovat e-mailové odběry
+        manage_email_subscriptions_description: Povolit uživatelům s tímto oprávněním aktivovat funkci email newsletteru pro jejich účet
         manage_federation: Spravovat federaci
         manage_federation_description: Umožňuje uživatelům blokovat nebo povolit federaci s jinými doménami a ovládat doručování
         manage_invites: Spravovat pozvánky
@@ -828,6 +1050,7 @@ cs:
         view_devops_description: Umožňuje uživatelům přístup k ovládacím panelům Sidekiq a pgHero
         view_feeds: Zobrazit živé a tematické kanály
         view_feeds_description: Umožňuje uživatelům přístup k živým a tematickým kanálům bez ohledu na nastavení serveru
+      requires_2fa: Vyžaduje dvoufázové ověření
       title: Role
     rules:
       add_new: Přidat pravidlo
@@ -842,6 +1065,9 @@ cs:
       translation: Překlad
       translations: Překlady
       translations_explanation: Volitelně můžete též přidat překlady pravidel. Výchozí hodnota bude zobrazena, pokud není k dispozici žádná přeložená verze. Vždy se ujistěte, že jakýkoliv překlad je synchronizován s výchozí hodnotou.
+    server_checks:
+      ignore:
+        label: Ignorovat
     settings:
       about:
         manage_rules: Spravovat pravidla serveru
@@ -870,10 +1096,8 @@ cs:
       discovery:
         follow_recommendations: Doporučená sledování
         preamble: Zobrazování zajímavého obsahu je užitečné pro zapojovní nových uživatelů, kteří nemusí na Mastodonu nikoho znát. Kontrolujte, jak fungují různé funkce objevování obsahu na vašem serveru.
-        privacy: Soukromí
         profile_directory: Adresář profilů
         public_timelines: Veřejné časové osy
-        publish_statistics: Zveřejnit statistiku
         title: Objevování
         trends: Trendy
         wrapstodon: Wrapstodon
@@ -881,16 +1105,26 @@ cs:
         all: Všem
         disabled: Nikomu
         users: Přihlášeným místním uživatelům
+      external:
+        privacy: Soukromí
+        publish_statistics: Zveřejnit statistiku
+        title: Externí objevování
       feed_access:
         modes:
           authenticated: Pouze autentifikovaní uživatelé
           disabled: Vyžadovat specifickou uživatelskou roli
           public: Všichni
       landing_page:
+        hints:
+          about_html: Stránka s popisem, kontaktními informacemi, pravidly a dalšími informacemi týkajícími se tohoto serveru.
+          local_feed_html: Aktuální přehled nejnovějších příspěvků od uživatelů tohoto serveru.
+          overview_html: Stránka zobrazující popis serveru vedle nejnovějších lokálních příspěvků uživatelů na tomto serveru.
+          trends_html: Stránka, která zobrazuje, co je teď na tomto serveru populární.
         values:
-          about: O službě
-          local_feed: Místní kanál
-          trends: Trendy
+          about: Informační stránka
+          local_feed: Místní živý kanál
+          overview: Přehled
+          trends: Populární
       registrations:
         moderation_recommandation: Před otevřením registrací všem se ujistěte, že máte vhodný a reaktivní moderační tým!
         preamble: Mějte pod kontrolou, kdo může vytvořit účet na vašem serveru.
@@ -903,24 +1137,28 @@ cs:
         warning_hint: Doporučujeme použít "Schválení požadované pro registraci", pokud si nejste jistí, že váš moderační tým dokáže včas zpracovat spam a škodlivé registrace.
       security:
         authorized_fetch: Vyžadovat autentizaci od federovaných serverů
-        authorized_fetch_hint: Vyžadování ověřování pravosti od federalizovaných serverů umožňuje přísnější prosazování uživatelských i serverních bloků. K tomu však dochází k snížení výkonu, snižení dosah vašich odpovědí a můžou se zavést problémy s kompatibilitou s některými federálními službami. Kromě toho to nebude bránit oddaným uživatelům či robotům v načítání vašich veřejných příspěvků a účtů.
         authorized_fetch_overridden_hint: Momentálně nemůžete změnit toto nastavení, protože je přepsáno proměnnou prostředí.
         federation_authentication: Uplatnění ověřování pravosti federace
       title: Nastavení serveru
     site_uploads:
       delete: Odstranit nahraný soubor
       destroyed_msg: Upload stránky byl úspěšně smazán!
+    skip_to_content: Přeskočit na obsah
     software_updates:
       critical_update: Kritické — aktualizujte, prosím, co nejdříve
       description: Doporučuje se udržovat vaši instalaci Mastodonu aktuální, aby se využily nejnovější opravy a funkce. Kromě toho je někdy velmi důležité včas aktualizovat Mastodon, aby se předešlo bezpečnostním problémům. Z těchto důvodů Mastodon kontroluje aktualizace každých 30 minut a bude vás informovat podle nastavení vašeho e-mailového oznámení.
       documentation_link: Zjistit více
+      nearing_eol: Podpora pro verzi kterou právě používáte skončí %{date}, zvažte prosím aktualizaci.
       release_notes: Poznámky k vydání
+      supported_until: Podpora končí %{date}
       title: Dostupné aktualizace
       type: Typ
       types:
         major: Hlavní vydání
         minor: Menší vydání
         patch: Záplatové vydání — opravy chyb a rychle aplikovatelné změny
+      unsupported_branch: Verze, kterou právě používáte, již není podporována, aktualizujte ji prosím co nejdříve.
+      unsupported_since: Nepodporováno od %{date}
       version: Verze
     statuses:
       account: Autor
@@ -967,50 +1205,6 @@ cs:
       appeal_approved: Podáno odvolání
       appeal_pending: Čekající odvolání
       appeal_rejected: Odvolání zamítnuto
-    system_checks:
-      database_schema_check:
-        message_html: Na spuštění čekají databázové migrace. Nechte je prosím proběhnout pro zajištění očekávaného chování aplikace
-      elasticsearch_analysis_index_mismatch:
-        message_html: Nastavení analyzátoru Elasticsearch indexu je zastaralé. Prosím spusťte <code>tootctl search deploy --only-mapping --only=%{value}</code>
-      elasticsearch_health_red:
-        message_html: Elasticsearch cluster je nezdravý (červený stav), vyhledávací funkce jsou nedostupné
-      elasticsearch_health_yellow:
-        message_html: Elasticsearch cluster je nezdravý (žlutý stav), možná budete chtít prozkoumat důvod
-      elasticsearch_index_mismatch:
-        message_html: Mapování indexu Elasticsearch jsou zastaralá. Prosím spusťte <code>tootctl search deploy --only=%{value}</code>
-      elasticsearch_preset:
-        action: Prohlédnout dokumentaci
-        message_html: Váš Elasticsearch cluster má více než jeden node, ale Mastodon není nakonfigurován pro jejich používání.
-      elasticsearch_preset_single_node:
-        action: Zobrazit dokumentaci
-        message_html: Váš Elasticsearch cluster má pouze jeden uzel, <code>ES_PRESET</code> by měl být nastaven na <code>single_node_cluster</code>.
-      elasticsearch_reset_chewy:
-        message_html: Váš system index v Elasticsearch je kvůli změně nastavení zastaralý. Pro aktualizaci prosím spusťte <code>tootctl search deploy --reset-chewy</code>.
-      elasticsearch_running_check:
-        message_html: Nelze se připojit k Elasticsearch. Prosím zkontrolujte, že běží, nebo vypněte fulltextové vyhledávání
-      elasticsearch_version_check:
-        message_html: 'Nekompatibilní verze Elasticsearch: %{value}'
-        version_comparison: Je spuštěn Elasticsearch %{running_version} místo vyžadovaného %{required_version}
-      rules_check:
-        action: Spravovat pravidla serveru
-        message_html: Nedefinovali jste žádná pravidla serveru.
-      sidekiq_process_check:
-        message_html: Pro %{value} frontu/fronty neběží žádný Sidekiq proces. Zkontrolujte prosím svou Sidekiq konfiguraci
-      software_version_check:
-        action: Zobrazit dostupné aktualizace
-        message_html: K dispozici je aktualizace Mastodonu.
-      software_version_critical_check:
-        action: Zobrazit dostupné aktualizace
-        message_html: K dispozici je kritická aktualizace Mastodonu, prosím aktualizujte co nejrychleji.
-      software_version_patch_check:
-        action: Zobrazit dostupné aktualizace
-        message_html: Je dostupná opravná aktualizace Mastodonu.
-      upload_check_privacy_error:
-        action: Pro více informací se podívejte zde
-        message_html: "<strong>Váš webový server je špatně nakonfigurován. Soukromí vašich uživatelů je ohroženo.</strong>"
-      upload_check_privacy_error_object_storage:
-        action: Pro více informací se podívejte zde
-        message_html: "<strong>Váš object storage je špatně nakonfigurován. Soukromí vašich uživatelů je ohroženo.</strong>"
     tags:
       moderation:
         not_trendable: Netrendovatelné
@@ -1089,7 +1283,6 @@ cs:
           one: Sdílený jedním člověkem za poslední týden
           other: Sdílený %{count} lidmi za poslední týden
         title: Populární odkazy
-        usage_comparison: Za dnešek %{today} sdílení, oproti %{yesterday} včera
       not_allowed_to_trend: Trendování není povoleno
       only_allowed: Jen povolené
       pending_review: Čeká na posouzení
@@ -1136,7 +1329,6 @@ cs:
         trendable: Může se objevovat mezi populárními
         trending_rank: 'Populární #%{rank}'
         usable: Může být používán
-        usage_comparison: Za dnešek %{today} použití, oproti %{yesterday} včera
         used_by_over_week:
           few: Použit %{count} lidmi za poslední týden
           many: Použit %{count} lidmi za poslední týden
@@ -1144,6 +1336,7 @@ cs:
           other: Použit %{count} lidmi za poslední týden
       title: Doporučení & Trendy
       trending: Populární
+    update_available: Je dostupná aktualizace
     username_blocks:
       add_new: Přidat
       block_registrations: Blokovat registrace
@@ -1166,9 +1359,15 @@ cs:
     warning_presets:
       add_new: Přidat nové
       delete: Smazat
-      edit_preset: Upravit předlohu pro varování
-      empty: Zatím jste nedefinovali žádné předlohy varování.
-      title: Předvolby varování
+      dropdown:
+        all_actions: Všechny akce
+        delete: Smazat
+        disable: Zmrazit
+        mark_as_sensitive: Označit jako citlivé
+        none: Varování
+        sensitive: Citlivé
+        silence: Omezit
+        suspend: Pozastavit
     webhooks:
       add_new: Přidat koncový bod
       delete: Smazat
@@ -1195,6 +1394,15 @@ cs:
     auto_close_registrations:
       body: Kvůli nedostatku nedávných aktivit od moderátorů byly registrace na %{instance} automaticky přepnuty na vyžadující manuální kontrolu. aby se zabránilo použití %{instance} jako platformy pro potenciálně škodlivých hráčů. Můžete ji kdykoliv přepnout zpět na otevřené registrace.
       subject: Registrace pro %{instance} byly automaticky přepnuty na vyžadující schválení
+    end_of_support_out_of_support_warning:
+      body: Verze Mastodonu, kterou váš server aktuálně používá, již není podporována. Doporučujeme vám provést aktualizaci co nejdříve!
+      subject: Mastodon %{branch} běžící na %{instance} není nyní podporována!
+    end_of_support_three_months_warning:
+      body: Verze Mastodonu, kterou váš server aktuálně používá, přestane být za 3 měsíce podporována. Možná byste měli zvážit včasnou aktualizaci na novější verzi.
+      subject: Podpora pro Mastodon %{branch} běžící na %{instance} skončí za 3 měsíce.
+    end_of_support_two_weeks_warning:
+      body: Verze Mastodonu, kterou váš server aktuálně používá, přestane být za 2 týdny podporována. Doporučujeme předem přejít na novější verzi.
+      subject: Podpora pro Mastodon %{branch} běžící na %{instance} skončí za 2 týdny.
     new_appeal:
       actions:
         delete_statuses: smazání jeho příspěvků
@@ -1241,7 +1449,6 @@ cs:
     animations_and_accessibility: Animace a přístupnost
     boosting_preferences: Předvolby boostování
     boosting_preferences_info_html: "<strong>Tip:</strong> Bez ohledu na nastavení <kbd>Shift</kbd> + <kbd>Klik</kbd> na ikonu %{icon} Boost okamžitě boostne."
-    discovery: Objevování
     localization:
       body: Mastodon je překládán dobrovolníky.
       guide_link: https://cs.crowdin.com/project/mastodon
@@ -1250,7 +1457,6 @@ cs:
   application_mailer:
     notification_preferences: Změnit předvolby e-mailu
     salutation: "%{name},"
-    settings: 'Změnit předvolby e-mailu: %{link}'
     unsubscribe: Přestat odebírat
     view: 'Zobrazit:'
     view_profile: Zobrazit profil
@@ -1300,6 +1506,7 @@ cs:
     progress:
       confirm: Potvrdit e-mail
       details: Vaše údaje
+      list: Proces registrace
       review: Naše hodnocení
       rules: Přijmout pravidla
     providers:
@@ -1315,6 +1522,7 @@ cs:
       invited_by: 'Můžete se připojit k %{domain} díky pozvánce, kterou jste obdrželi od:'
       preamble: Tohle nastavují a prosazují moderátoři %{domain}.
       preamble_invited: Než budete pokračovat, vezměte prosím v úvahu základní pravidla stanovená moderátory %{domain}.
+      read_more: Zobrazit více
       title: Některá základní pravidla.
       title_invited: Byl/a jsi pozván/a.
     security: Zabezpečení
@@ -1346,7 +1554,7 @@ cs:
     user_privacy_agreement_html: Četl jsem a souhlasím se zásadami <a href="%{privacy_policy_path}" target="_blank">ochrany osobních údajů</a>
   author_attribution:
     example_title: Ukázkový text
-    hint_html: Píšete novinové články nebo blog mimo Mastodon? Kontrolujte, jak Vám bude připisováno autorství, když jsou sdíleny na Mastodonu.
+    hint_html: Píšete zprávy nebo články na blogu mimo Mastodon? Určete, jak budete uveden/a jako autor, když budou sdíleny na Mastodonu.
     instructions: 'Ujistěte se, že tento kód je v HTML vašeho článku:'
     more_from_html: Více od %{name}
     s_blog: Blog %{name}
@@ -1388,7 +1596,6 @@ cs:
   deletes:
     challenge_not_passed: Zadané informace nejsou správné
     confirm_password: Pro ověření vaší identity zadejte své současné heslo
-    confirm_username: Zadáním svého uživatelského jména proces potvrdíte
     proceed: Odstranit účet
     success_msg: Váš účet byl úspěšně odstraněn
     warning:
@@ -1433,9 +1640,46 @@ cs:
       your_appeal_pending: Podali jste odvolání
       your_appeal_rejected: Vaše odvolání bylo zamítnuto
   edit_profile:
-    basic_information: Základní informace
-    hint_html: "<strong>Nastavte si, co lidé uvidí na vašem veřejném profilu a vedle vašich příspěvků.</strong> Ostatní lidé vás budou spíše sledovat a komunikovat s vámi, když budete mít vyplněný profil a profilový obrázek."
-    other: Další
+    privacy_redesign_body: Možnost zobrazit sledované a sledující je nyní možno nastavit přímo ve vašem profilu.
+    redesign_body: Úprava profilu je nyní dostupná přímo z profilové stránky.
+    redesign_button: Začít
+    redesign_title: K dispozici je nové prostředí pro úpravu profilu
+  email_subscription_mailer:
+    confirmation:
+      action: Potvrdit emailovou adresu
+      instructions_to_confirm: Potvrďte, že chcete dostávat e-maily od %{name} (@%{acct}), když publikují nové příspěvky.
+      instructions_to_ignore: Pokud si nejste jisti, proč jste obdrželi tento e-mail, můžete jej smazat. Nebudete přihlášeni, pokud nekliknete na odkaz výše.
+      subject: Potvrďte svou e-mailovou adresu
+      title: Dostávat e-mailem novinky od %{name}?
+    notification:
+      create_account: Vytvořit Mastodon účet
+      footer:
+        privacy_html: E-maily jsou odesílány z %{domain}, serveru poháněného Mastodonem. Pro, jak tento server zpracovává vaše osobní údaje, se podívejte na <a href="%{privacy_policy_path}">Zásady ochrany osobních údajů</a>.
+        reason_for_email_html: Obdrželi jste tento e-mail, protože jste se přihlásili k e-mailovým aktualizacím od %{name}. Nechcete dostávat tyto e-maily? <a href="%{unsubscribe_path}">Odhlásit se</a>
+      interact_with_this_post:
+        few: Interagujte s těmito příspěvky a objevujte více.
+        many: Interagujte s těmito příspěvky a objevujte více.
+        one: Interagujte s tímto příspěvkem a objevte jemu podobné.
+        other: Interagujte s těmito příspěvky a objevujte více.
+      subject:
+        plural: Nové příspěvky od %{name}
+        singular: 'Nový příspěvek: „%{excerpt}“'
+      title:
+        plural: Nové příspěvky od %{name}
+        singular: 'Nový příspěvek: „%{excerpt}“'
+  email_subscriptions:
+    active: Aktivní
+    confirmations:
+      show:
+        changed_your_mind: Rozmysleli jste si to?
+        success_html: Nyní začnete dostávat e-maily, když %{name} publikuje nové příspěvky. Přidejte %{sender} do svých kontaktů, aby tyto příspěvky neskončily ve složce nevyžádané pošty.
+        title: Jste přihlášeni
+        unsubscribe: Odhlásit odběr
+    disabled: Vypnuto
+    inactive: Neaktivní
+    no_access: Bez přístupu
+    status: Stav
+    subscribers: Odběratelé
   emoji_styles:
     auto: Auto
     native: Výchozí
@@ -1454,6 +1698,7 @@ cs:
       content: Omlouváme se, ale něco se u nás pokazilo.
       title: Tato stránka není správná
     '503': Stránku nelze načíst kvůli dočasnému selhání serveru.
+    go_home: Přejít domů
     noscript_html: Pro použití webové aplikace Mastodon prosím povolte JavaScript. Nebo zkuste jednu z <a href="%{apps_path}">nativních aplikací</a> pro Mastodon pro vaši platformu.
   existing_username_validator:
     not_found: nelze najít místního uživatele s tímto uživatelským jménem
@@ -1469,15 +1714,15 @@ cs:
     blocks: Blokujete
     bookmarks: Záložky
     csv: CSV
+    custom_filters: Filtry
     domain_blocks: Doménové blokace
+    json: JSON
     lists: Seznamy
     mutes: Skrýváte
     storage: Úložiště médií
   featured_tags:
-    add_new: Přidat nový
     errors:
       limit: Již jste zvýraznili maximální počet hashtagů
-    hint_html: "<strong>Co jsou zvýrazněné hashtagy?</strong> Zobrazují se prominentně na vašem veřejném profilu a dovolují lidem prohlížet si vaše veřejné příspěvky konkrétně pod těmi hashtagy. Je to skvělý nástroj pro sledování kreativních děl nebo dlouhodobých projektů."
   filters:
     contexts:
       account: Profily
@@ -1563,7 +1808,8 @@ cs:
       empty: Prázdný CSV soubor
       incompatible_type: Nekompatibilní s vybraným typem importu
       invalid_csv_file: 'Neplatný soubor CSV. Chyba: %{error}'
-      over_rows_processing_limit: obsahuje více než %{count} řádků
+      invalid_json_file: 'Neplatný JSON soubor. Chyba: %{error}'
+      status_not_found_warning: Některé z vašich filtrů skrývají specifické příspěvky, které nejsou tímto serverem známy. Tyto příspěvky nebudou automaticky filtrovány, pokud budou objeveny později.
       too_large: Soubor je příliš velký
     failures: Chyby
     imported: Importováno
@@ -1584,6 +1830,11 @@ cs:
         many: Chystáte se <strong>nahradit své záložky</strong> s <strong>%{count} příspěvky</strong> z <strong>%{filename}</strong>.
         one: Chystáte se <strong>nahradit své záložky</strong> s <strong>%{count} příspěvkem</strong> z <strong>%{filename}</strong>.
         other: Chystáte se <strong>nahradit své záložky</strong> s <strong>%{count} příspěvky</strong> z <strong>%{filename}</strong>.
+      custom_filters_html:
+        few: Chystáte se <strong>nahradit vaše filtry</strong> s obsahem <strong>%{filename}</strong>. K novým filtrům bude přidáno až <strong>%{count} filtrů</strong>.
+        many: Chystáte se <strong>nahradit vaše filtry</strong> s obsahem <strong>%{filename}</strong>. K novým filtrům bude přidáno až <strong>%{count} filtrů</strong>.
+        one: Chystáte se <strong>nahradit vaše filtry</strong> s obsahem <strong>%{filename}</strong>. K novým filtrům bude přidán až <strong>%{count} filtr</strong>.
+        other: Chystáte se <strong>nahradit vaše filtry</strong> s obsahem <strong>%{filename}</strong>. K novým filtrům bude přidáno až <strong>%{count} filtrů</strong>.
       domain_blocking_html:
         few: Chystáte se <strong>nahradit Váš seznam zablokovaných domén</strong> s <strong>%{count} stránky</strong> z <strong>%{filename}</strong>.
         many: Chystáte se <strong>nahradit Váš seznam zablokovaných domén</strong> s <strong>%{count} stránky</strong> z <strong>%{filename}</strong>.
@@ -1615,6 +1866,11 @@ cs:
         many: Chystáte se přidat až <strong>%{count} příspěvků</strong> z <strong>%{filename}</strong> do vašich <strong>záložek</strong>.
         one: Chystáte se přidat až <strong>%{count} příspěvek</strong> z <strong>%{filename}</strong> do vašich <strong>záložek</strong>.
         other: Chystáte se přidat až <strong>%{count} příspěvků</strong> z <strong>%{filename}</strong> do vašich <strong>záložek</strong>.
+      custom_filters_html:
+        few: Chystáte se přidat až <strong>%{count} filtrů</strong> z <strong>%{filename}</strong> do vašich <strong>filtrů</strong>.
+        many: Chystáte se přidat až <strong>%{count} filtrů</strong> z <strong>%{filename}</strong> do vašich <strong>filtrů</strong>.
+        one: Chystáte se přidat až <strong>%{count} filtr</strong> z <strong>%{filename}</strong> do vašich <strong>filtrů</strong>.
+        other: Chystáte se přidat až <strong>%{count} filtrů</strong> z <strong>%{filename}</strong> do vašich <strong>filtrů</strong>.
       domain_blocking_html:
         few: Chystáte se <strong>zablokovat</strong> až <strong>%{count} domény</strong> z <strong>%{filename}</strong>.
         many: Chystáte se <strong>zablokovat</strong> až <strong>%{count} domén</strong> z <strong>%{filename}</strong>.
@@ -1659,6 +1915,7 @@ cs:
     types:
       blocking: Seznam blokovaných
       bookmarks: Záložky
+      custom_filters: Filtry
       domain_blocking: Seznam blokovaných domén
       following: Seznam sledovaných
       lists: Seznamy
@@ -1710,21 +1967,6 @@ cs:
     failed_sign_in_html: Neúspěšný pokus o přihlášení %{method} z %{ip} (%{browser})
     successful_sign_in_html: Úspěšné přihlášení %{method} z %{ip} (%{browser})
     title: Historie přihlášení
-  mail_subscriptions:
-    unsubscribe:
-      action: Ano, odeberte odběr
-      complete: Odběr byl odhlášen
-      confirmation_html: Jste si jisti, že chcete odhlásit odběr %{type} pro Mastodon na %{domain} na váš e-mail %{email}? Vždy se můžete znovu přihlásit ve svém nastavení <a href="%{settings_path}">e-mailových oznámení</a>.
-      emails:
-        notification_emails:
-          favourite: e-mailové oznámení při oblíbení
-          follow: e-mailové oznámení při sledování
-          follow_request: e-mail při žádost o sledování
-          mention: e-mailové oznámení při zmínění
-          reblog: e-mailové oznámení při boostu
-      resubscribe_html: Pokud jste se odhlásili omylem, můžete se znovu přihlásit ve svých nastavení <a href="%{settings_path}">e-mailových oznámení</a>.
-      success_html: Již nebudete dostávat %{type} pro Mastodon na %{domain} na vaši e-mailovou adresu %{email}.
-      title: Odhlásit odběr
   media_attachments:
     validations:
       images_and_video: K příspěvku, který již obsahuje obrázky, nelze připojit video
@@ -1747,7 +1989,6 @@ cs:
     incoming_migrations_html: Chcete-li se přesunout z jiného účtu na tento, potřebujete si nejprve <a href="%{path}">vytvořit alias účtu</a>.
     moved_msg: Váš účet se nyní přesměrovává na účet %{acct} a vaši sledující se na něj přesouvají.
     not_redirecting: Váš účet se aktuálně nepřesměrovává na žádný jiný účet.
-    on_cooldown: Nedávno jste svůj účet přesunuli. Tato funkce bude opět dostupná za %{count} dní.
     past_migrations: Předchozí přesuny
     proceed_with_move: Přesunout sledující
     redirected_msg: Váš účet nyní přesměruje na %{acct}.
@@ -1770,6 +2011,29 @@ cs:
     copy_account_note_text: 'Tento účet se přesunul z %{acct}, zde byly Vaše předchozí poznámky o něm:'
   navigation:
     toggle_menu: Přepnout menu
+  notification_fallbacks:
+    added_to_collection:
+      title_html: "%{name} vás přidali do kolekce"
+    admin_report:
+      title_html: "%{name} nahlásili %{target}"
+    admin_sign_up:
+      title_and_others_html:
+        few: "%{name} a %{count} dalších se zaregistrovali"
+        many: "%{name} a %{count} dalších se zaregistrovali"
+        one: "%{name} a jeden další se zaregistrovali"
+        other: "%{name} a %{count} dalších se zaregistrovali"
+      title_html: "%{name} se zaregistrovali"
+    collection_update:
+      title_html: "%{name} aktualizoval/a kolekci, ve které se nacházíte"
+    generic:
+      sign_in: Přihlaste se do webové aplikace Mastodon
+      summary_html: Jste na aplikaci, která nepodporuje nejnovější verzi Mastodonu. %{link} pro plnou funkčnost.
+    moderation_warning:
+      summary_html: Jste na aplikaci, která nepodporuje nejnovější verzi Mastodonu. %{link}.
+      title: Obdrželi jste moderační varování.
+    severed_relationships:
+      summary_html: Administrátor z %{from} pozastavil %{target}, což znamená, že od nich již nemůžete přijímat novinky ani s nimi interagovat. %{link} pro načtení seznamu ztracených kontaktů.
+      title: Kontakt ztracen s %{name}
   notification_mailer:
     admin:
       report:
@@ -1818,6 +2082,7 @@ cs:
     administration_emails: E-mailová oznámení administrátora
     email_events: Události pro e-mailová oznámení
     email_events_hint: 'Vyberte události, pro které chcete dostávat oznámení:'
+    moderation_emails: Moderační e-mailová oznámení
   number:
     human:
       decimal_units:
@@ -1841,7 +2106,7 @@ cs:
     next: Další
     older: Starší
     prev: Předchozí
-    truncate: "&hellip;"
+    truncate_html: "&hellip;"
   polls:
     errors:
       already_voted: V této anketě jste již hlasovali
@@ -1862,6 +2127,8 @@ cs:
     posting_defaults: Výchozí nastavení příspěvků
     public_timelines: Veřejné časové osy
   privacy:
+    email_subscriptions: Poslat příspěvky e-mailem
+    email_subscriptions_hint_html: Přidejte si na profil formulář pro přihlášení k odběru e-mailů, který se bude zobrazovat odhlášeným uživatelům. Jakmile návštěvníci zadají svou e-mailovou adresu a potvrdí odběr, Mastodon jim bude zasílat e-mailové upozornění o vašich veřejných příspěvcích.
     hint_html: "<strong>Nastavte si, jak chcete, aby šlo váš profil a vaše příspěvky nalézt.</strong> Řada funkcí v Mastodonu vám může po zapnutí pomoci získat širší publikum. Věnujte chvíli kontrole těchto nastavení, aby vyhovovala vašim potřebám."
     privacy: Soukromí
     privacy_hint_html: Nastavte si, kolik toho chcete zveřejnit ve prospěch ostatních. Lidé objevují zajímavé profily a skvělé aplikace procházením sledovaných ostatních lidí i tím, že vidí, z jakých aplikací ostatní posílají příspěvky, vy se však můžete rozhodnout tyto údaje skrýt.
@@ -1911,8 +2178,6 @@ cs:
       account: Veřejné příspěvky od @%{acct}
       tag: 'Veřejné příspěvky s hashtagem #%{hashtag}'
   scheduled_statuses:
-    over_daily_limit: Pro dnešek jste překročili limit %{limit} naplánovaných příspěvků
-    over_total_limit: Překročili jste limit %{limit} naplánovaných příspěvků
     too_soon: datum musí být v budoucnu
   self_destruct:
     lead_html: "<strong>%{domain}</strong> bohužel končí nadobro. Pokud jste tam měli účet, nebudete jej moci dále používat, ale stále si můžete vyžádat zálohu vašich dat."
@@ -1970,7 +2235,6 @@ cs:
     appearance: Vzhled
     authorized_apps: Autorizované aplikace
     back: Zpět na Mastodon
-    delete: Smazání účtu
     development: Vývoj
     edit_profile: Upravit profil
     export: Export
@@ -2105,10 +2369,7 @@ cs:
     review_link: Zkontrolovat podmínky užívání služby
     title: Podmínky služby %{domain} se mění
   themes:
-    contrast: Mastodon (vysoký kontrast)
-    default: Mastodon (tmavý)
-    mastodon-light: Mastodon (světlý)
-    system: Automaticky (dle motivu systému)
+    default: Mastodon
   time:
     formats:
       default: "%d. %b %Y, %H:%M"
@@ -2133,7 +2394,31 @@ cs:
     recovery_codes: Záložní kódy pro obnovu
     recovery_codes_regenerated: Záložní kódy byly úspěšně znovu vygenerovány
     recovery_instructions_html: Ztratíte-li někdy přístup ke svému telefonu, můžete k získání přístupu k účtu použít jeden ze záložních kódů. <strong>Uchovejte tyto kódy v bezpečí</strong>. Můžete si je například vytisknout a uložit je mezi jiné důležité dokumenty.
+    resume_app_authorization: Pokračovat v autorizaci aplikace
+    role_requirement: "%{domain} vyžaduje nastavení dvoufázového ověření, než budete moci použít Mastodon."
     webauthn: Bezpečnostní klíče
+  unsubscriptions:
+    create:
+      action: Přejít na domovskou stránku serveru
+      email_subscription:
+        confirmation_html: Již nebudete dostávat e-maily od %{name}.
+      title: Jste odhlášeni
+      user:
+        confirmation_html: Již nebudete dostávat %{type} od Mastodonu na %{domain}.
+    notification_emails:
+      favourite: e-mailové oznámení při oblíbení
+      follow: e-mailové oznámení při sledování
+      follow_request: e-mail při žádost o sledování
+      mention: e-mailové oznámení při zmínění
+      reblog: e-mailové oznámení při boostnutí
+    show:
+      action: Odhlásit se
+      email_subscription:
+        confirmation_html: Přestanete dostávat e-maily, když tento účet publikuje nové příspěvky.
+        title: Odhlásit se z %{name}?
+      user:
+        confirmation_html: Přestanete dostávat %{type} z Mastodonu na %{domain}.
+        title: Odhlásit se z %{type}?
   user_mailer:
     announcement_published:
       description: 'Správci %{domain} oznamují:'
@@ -2161,6 +2446,8 @@ cs:
       further_actions_html: Pokud jste to nebyl, doporučujeme vám okamžitě %{action}, protože váš účet mohl být napaden.
       subject: Druhý omyl při Dvoufázovém ověření
       title: Omyl při Dvoufázovém ověření
+    sign_in_token:
+      change_password: změnit si heslo
     suspicious_sign_in:
       change_password: změnit vaše heslo
       details: 'Tady jsou detaily přihášení:'
@@ -2253,7 +2540,9 @@ cs:
   users:
     follow_limit_reached: Nemůžete sledovat více než %{limit} lidí
     go_to_sso_account_settings: Přejděte do nastavení účtu poskytovatele identity
+    inactive_sign_in_title: Potvrďte, prosím, bezpečnostní kód
     invalid_otp_token: Neplatný kód pro dvoufázové ověřování
+    invalid_sign_in_token: Neplatný bezpečnostní kód
     otp_lost_help_html: Pokud jste ztratili přístup k oběma, spojte se s %{email}
     rate_limited: Příliš mnoho pokusů o ověření, zkuste to znovu později.
     seamless_external_login: Jste přihlášeni přes externí službu, nastavení hesla a e-mailu proto nejsou dostupná.
@@ -2282,7 +2571,6 @@ cs:
     nickname_hint: Zadejte přezdívku nového bezpečnostního klíče
     not_enabled: Zatím jste nepovolili WebAuthn
     not_supported: Tento prohlížeč nepodporuje bezpečnostní klíče
-    otp_required: Pro použití bezpečnostních klíčů prosím nejprve zapněte dvoufázové ověřování.
     registered_on: Přidán %{date}
   wrapstodon:
     description: Podívejte se, jak %{name} používali Mastodon v tomto roce!

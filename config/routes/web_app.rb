@@ -5,11 +5,11 @@
 # - Have alternative format representations
 
 %w(
-  /blocks
+  /blocks/(*any)
   /bookmarks
+  /collections/(*any)
   /conversations
   /deck/(*any)
-  /directory
   /domain_blocks
   /explore/(*any)
   /favourites
@@ -23,7 +23,7 @@
   /mutes
   /notifications_v2/(*any)
   /notifications/(*any)
-  /pinned
+  /profile/(*any)
   /public
   /public/local
   /public/remote
@@ -31,4 +31,6 @@
   /search
   /start/(*any)
   /statuses/(*any)
+  /overview
+  /overview/about
 ).each { |path| get path, to: 'home#index' }

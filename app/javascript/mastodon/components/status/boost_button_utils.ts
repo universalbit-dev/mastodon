@@ -1,17 +1,15 @@
 import { defineMessages } from 'react-intl';
 import type { MessageDescriptor } from 'react-intl';
 
-import type { Status, StatusVisibility } from '@/mastodon/models/status';
-import { createAppSelector } from '@/mastodon/store';
-import FormatQuote from '@/material-icons/400-24px/format_quote-fill.svg?react';
-import FormatQuoteOff from '@/material-icons/400-24px/format_quote_off-fill.svg?react';
-import RepeatIcon from '@/material-icons/400-24px/repeat.svg?react';
-import RepeatActiveIcon from '@/svg-icons/repeat_active.svg?react';
-import RepeatDisabledIcon from '@/svg-icons/repeat_disabled.svg?react';
-import RepeatPrivateIcon from '@/svg-icons/repeat_private.svg?react';
-import RepeatPrivateActiveIcon from '@/svg-icons/repeat_private_active.svg?react';
+import type { StatusConditions } from '@/mastodon/selectors/statuses';
 
 import type { IconProp } from '../icon';
+
+import {
+  StatusBoostActiveIcon,
+  StatusBoostIcon,
+  StatusQuoteIcon,
+} from './icons';
 
 export const messages = defineMessages({
   all_disabled: {
@@ -62,42 +60,6 @@ export const messages = defineMessages({
   },
 });
 
-export const selectStatusState = createAppSelector(
-  [
-    (state) => state.meta.get('me') as string | undefined,
-    (_, status: Status) => status,
-  ],
-  (userId, status) => {
-    const isPublic = ['public', 'unlisted'].includes(
-      status.get('visibility') as StatusVisibility,
-    );
-    const isMineAndPrivate =
-      userId === status.getIn(['account', 'id']) &&
-      status.get('visibility') === 'private';
-    return {
-      isLoggedIn: !!userId,
-      isPublic,
-      isMine: userId === status.getIn(['account', 'id']),
-      isPrivateReblog:
-        userId === status.getIn(['account', 'id']) &&
-        status.get('visibility') === 'private',
-      isReblogged: !!status.get('reblogged'),
-      isReblogAllowed: isPublic || isMineAndPrivate,
-      isQuoteAutomaticallyAccepted:
-        status.getIn(['quote_approval', 'current_user']) === 'automatic' &&
-        (isPublic || isMineAndPrivate),
-      isQuoteManuallyAccepted:
-        status.getIn(['quote_approval', 'current_user']) === 'manual' &&
-        (isPublic || isMineAndPrivate),
-      isQuoteFollowersOnly:
-        status.getIn(['quote_approval', 'automatic', 0]) === 'followers' ||
-        status.getIn(['quote_approval', 'manual', 0]) === 'followers',
-    };
-  },
-);
-
-export type StatusState = ReturnType<typeof selectStatusState>;
-
 export interface MenuItemState {
   title: MessageDescriptor;
   meta?: MessageDescriptor;
@@ -108,25 +70,23 @@ export interface MenuItemState {
 export function boostItemState({
   isPublic,
   isPrivateReblog,
-  isReblogged,
-}: StatusState): MenuItemState {
-  if (isReblogged) {
+  isBoosted,
+}: StatusConditions): MenuItemState {
+  if (isBoosted) {
     return {
       title: messages.reblog_cancel,
-      iconComponent: isPublic ? RepeatActiveIcon : RepeatPrivateActiveIcon,
+      iconComponent: StatusBoostActiveIcon,
     };
   }
   const iconText: MenuItemState = {
     title: messages.reblog,
-    iconComponent: RepeatIcon,
+    iconComponent: StatusBoostIcon,
   };
 
   if (isPrivateReblog) {
     iconText.meta = messages.reblog_private;
-    iconText.iconComponent = RepeatPrivateIcon;
   } else if (!isPublic) {
     iconText.meta = messages.reblog_cannot;
-    iconText.iconComponent = RepeatDisabledIcon;
     iconText.disabled = true;
   }
   return iconText;
@@ -139,15 +99,14 @@ export function quoteItemState({
   isQuoteManuallyAccepted,
   isQuoteFollowersOnly,
   isPublic,
-}: StatusState): MenuItemState {
+}: StatusConditions): MenuItemState {
   const iconText: MenuItemState = {
     title: messages.quote,
-    iconComponent: FormatQuote,
+    iconComponent: StatusQuoteIcon,
   };
 
   if (!isPublic && !isMine) {
     iconText.disabled = true;
-    iconText.iconComponent = FormatQuoteOff;
     iconText.meta = messages.quote_private;
   } else if (isQuoteAutomaticallyAccepted) {
     iconText.title = messages.quote;
@@ -157,7 +116,6 @@ export function quoteItemState({
     // We don't show the disabled state when logged out
   } else if (isLoggedIn) {
     iconText.disabled = true;
-    iconText.iconComponent = FormatQuoteOff;
     iconText.meta = isQuoteFollowersOnly
       ? messages.quote_followers_only
       : messages.quote_cannot;

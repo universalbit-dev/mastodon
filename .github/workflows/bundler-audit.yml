@@ -1,0 +1,37 @@
+name: Bundler Audit
+on:
+  merge_group:
+  push:
+    branches:
+      - 'main'
+      - 'stable-*'
+    paths: &paths
+      - 'Gemfile*'
+      - '.ruby-version'
+      - '.github/workflows/bundler-audit.yml'
+
+  pull_request:
+    paths: *paths
+
+  schedule:
+    - cron: '0 5 * * 1'
+
+jobs:
+  security:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+
+    env:
+      BUNDLE_ONLY: development
+
+    steps:
+      - name: Clone repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          bundler-cache: true
+
+      - name: Run bundler-audit
+        run: bin/bundler-audit check --update

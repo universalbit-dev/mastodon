@@ -1,0 +1,7 @@
+<%= email_subscription_notification_title(@statuses, @subscription.account) %>
+
+===
+
+<%- @statuses.each do |status| %>
+<%= render 'notification_mailer/status', status: status %>
+<%- end %>

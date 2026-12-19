@@ -4,21 +4,32 @@ es:
     about_mastodon_html: 'La red social del futuro: ¡Sin anuncios, sin vigilancia corporativa, diseño ético, y descentralización! ¡Sé dueño de tu información con Mastodon!'
     contact_missing: No establecido
     contact_unavailable: N/D
+    default_thumbnail_description: Dos dibujos de mastodontes sonrientes (que se parecen a elefantes) se lanzan un avión de papel el uno al otro. A su alrededor, un cielo azul claro y planetas flotando con árboles y más mastodontes en ellos.
     hosted_on: Mastodon alojado en %{domain}
     title: Acerca de
   accounts:
+    api_errors:
+      2fa_required: Tu cuenta no puede usarse sin un segundo factor de autenticación configurado
+      account_deleted: Tu cuenta ha sido eliminada
+      account_suspended: Tu cuenta ha sido suspendida
+      login_disabled: Tu cuenta está desactivada
+      memorial: Tu cuenta se ha convertido en un memorial
+      pending_approval: Tu cuenta está pendiente de aprobación por parte de la moderación
+      pending_confirmation: A tu cuenta le falta una dirección de correo confirmada
     errors:
       cannot_be_added_to_collections: Esta cuenta no se puede añadir a las colecciones.
     followers:
       one: Seguidor
       other: Seguidores
-    following: Siguiendo
+    following:
+      one: Siguiendo
+      other: Siguiendo
     instance_actor_flash: Esta cuenta es un actor virtual utilizado para representar al propio servidor y no a ningún usuario individual. Se utiliza con fines de federación y no debe suspenderse.
     last_active: última conexión
     link_verified_on: La propiedad de este vínculo fue verificada el %{date}
     nothing_here: "¡No hay nada aquí!"
     pin_errors:
-      following: Debes estar siguiendo a la persona a la que quieres aprobar
+      following: Debes estar ya siguiendo a la persona a la que quieres aprobar
     posts:
       one: Publicación
       other: Publicaciones
@@ -26,12 +37,21 @@ es:
     self_follow_error: No está permitido seguir tu propia cuenta
   admin:
     account_actions:
-      action: Realizar acción
       already_silenced: Esta cuenta ya ha sido limitada.
       already_suspended: Esta cuenta ya ha sido suspendida.
-      title: Moderar %{acct}
+      notification_title: Notificación a Usuario y Mensaje
+      text_box_title: Consecuencias de esta acción
+      title: 'Realizar acción de moderación en @%{acct}:'
+      types:
+        delete: Eliminar publicaciones
+        disable: Congelar cuenta
+        mark_as_sensitive: Marcar publicaciones como sensibles
+        none: Enviar una advertencia
+        sensitive: Marcar cuenta como sensible
+        silence: Limitar cuenta
+        suspend: Suspender cuenta
     account_moderation_notes:
-      create: Crear
+      create: Dejar nota
       created_msg: "¡Nota de moderación creada con éxito!"
       destroyed_msg: "¡Nota de moderación destruida con éxito!"
     accounts:
@@ -54,27 +74,43 @@ es:
         label: Cambiar rol
         no_role: Sin rol
         title: Cambiar rol para %{username}
+      collections: Colecciones
       confirm: Confirmar
       confirmed: Confirmado
       confirming: Confirmando
       custom: Personalizado
       delete: Eliminar datos
       deleted: Eliminado
+      deletion_irreversible: Los datos de esta cuenta han sido eliminados de forma irreversible.
+      deletion_reversible_hint_html: Está cuenta está pendiente de eliminación, y los datos se eliminarán completamente el %{date}.
       demote: Degradar
       destroyed_msg: Los datos de %{username} están ahora en cola para ser eliminados inminentemente
       disable: Deshabilitar
+      disable_sign_in_token: Desactivar temporalmente la comprobación con código de seguridad
       disable_sign_in_token_auth: Deshabilitar la autenticación por token de correo electrónico
       disable_two_factor_authentication: Desactivar autenticación de dos factores
       disabled: Deshabilitada
+      discoverable:
+        disabled: Esta persona no ha activado las opciones para ser descubierta
+        enabled: Esta persona ha activado las opciones para ser descubierta
+        title: Alcance
       display_name: Nombre para mostrar
       domain: Dominio
       edit: Editar
       email: Correo electrónico
       email_status: Estado del correo electrónico
       enable: Habilitar
+      enable_sign_in_token: Activar la comprobación con código de seguridad
       enable_sign_in_token_auth: Habilitar la autenticación por token de correo electrónico
+      enable_unconfirmed: Permitir correo de confirmación
       enabled: Habilitada
       enabled_msg: Se ha descongelado correctamente la cuenta de %{username}
+      follow_recommendations:
+        allowed: Permitido
+        suppress: Desactivar las recomendaciones de cuentas que seguir
+        suppressed: Desactivadas
+        title: Recomendaciones de cuentas que seguir
+        unsuppress: Activar las recomendaciones de cuentas que seguir
       followers: Seguidores
       follows: Sigue
       header: Cabecera
@@ -89,7 +125,7 @@ es:
         remote: Remoto
         title: Localización
       login_status: Estado de inicio de sesión
-      media_attachments: Multimedia
+      media_attachments: Adjuntos multimedia
       memorialize: Convertir en memorial
       memorialized: Cuenta conmemorativa
       memorialized_msg: "%{username} se convirtió con éxito en una cuenta conmemorativa"
@@ -120,6 +156,7 @@ es:
       push_subscription_expires: Expiración de la suscripción PuSH
       redownload: Refrescar perfil
       redownloaded_msg: Se actualizó correctamente el perfil de %{username} desde el origen
+      registration_app: App de registro
       reject: Rechazar
       rejected_msg: La solicitud de registro de %{username} ha sido rechazada con éxito
       remote_suspension_irreversible: Los datos de esta cuenta han sido irreversiblemente eliminados.
@@ -143,7 +180,7 @@ es:
       security_measures:
         only_password: Solo contraseña
         password_and_2fa: Contraseña y 2FA
-      sensitive: Sensible
+      sensitive: Sensible forzado
       sensitized: Marcada como sensible
       shared_inbox_url: URL de bandeja compartida
       show:
@@ -159,6 +196,12 @@ es:
       suspension_irreversible: Los datos de esta cuenta han sido irreversiblemente eliminados. Puedes deshacer la suspensión de la cuenta para hacerla utilizable, pero no recuperará los datos que tenías anteriormente.
       suspension_reversible_hint_html: La cuenta ha sido suspendida y los datos se eliminarán completamente el %{date}. Hasta entonces, la cuenta puede ser restaurada sin ningún efecto perjudicial. Si desea eliminar todos los datos de la cuenta inmediatamente, puede hacerlo a continuación.
       title: Cuentas
+      trends:
+        allow: Permitir
+        allowed: Activadas
+        disallow: Desactivar
+        disallowed: Desactivadas
+        title: Publicaciones en tendencia
       unblock_email: Desbloquear dirección de correo
       unblocked_email_msg: Se ha desbloqueado correctamente la dirección de correo de %{username}
       unconfirmed_email: Correo electrónico sin confirmar
@@ -172,7 +215,7 @@ es:
       view_domain: Ver resumen del dominio
       warn: Advertir
       web: Web
-      whitelisted: Añadido a la lista blanca
+      whitelisted: Permitido para federación
     action_logs:
       action_types:
         approve_appeal: Aprobar Apelación
@@ -194,8 +237,10 @@ es:
         create_user_role: Crear Rol
         create_username_block: Crear regla de nombre de usuario
         demote_user: Degradar Usuario
+        destroy_account: Borrar Datos de la Cuenta
         destroy_announcement: Eliminar Anuncio
         destroy_canonical_email_block: Eliminar Bloqueo de Correo Electrónico
+        destroy_collection: Eliminar Colección
         destroy_custom_emoji: Eliminar Emoji Personalizado
         destroy_domain_allow: Eliminar Permiso de Dominio
         destroy_domain_block: Eliminar Bloqueo de Dominio
@@ -210,18 +255,19 @@ es:
         disable_2fa_user: Deshabilitar 2FA
         disable_custom_emoji: Deshabilitar Emoji Personalizado
         disable_relay: Desactivar Relé
-        disable_sign_in_token_auth_user: Deshabilitar la Autenticación por Token de Correo Electrónico para el Usuario
+        disable_sign_in_token_user: Desactivar Autenticación por Token de Correo Electrónico
         disable_user: Deshabilitar Usuario
         enable_custom_emoji: Habilitar Emoji Personalizado
         enable_relay: Activar Relé
-        enable_sign_in_token_auth_user: Habilitar la Autenticación por Token de Correo Electrónico para el Usuario
+        enable_sign_in_token_user: Activar Autenticación por Token de Correo Electrónico
         enable_user: Habilitar Usuario
         memorialize_account: Transformar en Cuenta Conmemorativa
-        promote_user: Promover Usuario
+        promote_user: Promocionar usuario
         publish_terms_of_service: Publicar términos del servicio
         reject_appeal: Rechazar Apelación
         reject_user: Rechazar Usuario
         remove_avatar_user: Eliminar Avatar
+        remove_header_user: Quitar Cabecera
         reopen_report: Reabrir Reporte
         resend_user: Reenviar Correo de Confirmación
         reset_password_user: Restablecer Contraseña
@@ -235,11 +281,13 @@ es:
         unsilence_account: Dejar de Silenciar Cuenta
         unsuspend_account: Dejar de Suspender Cuenta
         update_announcement: Actualizar Anuncio
+        update_collection: Actualizar Colección
         update_custom_emoji: Actualizar Emoji Personalizado
         update_domain_block: Actualizar el Bloqueo de Dominio
         update_ip_block: Actualizar regla IP
         update_report: Actualizar informe
         update_status: Actualizar Publicación
+        update_tag: Actualizar Etiqueta
         update_user_role: Actualizar Rol
         update_username_block: Actualizar regla de nombre de usuario
       actions:
@@ -257,19 +305,23 @@ es:
         create_domain_block_html: "%{name} bloqueó el dominio %{target}"
         create_email_domain_block_html: "%{name} bloqueó el dominio de correo electrónico %{target}"
         create_ip_block_html: "%{name} creó una regla para la IP %{target}"
+        create_moderation_subscription_html: "%{name} creó la suscripción de moderación %{target}"
         create_relay_html: "%{name} creó un relé %{target}"
         create_unavailable_domain_html: "%{name} detuvo las entregas al dominio %{target}"
         create_user_role_html: "%{name} creó el rol %{target}"
         create_username_block_html: "%{name} agregó una regla para los nombres de usuario que contienen %{target}"
         demote_user_html: "%{name} degradó al usuario %{target}"
+        destroy_account_html: "%{name} borró los datos de la cuenta de %{target}"
         destroy_announcement_html: "%{name} eliminó el anuncio %{target}"
         destroy_canonical_email_block_html: "%{name} desbloqueó el correo electrónico con el hash %{target}"
+        destroy_collection_html: "%{name} eliminó la colección de %{target}"
         destroy_custom_emoji_html: "%{name} eliminó el emoji %{target}"
         destroy_domain_allow_html: "%{name} bloqueó la federación con el dominio %{target}"
         destroy_domain_block_html: "%{name} desbloqueó el dominio %{target}"
         destroy_email_domain_block_html: "%{name} desbloqueó el dominio de correo electrónico %{target}"
         destroy_instance_html: "%{name} purgó el dominio %{target}"
         destroy_ip_block_html: "%{name} eliminó una regla para la IP %{target}"
+        destroy_moderation_subscription_html: "%{name} eliminó la suscripción de moderación %{target}"
         destroy_relay_html: "%{name} eliminó el relé %{target}"
         destroy_status_html: "%{name} eliminó la publicación de %{target}"
         destroy_unavailable_domain_html: "%{name} reanudó las entregas al dominio %{target}"
@@ -278,42 +330,59 @@ es:
         disable_2fa_user_html: "%{name} desactivó el requisito de dos factores para el usuario %{target}"
         disable_custom_emoji_html: "%{name} desactivó el emoji %{target}"
         disable_relay_html: "%{name} desactivó el relé %{target}"
-        disable_sign_in_token_auth_user_html: "%{name} ha deshabilitado la autenticación por token de correo electrónico para %{target}"
+        disable_sign_in_token_user_html: "%{name} ha desactivado la autenticación por token de correo electrónico para %{target}"
         disable_user_html: "%{name} deshabilitó el inicio de sesión para el usuario %{target}"
         enable_custom_emoji_html: "%{name} activó el emoji %{target}"
         enable_relay_html: "%{name} activó el relé %{target}"
-        enable_sign_in_token_auth_user_html: "%{name} ha habilitado la autenticación por token de correo electrónico para %{target}"
+        enable_sign_in_token_user_html: "%{name} ha activado la autenticación por token de correo electrónico para %{target}"
         enable_user_html: "%{name} habilitó el inicio de sesión para el usuario %{target}"
+        listable_tag_html: puede ser recomendada
         memorialize_account_html: "%{name} convirtió la cuenta de %{target} en una página in memoriam"
-        promote_user_html: "%{name} promoción al usuario %{target}"
+        not_listable_tag_html: no puede ser recomendada
+        not_trendable_tag_html: no puede aparecer en tendencia
+        not_usable_tag_html: no puede usarse
+        promote_user_html: "%{name} promocionó al usuario %{target}"
         publish_terms_of_service_html: "%{name} ha publicado actualizaciones de los términos del servicio"
         reject_appeal_html: "%{name} rechazó la solicitud de moderación de %{target}"
         reject_user_html: "%{name} rechazó el registro de %{target}"
         remove_avatar_user_html: "%{name} eliminó el avatar de %{target}"
+        remove_header_user_html: "%{name} eliminó la cabecera de %{target}"
         reopen_report_html: "%{name} reabrió el informe %{target}"
         resend_user_html: "%{name} ha reenviado el correo de confirmación para %{target}"
         reset_password_user_html: "%{name} reinició la contraseña del usuario %{target}"
         resolve_report_html: "%{name} resolvió el informe %{target}"
         sensitive_account_html: "%{name} marcó la multimedia de %{target} como sensible"
-        silence_account_html: "%{name} silenció la cuenta de %{target}"
+        silence_account_html: "%{name} limitó la cuenta de %{target}"
         suspend_account_html: "%{name} suspendió la cuenta de %{target}"
-        unassigned_report_html: "%{name} des-asignó el informe %{target}"
+        trendable_tag_html: puede aparecer en tendencia
+        unassigned_report_html: "%{name} desasignó el informe %{target}"
         unblock_email_account_html: "%{name} ha desbloqueado la dirección de correo de %{target}"
         unsensitive_account_html: "%{name} desmarcó la multimedia de %{target} como sensible"
         unsilence_account_html: "%{name} desilenció la cuenta de %{target}"
         unsuspend_account_html: "%{name} reactivó la cuenta de %{target}"
         update_announcement_html: "%{name} actualizó el anuncio %{target}"
+        update_collection_html: "%{name} actualizó la colección de %{target}"
         update_custom_emoji_html: "%{name} actualizó el emoji %{target}"
         update_domain_block_html: "%{name} actualizó el bloqueo de dominio para %{target}"
         update_ip_block_html: "%{name} cambió la regla para la IP %{target}"
         update_report_html: "%{name} actualizó el informe %{target}"
         update_status_html: "%{name} actualizó la publicación de %{target}"
+        update_tag_html: "%{name} cambió la configuración de %{target} a: "
         update_user_role_html: "%{name} cambió el rol %{target}"
         update_username_block_html: "%{name} actualizó una regla para los nombres de usuario que contienen %{target}"
+        usable_tag_html: puede usarse;
+      automated_actions:
+        create_domain_allow_html: Se permitió automáticamente la federación con el dominio %{target}
+        create_domain_block_html: Se bloqueó automáticamente el dominio %{target}
+        destroy_domain_allow_html: Se rescindió automáticamente la federación con el dominio %{target}
+        destroy_domain_block_html: Se desbloqueó automáticamente el dominio %{target}
+        update_domain_block_html: Se modificó automáticamente el bloqueo para el dominio %{target}
       deleted_account: cuenta eliminada
+      deleted_suggestion: una suscripción de moderación eliminada
       empty: No se encontraron registros.
       filter_by_action: Filtrar por acción
       filter_by_user: Filtrar por usuario
+      suggested_by_html: Acción sugerida por %{subscription}
       title: Registro de auditoría
       unavailable_instance: "(nombre de dominio no disponible)"
     announcements:
@@ -338,6 +407,23 @@ es:
       unpublish: Retirar publicación
       unpublished_msg: "¡Anuncio despublicado con éxito!"
       updated_msg: "¡Anuncio actualizado con éxito!"
+    collections:
+      accounts: Cuentas
+      back_to_account: Volver a la página de la cuenta
+      back_to_report: Volver a la página del informe
+      batch:
+        add_to_report: 'Añadir al informe #%{id}'
+        remove_from_report: Quitar del informe
+        report: Informar
+      collection_title: Colección de %{name}
+      contents: Contenidos
+      no_collection_selected: No se ha cambiado ninguna colección, ya que no se ha seleccionado ninguna
+      number_of_accounts:
+        one: 1 cuenta
+        other: "%{count} cuentas"
+      open: Abrir
+      title: Colecciones de la cuenta - @%{name}
+      view_publicly: Ver públicamente
     critical_update_pending: Actualización crítica pendiente
     custom_emojis:
       assign_category: Asignar categoría
@@ -348,7 +434,7 @@ es:
       create_new_category: Crear una nueva categoría
       created_msg: "¡Emoji creado con éxito!"
       delete: Borrar
-      destroyed_msg: "¡Emojo destruido con éxito!"
+      destroyed_msg: "¡Emoji destruido con éxito!"
       disable: Deshabilitar
       disabled: Desactivado
       disabled_msg: Se deshabilitó con éxito ese emoji
@@ -385,6 +471,9 @@ es:
       pending_reports_html:
         one: "<strong>%{count}</strong> informe pendiente"
         other: "<strong>%{count}</strong> informes pendientes"
+      pending_server_checks_html:
+        one: Hay <strong>%{count}</strong> cuestión pendiente con el servidor. Accede a <a href="%{url}">la página de Salud del Servidor</a> para ver más detalles.
+        other: Hay <strong>%{count}</strong> cuestiones pendientes con el servidor. Accede a <a href="%{url}">la página de Salud del Servidor</a> para ver más detalles.
       pending_tags_html:
         one: "<strong>%{count}</strong> etiqueta pendiente"
         other: "<strong>%{count}</strong> etiquetas pendientes"
@@ -404,14 +493,19 @@ es:
         empty: No se encontraron apelaciones.
         title: Apelaciones
     domain_allows:
-      add_new: Añadir dominio a la lista blanca
-      created_msg: Dominio añadido a la lista blanca con éxito
-      destroyed_msg: Dominio quitado de la lista blanca con éxito
+      add_new: Permitir federación con el dominio
+      created_msg: El dominio se ha permitido con éxito para la federación
+      destroyed_msg: El dominio ha sido excluido de la federación
       export: Exportar
       import: Importar
-      undo: Quitar de la lista blanca
+      undo: No permitir federación con dominio
     domain_blocks:
-      add_new: Añadir nuevo
+      add_new: Añadir nuevo bloqueo de dominio
+      confirm_downgrade:
+        cancel: Cancelar
+        confirm: Desescalar
+        preamble_html: Estás a punto de desescalar el bloqueo existente en <strong>%{domain}</strong> y sus subdominios.
+        title: Confirmar el desescalado del bloqueo del dominio para %{domain}
       confirm_suspension:
         cancel: Cancelar
         confirm: Suspender
@@ -438,7 +532,7 @@ es:
           silence: Limitar
           suspend: Suspender
         title: Nuevo bloqueo de dominio
-      no_domain_block_selected: No se cambió ningún bloqueo de dominio ya que ninguno fue seleccionado
+      no_domain_block_selected: No se cambió ningún bloqueo de dominio, ya que ninguno fue seleccionado
       not_permitted: No tienes permiso para realizar esta acción
       obfuscate: Ocultar nombre de dominio
       obfuscate_hint: Oculta parcialmente el nombre de dominio en la lista si mostrar la lista de limitaciones de dominio está habilitado
@@ -450,7 +544,7 @@ es:
       reject_media_hint: Remueve localmente archivos multimedia almacenados para descargar cualquiera en el futuro. Irrelevante para suspensiones
       reject_reports: Rechazar informes
       reject_reports_hint: Ignore todos los reportes de este dominio. Irrelevante para suspensiones
-      undo: Deshacer
+      undo: Deshacer bloqueo de dominio
       view: Ver dominio bloqueado
     email_domain_blocks:
       add_new: Añadir nuevo
@@ -470,9 +564,91 @@ es:
         title: Bloquear nuevo dominio de correo
       no_email_domain_block_selected: No se han cambiado bloqueos de dominio de correo, ya que ninguno ha sido seleccionado
       not_permitted: No permitido
+      reset: Restablecer
       resolved_dns_records_hint_html: El nombre de dominio resuelve los siguientes dominios MX, los cuales son responsables en última instancia de aceptar el correo electrónico. Bloquear un dominio MX bloqueará los registros de cualquier dirección de correo electrónico que utilice el mismo dominio MX, incluso si el nombre de dominio visible es diferente. <strong>Ten cuidado de no bloquear los principales proveedores de correo electrónico.</strong>
       resolved_through_html: Resuelto a través de %{domain}
+      search: Buscar
       title: Dominios de correo bloqueados
+    email_subscriptions:
+      accounts:
+        account: Cuenta
+        empty:
+          hint: Aún no hay cuentas con suscriptores.
+          no_lists_yet: Aún no hay listas
+        last_email: Último correo electrónico
+        lead: Las cuentas que han habilitado la función y tienen suscriptores se mostrarán a continuación.
+        show:
+          confirm_disable_feature: |-
+            ¿Desactivar boletines de correo electrónico de %{name}? No se enviarán actualizaciones por correo electrónico para esta cuenta. El usuario aún podrá reactivar esta función en los ajustes de su cuenta.
+            Para eliminar el acceso a esta función permanentemente, modifica los permisos de la cuenta en Roles.
+          confirm_remove_subscriber: "%{email} no recibirá más correos electrónicos de %{name}. Esta acción no se puede deshacer."
+          consent: Los subscriptores solo han autorizado recibir publicaciones por email. No utilices esta lista para otros propósitos.
+          date: Fecha de suscripción
+          disable_feature: Desactivar función
+          disabled: La función ha sido desactivada y ya no se enviarán correos electrónicos a esta lista.
+          email: Dirección de correo electrónico
+          empty:
+            hint: Nadie se ha suscrito a esta cuenta aún.
+            no_subscribers_yet: Sin suscriptores aún
+          enable_feature: Activar función
+          no_access_html: Esta cuenta ya no tiene los permisos necesarios para activar la función. Modifica esto en <a href="%{roles_path}">Roles</a>.
+          title: Boletines de correo electrónico de %{name}
+          view_account: Ver cuenta
+        status: Estado
+        subscribers: Suscriptores
+        title: Listas de correo
+      additional_footer_texts:
+        show:
+          title: Texto de pie de página adicional
+      compliance_settings:
+        additional_footer_text:
+          action: Administrar
+          hint: Texto opcional que aparece únicamente en el pie de los correos electrónicos del boletín de noticias
+          title: Texto de pie de página adicional
+        lead: Los boletines de correo electrónico podrían considerarse correos electrónicos de marketing, dependiendo de las jurisdicciones en las que operes.
+        privacy_policy:
+          action: Administrar
+          hint: Esta política está enlazada en el pie de cada correo electrónico
+          title: Política de privacidad
+        title: Ajustes de cumplimiento normativo
+      danger_zone:
+        disable_feature:
+          action: Desactivar
+          hint: Desactivar función para todas las cuentas
+          title: Desactivar función
+        erase_all_data:
+          action: Borrar datos
+          hint: Borra permanentemente todos los correos electrónicos de todas las listas de correo
+          title: Borrar todos los datos
+        title: Zona peligrosa
+      disabled_msg: Las suscripciones de correo electrónico se han desactivado correctamente.
+      index:
+        disabled:
+          cannot_be_enabled: Tu proveedor técnico no ha habilitado esta función para tu servidor.
+          description: Esta función permite a las cuentas especificadas añadir un widget a sus perfiles, permitiendo a los visitantes sin una cuenta de Mastodon recibir sus publicaciones por correo electrónico.
+          get_started: Primeros pasos
+        lead: Permitir a los visitantes recibir publicaciones por correo electrónico de cuentas dedicadas en este servidor.
+        title: Boletines de correo electrónico
+      purged_msg: Todos los datos de las suscripciones de correo electrónico están siendo borrados.
+      roles:
+        accounts: Cuentas
+        edit_role: Editar rol
+        empty:
+          hint: Nadie tiene permiso para usar esta función.
+          no_roles_added: No se han añadido roles
+        lead: Las cuentas con los siguientes roles pueden habilitar esta función en sus perfiles.
+        manage_roles: Administrar roles
+        role_name: Nombre del rol
+        title: Roles
+      setups:
+        show:
+          enable_feature: Activar función
+          important_information: Información importante
+          list:
+            1_permission_explanation: Cuando esta función está activada, las cuentas con los permisos designados pueden añadir un formulario de recopilación de correo electrónico a sus perfiles.
+            2_feature_explanation: Cuando los visitantes se registran en la página de perfil de una cuenta y confirman su suscripción, comenzarán a recibir actualizaciones por correo electrónico cuando la cuenta cree nuevas publicaciones públicas.
+            3_privacy_policy_warning: Los administradores del servidor tendrán acceso a información de identificación personal (direcciones de correo electrónico). Por lo tanto, la política de privacidad y los Términos del Servicio del servidor deben actualizarse antes de usar esta función.
+            4_cost_warning: Los correos electrónicos pueden incurrir en un cargo dependiendo de la configuración del alojamiento. Habla con tu proveedor de alojamiento antes de activarlo, ya que esta característica podría aumentar drásticamente la cantidad de correos electrónicos enviados desde tu servidor.
     export_domain_allows:
       new:
         title: Importar dominios permitidos
@@ -489,6 +665,11 @@ es:
         title: Importar bloqueos de dominio
       no_file: Ningún archivo seleccionado
     fasp:
+      capabilities:
+        activation_msg: Capacidad activada correctamente.
+        deactivation_msg: Capacidad desactivada correctamente.
+        disable: Desactivar
+        enable: Activar
       debug:
         callbacks:
           created_at: Creado el
@@ -500,6 +681,7 @@ es:
         active: Activo
         base_url: URL base
         callback: Devolución de llamada
+        capabilities: Capacidades
         delete: Eliminar
         edit: Editar proveedor
         finish_registration: Terminar el registro
@@ -512,8 +694,6 @@ es:
           description: Has recibido un registro de un FASP. Recházalo si no lo iniciaste tú. Si lo iniciaste tú, compara cuidadosamente el nombre y la huella de la clave antes de confirmar el registro.
           reject: Rechazar
           title: Confirmar registro FASP
-        save: Guardar
-        select_capabilities: Selecciona las capacidades
         sign_in: Iniciar sesión
         status: Estado
         title: Fediverse Auxiliary Service Providers (Proveedores de Servicio Auxiliares del Fediverso)
@@ -527,6 +707,8 @@ es:
       title: Recomendaciones de cuentas a las que seguir
       unsuppress: Restaurar recomendaciones de cuentas a las que seguir
     instances:
+      advisories:
+        title: Avisos de suscripciones de moderación
       audit_log:
         title: Registros de auditoría recientes
         view_all: Ver registros de auditoría completos
@@ -550,6 +732,7 @@ es:
         comment: Nota interna
         description_html: Puedes definir políticas de contenido que se aplicarán a todas las cuentas de este dominio y a cualquiera de sus subdominios.
         limited_federation_mode_description_html: Puedes elegir si permites la federación con este dominio.
+        moderation_subscription: Suscripción de moderación
         policies:
           reject_media: Rechazar multimedia
           reject_reports: Rechazar informes
@@ -597,7 +780,7 @@ es:
       public_comment: Comentario público
       purge: Purgar
       purge_description_html: Si crees que este dominio está desconectado, puedes borrar todos los registros de cuentas y los datos asociados de este dominio de tu almacenamiento. Esto puede llevar un tiempo.
-      title: Instancias conocidas
+      title: Federación
       total_blocked_by_us: Bloqueado por nosotros
       total_followed_by_them: Seguidos por ellos
       total_followed_by_us: Seguido por nosotros
@@ -624,28 +807,119 @@ es:
         '31556952': 1 año
         '86400': 1 día
         '94670856': 3 años
+      format_error: Usa una dirección IP completa o un bloque CIDR.
       new:
         title: Crear nueva regla IP
       no_ip_block_selected: No se han cambiado reglas IP, ya que no se ha seleccionado ninguna
+      reset: Restablecer
+      search: Buscar
       title: Reglas IP
+    moderation_subscriptions:
+      add_new: Añadir suscripción
+      advisory_action: 'Acción: %{action}'
+      advisory_actions:
+        accept: permitir
+        limit: silenciar
+        reject: suspender
+      apply_automatically: Aplicar avisos automáticamente
+      apply_conditions:
+        always: Siempre
+        never: Nunca
+        safely: Solo si no rompe relaciones
+      apply_conditions_hint:
+        always: Siempre aplicar automáticamente las acciones recomendadas. Utiliza esta opción solamente para listas en las que confíes plenamente.
+        never: Nunca aplicar automáticamente las acciones recomendadas. Siempre generar una sugerencia en su lugar.
+        safely: Aplicar las acciones recomendadas, a menos que estas rompan las relaciones con las cuentas seguidas por los usuarios locales. En tal caso, se generará una sugerencia en su lugar.
+      delete: Eliminar
+      destroyed_msg: Se eliminó la suscripción de moderación correctamente
+      empty: Aún no se ha suscrito ninguna lista de moderación.
+      last_synced_at: Última sincronización el
+      list_action: Tipo de suscripción
+      list_actions:
+        accept: Lista de permitidos
+        default: Mixto (Permitir y Denegar)
+        reject: Lista de bloqueos
+      list_actions_hint:
+        accept: Los elementos sin ninguna acción especificada se tratarán como permitidos. Se ignorarán los bloqueos.
+        default: Los elementos sin ninguna acción especificada se tratarán como bloqueos. Los bloqueos y permitidos se tratarán cada uno como lo que son.
+        reject: Los elementos sin ninguna acción especificada se tratarán como bloqueos. Se ignorarán los permitidos.
+      list_actions_short:
+        accept: Lista de permitidos
+        default: Mixto
+        reject: Lista de bloqueos
+      name: Nombre
+      new:
+        create: Suscribirse
+        title: Nueva suscripción de moderación
+      override_unattributed: Reemplazar bloqueos manuales
+      override_unattributed_hint: Permitir a esta suscripción actualizar automáticamente o tomar el control de los bloqueos manuales existentes cuando se apliquen automáticamente los avisos.
+      policies:
+        apply_advisories: Aplica automáticamente los avisos
+        apply_advisories_safely: Aplica automáticamente los avisos que no rompan las relaciones
+        apply_retractions: Aplica automáticamente retracciones
+      priority: Prioridad
+      priority_hint: Las suscripciones de moderación se evalúan por orden de prioridad, las suscripciones con un número más bajo anulan las suscripciones con uno más alto.
+      retract_automatically: Retractar avisos automáticamente
+      retract_automatically_hint: Permitir retractarse o desescalar cambios en las políticas cuando una suscripción elimina un elemento correspondiente. Cuando se activa la retracción automática y existe un aviso equivalente en una lista de prioridad inferior, esta se adoptará. Cuando la retracción automática está desactivada, se generará una sugerencia en su lugar.
+      show:
+        delete_confirm: "¿Seguro que deseas eliminar esta suscripción de moderación?"
+        edit: Editar suscripción
+        empty: Esta suscripción no tiene ningún aviso todavía.
+        title: 'Suscripción de moderación: %{name}'
+      tabs:
+        logs: Registros
+        subscriptions: Suscripciones
+        suggestions: Sugerencias
+      title: Suscripción de moderación
+      type: Tipo
+      types:
+        csv_list: Lista CSV
+      url: URL
+    moderation_subscriptions_logs:
+      title: Registros de suscripciones de moderación
+    moderation_suggestions:
+      actions:
+        accept: Permitir
+        limit: Limitar
+        reject: Suspender
+        retract: Retractar la política actual
+      applied_msg: Se aplicó con éxito la sugerencia para %{target_key}
+      apply_accept: Permitir
+      apply_limit: Limitar
+      apply_reject: Suspender
+      apply_retract: Retractar
+      current_states:
+        accept: actualmente permitido
+        limit: actualmente limitado
+        reject: actualmente suspendido
+      description: Debajo hay sugerencias de tus suscripciones de moderación, ordenadas por prioridad.
+      destroyed_msg: Se descartó con éxito la sugerencia para %{target_key}
+      dismiss: Descartar sugerencias
+      empty: No hay ninguna sugerencia de moderación en este momento.
+      retracted_msg: Se retractó la política para %{target_key} correctamente
+      suggested_from_html: Sugerido por %{link}
+      title: Sugerencias de moderación
+      unable_to_apply_msg: No se pudo aplicar la sugerencia para %{target_key}
     relationships:
       title: Relaciones de %{acct}
     relays:
-      add_new: Añadir un nuevo relés
+      add_new: Añadir un nuevo relé
+      bidirectional: Bidireccional
+      broadcast: Difusión
       delete: Borrar
       description_html: Un <strong>relé de federación</strong> es un servidor intermedio que intercambia grandes volúmenes de publicaciones públicas entre servidores que se suscriben y publican en él. <strong>Puede ayudar a servidores pequeños y medianos a descubrir contenido del fediverso</strong>, que de otra manera requeriría que los usuarios locales siguiesen manualmente a personas de servidores remotos.
       disable: Deshabilitar
       disabled: Deshabilitado
-      enable: Hablitar
-      enable_hint: Una vez conectado, tu servidor se suscribirá a todos las publicaciones públicas de este relé, y comenzará a enviar las publicaciones públicas de este servidor hacia él.
+      enable: Habilitar
       enabled: Habilitado
-      inbox_url: URL del relés
-      pending: Esperando la aprobación del relés
-      save_and_enable: Guardar y conectar
+      opt_in: Inclusión voluntaria
+      opt_out: Exclusión voluntaria
+      pending: Esperando la aprobación del relé
+      save_and_enable: Guardar y habilitar
       setup: Preparar una conexión de relés
-      signatures_not_enabled: Los relés no funcionarán correctamente mientras el modo seguro o el modo de lista blanca estén habilitados
+      signatures_not_enabled: Los relés pueden no funcionar correctamente mientras que el modo seguro o el modo federación limitada está habilitado
       status: Estado
-      title: Releses
+      title: Relés
     report_notes:
       created_msg: "¡El registro de la denuncia se ha creado correctamente!"
       destroyed_msg: "¡El registro de la denuncia se ha borrado correctamente!"
@@ -657,13 +931,15 @@ es:
       action_log: Registro de auditoría
       action_taken_by: Acción tomada por
       actions:
-        delete_description_html: Los mensajes denunciados serán eliminados y se registrará una amonestación para ayudarte a escalar en futuras infracciones por la misma cuenta.
+        delete_description_html: Las publicaciones y/o colecciones informadas se borrarán, y se aplicará una amonestación para ayudarte a escalar futuras acciones sobre la misma cuenta.
+        disable_description_html: Prevenir al usuario hacer uso de la cuenta, pero no eliminar ni ocultar sus contenidos. Esta acción puede ser revertida. Se cerrarán todos los informes contra esta cuenta.
+        force_sensitive_descption_html: Forzar que todos los archivos multimedia adjuntos de este usuario sean marcados como sensibles. Esta acción puede ser revertida. Se cerrarán todos los informes contra esta cuenta.
         mark_as_sensitive_description_html: Los archivos multimedia en los mensajes informados se marcarán como sensibles y se aplicará una amonestación para ayudarte a escalar las futuras infracciones de la misma cuenta.
-        other_description_html: Ver más opciones para controlar el comportamiento de la cuenta y personalizar la comunicación de la cuenta reportada.
         resolve_description_html: No se tomarán medidas contra la cuenta denunciada, no se registrará la amonestación, y se cerrará el informe.
-        silence_description_html: La cuenta será visible sólo para aquellos que ya la sigan o la busquen manualmente, limitando severamente su visibilidad. Siempre puede ser revertido. Cierra todos los informes contra esta cuenta.
-        suspend_description_html: La cuenta y todos sus contenidos serán inaccesibles y finalmente eliminados, e interactuar con ella será imposible. Reversible durante 30 días. Cierra todos los informes contra esta cuenta.
-      actions_description_html: Decide qué medidas tomar para resolver esta denuncia. Si tomas una acción punitiva contra la cuenta denunciada, se le enviará a dicha cuenta una notificación por correo electrónico, excepto cuando se seleccione la categoría <strong>Spam</strong>.
+        silence_description_html: La cuenta solo será visible para aquellos que ya la sigan o la busquen manualmente, limitando severamente su visibilidad. Esta acción puede ser revertida. Se cerrarán todos los informes contra esta cuenta.
+        suspend_description_html: La cuenta y todo su contenido será inaccesible y posteriormente eliminada, y no será posible interactuar con ella. Esta acción puede ser revertida durante los próximos 30 días. Se cerrarán todos los informes contra esta cuenta.
+        warn_description_html: Utilízalo para enviar una advertencia al usuario, sin ejecutar ninguna otra acción.
+      actions_description_html: Decide qué acción tomar para resolver esta denuncia. Si tomas una acción punitiva contra la cuenta denunciada, podrás seleccionar qué aparecerá en la notificación que se le enviará por correo electrónico, excepto cuando se seleccione la categoría <strong>Spam</strong>.
       actions_description_remote_html: Decide qué medidas tomar para resolver este informe. Esto solo afectará a la forma en que <strong>tu servidor</strong> se comunica con esta cuenta remota y gestiona su contenido.
       actions_no_posts: Este informe no tiene ningún mensaje asociado para eliminar
       add_to_report: Añadir más al reporte
@@ -677,13 +953,14 @@ es:
       cancel: Cancelar
       category: Categoría
       category_description_html: La razón por la que se reportó esta cuenta o contenido será citada en las comunicaciones con la cuenta reportada
+      collections: Colecciones (%{count})
       comment:
         none: Ninguno
       comment_description_html: 'Para proporcionar más información, %{name} escribió:'
       confirm: Confirmar
       confirm_action: Confirmar acción de moderación contra @%{acct}
       created_at: Denunciado
-      delete_and_resolve: Eliminar publicaciones
+      delete_and_resolve: Borrar contenido
       forwarded: Reenviado
       forwarded_replies_explanation: Este informe es de un usuario remoto y sobre contenido remoto. Se le ha enviado porque el contenido reportado es en respuesta a uno de sus usuarios.
       forwarded_to: Reenviado a %{domain}
@@ -706,23 +983,34 @@ es:
       report: 'Reportar #%{id}'
       reported_account: Cuenta reportada
       reported_by: Reportado por
+      reported_content: Contenido reportado
       reported_with_application: Informado a través de la aplicación
       resolved: Resuelto
       resolved_msg: "¡La denuncia se ha resuelto correctamente!"
       skip_to_actions: Ir directamente a las acciones
       status: Estado
-      statuses: Contenido reportado
+      statuses: Publicaciones (%{count})
       statuses_description_html: El contenido ofensivo se citará en la comunicación con la cuenta reportada
       summary:
+        account_action_preamble_html:
+          one: Del informe <a href="%{report_path}">#%{report}</a> con %{count} publicación seleccionada
+          other: Del informe <a href="%{report_path}">#%{report}</a> con %{count} publicaciones seleccionadas
+          zero: Del informe <a href="%{report_path}">#%{report}</a> sin publicaciones seleccionadas
         action_preambles:
           delete_html: 'Estás a punto de <strong>eliminar</strong> algunos de los mensajes de <strong>@%{acct}</strong>. Esto hará:'
+          disable_html: 'Estás a punto de <strong>congelar</strong> la cuenta <strong>@%{acct}</strong>. Esta acción:'
           mark_as_sensitive_html: 'Estás a punto de <strong>marcar</strong> algunas de las publicaciones de <strong>@%{acct}</strong>como <strong>sensibles</strong>. Esto hará:'
+          none_html: 'Estás a punto de <strong>amonestar</strong> la cuenta <strong>@%{acct}</strong>. Esta acción:'
+          sensitive_html: 'Estás a punto de <strong>marcar</strong> la cuenta <strong>@%{acct}</strong> como <strong>sensible</strong>. Esta acción:'
           silence_html: 'Estás a punto de <strong>limitar</strong> la cuenta de <strong>@%{acct}</strong>. Esto hará:'
           suspend_html: 'Estás a punto de <strong>suspender</strong> la cuenta de <strong>@%{acct}</strong>. Esto hará:'
         actions:
           delete_html: Eliminar los mensajes ofensivos
+          disable_html: Evitará que el usuario utilice su cuenta, pero no eliminará ni ocultará sus contenidos
           mark_as_sensitive_html: Marcar los mensajes ofensivos como sensibles
-          silence_html: Limitar severamente el alcance de <strong>@%{acct}</strong> haciendo que su perfil y contenido sólo sean visibles para las personas que ya lo siguen o que consulten manualmente su perfil
+          none_html: Enviará una advertencia al usuario, sin ejecutar ninguna otra acción
+          sensitive_html: Forzará que todos los archivos multimedia de este usuario sean marcados como sensibles
+          silence_html: Limitar severamente el alcance de <strong>@%{acct}</strong> haciendo que su perfil y contenido solo sean visibles para las personas que ya lo siguen o que consulten manualmente su perfil
           suspend_html: Suspender <strong>@%{acct}</strong>, haciendo su perfil y contenido inaccesibles y la interacción con la cuenta imposible
         close_report: 'Marcar informe #%{id} como resuelto'
         close_reports_html: Marcar <strong>todos los</strong> informes contra <strong>@%{acct}</strong> como resueltos
@@ -746,6 +1034,7 @@ es:
       categories:
         administration: Administración
         devops: DevOps
+        email: Correo electrónico
         invites: Invitaciones
         moderation: Moderación
         special: Especial
@@ -762,6 +1051,8 @@ es:
         administrator_description: Los usuarios con este permiso saltarán todos los permisos
         delete_user_data: Borrar Datos de Usuario
         delete_user_data_description: Permite a los usuarios eliminar los datos de otros usuarios sin demora
+        invite_bypass_approval: Invitar usuarios sin revisión
+        invite_bypass_approval_description: Permite registrarse a las personas invitadas al servidor por estos usuarios sin la aprobación de la moderación
         invite_users: Invitar usuarios
         invite_users_description: Permite a los usuarios invitar a nuevas personas al servidor
         manage_announcements: Administrar Anuncios
@@ -772,8 +1063,10 @@ es:
         manage_blocks_description: Permite a los usuarios bloquear proveedores de correo electrónico y direcciones IP
         manage_custom_emojis: Administrar Emojis Personalizados
         manage_custom_emojis_description: Permite a los usuarios gestionar emojis personalizados en el servidor
+        manage_email_subscriptions: Administrar suscripciones de correo electrónico
+        manage_email_subscriptions_description: Permite a los usuarios con este permiso habilitar la función del boletín de noticias por correo electrónico para su cuenta
         manage_federation: Administrar Federación
-        manage_federation_description: Permite a los usuarios bloquear o permitir la federación con otros dominios, y controlar la entregabilidad
+        manage_federation_description: Permite a los usuarios bloquear o permitir la federación con otros dominios, y controlar la capacidad de entrega
         manage_invites: Administrar Invitaciones
         manage_invites_description: Permite a los usuarios navegar y desactivar los enlaces de invitación
         manage_reports: Administrar Informes
@@ -800,6 +1093,7 @@ es:
         view_devops_description: Permite a los usuarios acceder a los paneles de control Sidekiq y pgHero
         view_feeds: Visualización de cronologías y tendencias
         view_feeds_description: Permitir a los usuarios acceder a las cronologías públicas y tendencias sin importar la configuración del servidor
+      requires_2fa: Requiere autenticación en dos pasos
       title: Roles
     rules:
       add_new: Añadir norma
@@ -814,6 +1108,119 @@ es:
       translation: Traducción
       translations: Traducciones
       translations_explanation: Opcionalmente, puedes añadir traducciones para las reglas. Se mostrará el valor por defecto si no hay ninguna versión traducida disponible. Por favor, asegúrate siempre de que cualquier traducción proporcionada esté sincronizada con el valor por defecto.
+    server_checks:
+      categories:
+        completed:
+          title: Completado
+        critical:
+          title: Crítico
+        error:
+          title: Errores
+        ignored:
+          title: Ignorado
+        suggestion:
+          title: Sugerencias
+        unprocessed:
+          title: Sin procesar
+        warning:
+          title: Advertencias
+      checks:
+        database_schema:
+          error:
+            title: Se produjo un error al comprobar el esquema de la base de datos
+          ok:
+            title: No hay ninguna migración de base de datos pendiente
+          pending:
+            lead_html: Por favor, ejecútalas para asegurarte de que la aplicación se comporta como se espera
+            title: Hay migraciones de base de datos pendientes
+          running:
+            title: Tu servidor está comprobando el esquema de base de datos
+          unprocessed:
+            title: Tu servidor aún no ha comprobado el esquema de base de datos
+        elastic_search:
+          error:
+            title: Se produjo un error al comprobar la configuración de Elasticsearch
+          ok:
+            title: Elasticsearch está configurado sin problemas
+          pending:
+            lead:
+              analysis_index_mismatch_html: La configuración del analizador de índices Elasticsearch está desactualizada. Por favor ejecute <code>tootctl search deploy --only-mapping --only=%{mismatched_specifications_indexes_str}</code>
+              cluster_health_red_html: El estado del clúster de Elasticsearch no es saludable (estado rojo), las funciones de búsqueda no están disponibles
+              cluster_health_yellow_html: El estado del clúster de Elasticsearch no es saludable (estado amarillo), puede que quieras investigar la razón
+              index_mismatch_html: Los mapeos de índices de Elasticsearch están desactualizados. Ejecuta <code>tootctl search deploy --only=%{mismatched_indexes_str}</code>
+              preset_html: Tu clúster de Elasticsearch tiene más de un nodo, pero Mastodon no está configurado para usarlos
+              preset_single_node_html: Tu clúster de Elasticsearch solo tiene un nodo, <code>ES_PRESET</code> debe establecerse a <code>single_node_cluster</code>
+              reset_chewy_html: Tu índice de sistema de Elasticsearch está desactualizado debido a un cambio de configuración. Ejecuta <code>tootctl search deploy --reset-chewy</code> para actualizarlo
+              running_check_html: No se pudo conectar a Elasticsearch. Por favor, comprueba que está ejecutándose, o desactiva la búsqueda de texto completo
+              version_check_html: Se está ejecutando Elasticsearch %{running_version}, pero se necesita Elasticsearch %{required_version}
+            title: Hay problemas con Elasticsearch
+          running:
+            title: El servidor está comprobando la configuración de Elasticsearch
+          unprocessed:
+            title: El servidor aún no ha comprobado la configuración de Elasticsearch
+        media_privacy:
+          error:
+            title: Hubo un error al comprobar la privacidad multimedia de tu servidor
+          ok:
+            title: La privacidad multimedia del servidor es segura
+          pending:
+            lead:
+              upload_check_privacy_error_html: Tu servidor web está mal configurado
+              upload_check_privacy_error_object_storage_html: Tu almacén de objetos está mal configurado
+            title: La privacidad de tus usuarios está en riesgo
+          running:
+            title: El servidor está comprobando el estado de privacidad
+          unprocessed:
+            title: El servidor aún no ha comprobado el estado de privacidad
+        rules:
+          error:
+            title: Hubo un error al comprobar las reglas de tu servidor
+          ok:
+            title: Las reglas de tu servidor están establecidas
+          pending:
+            lead_html: Tu servidor no tiene reglas publicadas. Las reglas claras ayudan a moderar y a establecer expectativas
+            title: Configurar reglas del servidor
+          running:
+            title: El servidor está comprobando tus reglas
+          unprocessed:
+            title: El servidor aún no ha comprobado si hay reglas
+        sidekiq_process:
+          error:
+            title: Hubo un error al comprobar la configuración de Sidekiq
+          ok:
+            title: Sidekiq está configurado sin problemas
+          pending:
+            lead_html: No hay ningún proceso Sidekiq ejecutándose para la(s) cola(s) %{missing_queues_str}
+            title: Por favor, revisa tu configuración de Sidekiq
+          running:
+            title: El servidor está comprobando la configuración de Sidekiq
+          unprocessed:
+            title: El servidor aún no ha comprobado la configuración de Sidekiq
+        software_version:
+          error:
+            title: Hubo un error al comprobar las actualizaciones de software
+          ok:
+            title: Tu instancia de Mastodon está actualizada
+          pending:
+            lead:
+              patch_html: Hay una actualización disponible con corrección de errores de Mastodon
+              regular_html: Hay una nueva versión de Mastodon disponible
+              urgent_html: Hay disponible una actualización crítica de Mastodon, por favor actualiza lo antes posible
+            title: Actualiza tu instancia de Mastodon
+          running:
+            title: El servidor está comprobando si hay alguna actualización de software pendiente
+          unprocessed:
+            title: El servidor aún no ha comprobado las actualizaciones de software
+      ignore:
+        label: Ignorar
+      lead: Recomendaciones para mantener su servidor seguro, acogedor y eficiente.
+      recommendations:
+        title: Recomendaciones
+      restore:
+        label: Restablecer
+      setup:
+        label: Configurar
+      title: Salud del Servidor
     settings:
       about:
         manage_rules: Administrar reglas del servidor
@@ -836,16 +1243,17 @@ es:
         danger_zone: Zona peligrosa
         preamble: Controlar cómo el contenido generado por el usuario se almacena en Mastodon.
         title: Retención de contenido
+      crawlers:
+        preamble: Controla cómo los bots (bien intencionados) como los rastreadores de motores de búsqueda pueden interactuar con tu servidor de Mastodon. Los bots maliciosos pueden ignorar estos ajustes y deben ser bloqueados a nivel de red.
+        title: Controles para rastreadores
       default_noindex:
         desc_html: Afecta a todos los usuarios que no han cambiado esta configuración por sí mismos
         title: Excluir por defecto a los usuarios de la indexación del motor de búsqueda
       discovery:
         follow_recommendations: Recomendaciones de cuentas
         preamble: Exponer contenido interesante es fundamental para incorporar nuevos usuarios que pueden no conocer a nadie en Mastodon. Controla cómo funcionan en tu servidor las diferentes opciones de descubrimiento.
-        privacy: Privacidad
         profile_directory: Directorio de perfiles
-        public_timelines: Lineas de tiempo públicas
-        publish_statistics: Publicar estadísticas
+        public_timelines: Líneas de tiempo públicas
         title: Descubrimiento
         trends: Tendencias
         wrapstodon: Wrapstodon
@@ -853,16 +1261,34 @@ es:
         all: A todos
         disabled: A nadie
         users: Para los usuarios locales que han iniciado sesión
+      external:
+        directory: Directorio del Servidor
+        opt_in_server_directory:
+          description: Permite que tu servidor aparezca listado en los directorios de servidor, como el de https://joinmastodon.org/servers.
+          title: Incluir tu servidor en el directorio de servidores
+        opt_in_server_recommendation:
+          description: Permite que tu servidor sea recomendado al momento de registrarse en aplicaciones, como los clientes oficiales Mastodon.
+          title: Incluir tu servidor en las recomendaciones de servidor
+        preamble: Controla cuánta información sobre tu servidor se comparte con otros servicios, y qué tan fácil de encontrar debería ser tu servidor.
+        privacy: Privacidad
+        publish_statistics: Publicar estadísticas
+        title: Descubrimiento Externo
       feed_access:
         modes:
           authenticated: Solo usuarios autenticados
           disabled: Requerir un rol de usuario específico
           public: Todos
       landing_page:
+        hints:
+          about_html: Una página con la descripción, información de contacto, reglas y otra información relevante de este servidor.
+          local_feed_html: Una cronología con los mensajes más recientes de los usuarios en este servidor.
+          overview_html: Una página que muestra la descripción de tu servidor junto a las publicaciones locales más recientes de los usuarios en este servidor.
+          trends_html: Una página destacando lo que es popular en este servidor en este momento.
         values:
-          about: Acerca de
+          about: Página sobre el servidor
           local_feed: Cronología local
-          trends: Tendencias
+          overview: Resumen
+          trends: En tendencia
       registrations:
         moderation_recommandation: Por favor, ¡asegúrate de tener un equipo de moderación adecuado y reactivo antes de abrir los registros a todo el mundo!
         preamble: Controla quién puede crear una cuenta en tu servidor.
@@ -875,24 +1301,37 @@ es:
         warning_hint: Recomendamos el uso de “Se requiere aprobación para registrarse” a menos que estés seguro de que tu equipo de moderación puede manejar el spam y los registros maliciosos en un tiempo razonable.
       security:
         authorized_fetch: Requerir autenticación de servidores federados
-        authorized_fetch_hint: Requerir autenticación de servidores federados permite un cumplimiento más estricto tanto de los bloqueos a nivel de usuario como a nivel de servidor. Sin embargo, esto se produce a costa de una penalización en el rendimiento, reduce el alcance de tus respuestas y puede introducir problemas de compatibilidad con algunos servicios federados. Además, esto no impedirá que actores dedicados obtengan tus cuentas y publicaciones públicas.
+        authorized_fetch_hint: Decidir cuándo los servidores remotos requieren autenticación para obtener contenido de este servidor.
+        authorized_fetch_hints:
+          actors: Requerir autenticación para perfiles permite tener un seguimiento de qué servidor ha descubierto cada una de las cuentas locales, lo que puede reducir enormemente la cantidad de peticiones necesarias para notificar a los servidores sobre la eliminación de una cuenta. Esta opción lleva associado un pequeño coste de rendimiento al servir perfiles, debido a dicho seguimiento, y a la imposibilidad del proxy inverso de poder usar la antememoria para las respuestas a estas solicitudes. Esto también podría introducir problemas de compatibilidad con algunos servicios federados.
+          all: Además de los beneficios e inconvenientes de requerir autenticación para los perfiles, requerir la autenticación incondicional a servidores federados permite un cumplimiento más estricto tanto de los bloqueos a nivel de usuario como a nivel de servidor, pero también previene el uso de la antememoria para la mayoría de las solicitudes. También reducirá el alcance de tus respuestas, ya que se desactivará el reenvío de las respuestas hacia otros servidores.
+          none: Requerir autenticación solo cuando sea estrictamente necesario permite al proxy inverso usar la antememoria para más solicitudes. Esta opción puede ser eliminada en el futuro. Úsala solo si las otras opciones causan problemas.
+        authorized_fetch_modes:
+          actors: Para perfiles y contenido privado
+          all: Para cada solicitud
+          none: Solo para contenido privado
         authorized_fetch_overridden_hint: No puedes cambiar esta configuración porque está sobreescrita por una variable de entorno.
         federation_authentication: Forzar autenticación federada
       title: Ajustes del servidor
     site_uploads:
       delete: Eliminar archivo subido
       destroyed_msg: "¡Carga del sitio eliminada con éxito!"
+    skip_to_content: Saltar al contenido
     software_updates:
       critical_update: Crítica— por favor actualiza rápidamente
       description: Se recomienda mantener actualizada tu instalación de Mastodon para beneficiarte de las últimas correcciones y características. Además, a veces es crítico actualizar Mastodon de manera oportuna para evitar problemas de seguridad. Por estas razones, Mastodon comprueba si hay actualizaciones cada 30 minutos, y te notificará de acuerdo a tus preferencias de notificación por correo electrónico.
       documentation_link: Aprender más
+      nearing_eol: El soporte para la rama que estás ejecutando se acabará el %{date}. Por favor, considera actualizar.
       release_notes: Notas de la versión
+      supported_until: El soporte termina el %{date}
       title: Actualizaciones disponibles
       type: Tipo
       types:
         major: Versión principal
         minor: Versión menor
         patch: Versión de parche — correcciones de errores y cambios fáciles de aplicar
+      unsupported_branch: La rama que estás ejecutando no tiene soporte. Por favor, actualiza lo antes posible.
+      unsupported_since: Sin soporte desde el %{date}
       version: Versión
     statuses:
       account: Autor
@@ -939,50 +1378,6 @@ es:
       appeal_approved: Apelado
       appeal_pending: Apelación pendiente
       appeal_rejected: Apelación rechazada
-    system_checks:
-      database_schema_check:
-        message_html: Hay migraciones pendientes de la base de datos. Por favor, ejecútalas para asegurarte de que la aplicación funciona como debería
-      elasticsearch_analysis_index_mismatch:
-        message_html: La configuración del analizador de índices de Elasticsearch no está actualizada. Por favor, ejecute <code>tootctl search deploy --only-mapping --only=%{value}</code>
-      elasticsearch_health_red:
-        message_html: El estado del clúster de Elasticsearch no es saludable (estado rojo), las funciones de búsqueda no están disponibles
-      elasticsearch_health_yellow:
-        message_html: El estado del clúster de Elasticsearch no es saludable (estado amarillo), es posible que quieras investigar la razón
-      elasticsearch_index_mismatch:
-        message_html: Las asignaciones de índices de Elasticsearch están desactualizadas. Por favor, ejecute <code>tootctl search deploy --only=%{value}</code>
-      elasticsearch_preset:
-        action: Ver documentación
-        message_html: Tu clúster de Elasticsearch tiene más de un nodo, pero Mastodon no está configurado para usarlos.
-      elasticsearch_preset_single_node:
-        action: Ver documentación
-        message_html: Tu clúster de Elasticsearch solo tiene un nodo, <code>ES_PRESET</code> debe establecerse a <code>single_node_cluster</code>.
-      elasticsearch_reset_chewy:
-        message_html: Tu sistema de indexado Elasticsearch está desactualizado debido a un cambio de configuración. Ejecute <code>tootctl search deploy --reset-chewy</code> para actualizarlo.
-      elasticsearch_running_check:
-        message_html: No se pudo conectar a Elasticsearch. Por favor, comprueba que está ejecutándose, o desactiva la búsqueda de texto completo
-      elasticsearch_version_check:
-        message_html: 'Versión incompatible de Elasticsearch: %{value}'
-        version_comparison: Elasticsearch %{running_version} se está ejecutando pero se necesita Elasticsearch %{required_version}
-      rules_check:
-        action: Administrar reglas del servidor
-        message_html: No ha definido ninguna regla del servidor.
-      sidekiq_process_check:
-        message_html: No hay ningún proceso Sidekiq en ejecución para la(s) cola(s) %{value}. Por favor, revise su configuración de Sidekiq
-      software_version_check:
-        action: Ver actualizaciones disponibles
-        message_html: Hay disponible una actualización de Mastodon.
-      software_version_critical_check:
-        action: Ver actualizaciones disponibles
-        message_html: Una actualización crítica de Mastodon está disponible, por favor actualiza lo antes posible.
-      software_version_patch_check:
-        action: Ver actualizaciones disponibles
-        message_html: Hay una actualización de Mastodon disponible con corrección de errores.
-      upload_check_privacy_error:
-        action: Haga clic aquí para obtener más información
-        message_html: "<strong>Su servidor web está mal configurado. La privacidad de sus usuarios está en riesgo.</strong>"
-      upload_check_privacy_error_object_storage:
-        action: Haga clic aquí para obtener más información
-        message_html: "<strong>El almacenamiento de su objeto está mal configurado. La privacidad de sus usuarios está en riesgo.</strong>"
     tags:
       moderation:
         not_trendable: No puede ser tendencia
@@ -1012,7 +1407,7 @@ es:
       generate: Usar plantilla
       generates:
         action: Generar
-        chance_to_review_html: "<strong>Los términos del servicio generados no se publicarán automáticamente..</strong> Tendrás la oportunidad de revisar el resultado. Por favor, rellena los detalles necesarios para continuar."
+        chance_to_review_html: "<strong>Los términos del servicio generados no se publicarán automáticamente.</strong> Tendrás la oportunidad de revisar el resultado. Por favor, rellena los detalles necesarios para continuar."
         explanation_html: La plantilla de términos de servicio ofrecida es únicamente para propósito informativo, y no debería ser considerada asesoramiento legal sobre ningún tema. Por favor, consulta con tu propio consejo legal sobre tu situación y las cuestiones legales específicas que tengas.
         title: Configuración de términos del servicio
       going_live_on_html: En vigor desde %{date}
@@ -1028,7 +1423,7 @@ es:
         send_to_all:
           one: Enviar %{display_count} correo electrónico
           other: Enviar %{display_count} correos electrónicos
-        title: Vista previa de la notificación de términos del servicios
+        title: Vista previa de la notificación de términos del servicio
       publish: Publicar
       published_on_html: Publicado el %{date}
       save_draft: Guardar borrador
@@ -1050,16 +1445,18 @@ es:
         description_html: Estos son enlaces que actualmente están siendo compartidos mucho por las cuentas desde las que tu servidor ve los mensajes. Pueden ayudar a tus usuarios a averiguar qué está pasando en el mundo. Ningún enlace se muestren públicamente hasta que autorice al dominio. También puede permitir o rechazar enlaces individuales.
         disallow: Rechazar enlace
         disallow_provider: Rechazar medio
-        no_link_selected: No se cambió ningún enlace ya que no se seleccionó ninguno
+        no_link_selected: No se cambió ningún enlace, ya que no se seleccionó ninguno
         publishers:
-          no_publisher_selected: No se cambió ningún editor ya que no se seleccionó ninguno
+          no_publisher_selected: No se cambió ningún editor, ya que no se seleccionó ninguno
         shared_by_over_week:
           one: Compartido por una persona durante la última semana
           other: Compartido por %{count} personas durante la última semana
         title: Enlaces en tendencia
-        usage_comparison: Compartido %{today} veces hoy, comparado con %{yesterday} ayer
+        usage_comparison:
+          one: Compartido %{count} vez hoy, comparado con %{yesterday} ayer
+          other: Compartido %{count} veces hoy, comparado con %{yesterday} ayer
       not_allowed_to_trend: No permitido para tendencia
-      only_allowed: Sólo las permitidas
+      only_allowed: Solo las permitidas
       pending_review: Revisión pendiente
       preview_card_providers:
         allowed: Los enlaces de este medio pueden ser tendencia
@@ -1074,15 +1471,15 @@ es:
         confirm_allow_account: "¿Estás seguro de que deseas permitir las cuentas seleccionadas?"
         confirm_disallow: "¿Estás seguro de que deseas restringir los estados seleccionados?"
         confirm_disallow_account: "¿Estás seguro de que deseas restringir las cuentas seleccionadas?"
-        description_html: Estos son publicaciones que tu servidor conoce que están siendo compartidas y marcadas como favoritas mucho en este momento. Pueden ayudar a tus usuarios nuevos y retornantes a encontrar más personas a las que seguir. No hay mensajes que se muestren públicamente hasta que apruebes el autor y el autor permita que su cuenta sea sugerida a otros. También puedes permitir o rechazar mensajes individuales.
+        description_html: Estas son publicaciones que tu servidor conoce que están siendo muy compartidas y marcadas como favoritas en este momento. Pueden ayudar a tus usuarios nuevos y retornantes a encontrar más personas a las que seguir. No hay mensajes que se muestren públicamente hasta que apruebes el autor y el autor permita que su cuenta sea sugerida a otros. También puedes permitir o rechazar mensajes individuales.
         disallow: No permitir publicación
         disallow_account: No permitir autor
-        no_status_selected: No se cambió ninguna publicación en tendencia ya que no se seleccionó ninguna
+        no_status_selected: No se cambió ninguna publicación en tendencia, ya que no se seleccionó ninguna
         not_discoverable: El autor no ha optado por ser detectable
         shared_by:
           one: Compartido o marcado como favorito una vez
-          other: Compatido o marcado como favorito %{friendly_count} veces
-        title: Publicaciones destacadas
+          other: Compartido o marcado como favorito %{friendly_count} veces
+        title: Publicaciones en Tendencia
       tags:
         current_score: Puntuación actual %{score}
         dashboard:
@@ -1093,7 +1490,7 @@ es:
           tag_uses_measure: usos totales
         description_html: Estos son etiquetas que están apareciendo en muchas publicaciones que llegan a tu servidor. Pueden ayudar a tus usuarios a averiguar de qué es lo que más hablan las personas en estos momentos. No hay etiquetas que se muestren públicamente hasta que las apruebes.
         listable: Pueden ser recomendadas
-        no_tag_selected: No se cambió ninguna etiqueta ya que no se seleccionó ninguna
+        no_tag_selected: No se cambió ninguna etiqueta, ya que no se seleccionó ninguna
         not_listable: No serán recomendadas
         not_trendable: No aparecerán en tendencias
         not_usable: No pueden ser usadas
@@ -1102,12 +1499,15 @@ es:
         trendable: Pueden aparecer en tendencias
         trending_rank: Tendencia n.º %{rank}
         usable: Pueden usarse
-        usage_comparison: Usada %{today} veces hoy, comparado con %{yesterday} ayer
+        usage_comparison:
+          one: Usada %{count} vez hoy, comparado con %{yesterday} ayer
+          other: Usada %{count} veces hoy, comparado con %{yesterday} ayer
         used_by_over_week:
           one: Usada por una persona durante la última semana
           other: Usada por %{count} personas durante la última semana
       title: Recomendaciones y Tendencias
       trending: En tendencia
+    update_available: Actualización disponible
     username_blocks:
       add_new: Añadir nueva
       block_registrations: Bloquear registros
@@ -1130,9 +1530,19 @@ es:
     warning_presets:
       add_new: Añadir nuevo
       delete: Borrar
-      edit_preset: Editar aviso predeterminado
-      empty: Aún no has definido ningún preajuste de advertencia.
-      title: Preajustes de advertencia
+      dropdown:
+        all_actions: Todas las acciones
+        delete: Eliminar
+        disable: Congelar
+        mark_as_sensitive: Marcar como sensible
+        none: Advertencia
+        sensitive: Sensible
+        silence: Limitar
+        suspend: Suspender
+      edit_preset: Editar plantilla de respuesta
+      empty: No has configurado ninguna plantilla de respuesta aún.
+      navigation_title: Plantillas de respuesta
+      title: Plantillas de respuesta de Moderación
     webhooks:
       add_new: Añadir endpoint
       delete: Eliminar
@@ -1157,6 +1567,15 @@ es:
     auto_close_registrations:
       body: Debido a la falta de moderadores activos, los registros en %{instance} han sido cambiados automáticamente para requerir revisión manual, para evitar que %{instance} se utilice potencialmente como plataforma por malos actores. Puedes volver a cambiarlo para abrir los registros en cualquier momento.
       subject: Se ha cambiado automáticamente el registro de %{instance} para requerir aprobación
+    end_of_support_out_of_support_warning:
+      body: La versión de Mastodon actualmente en uso en tu servidor ya no tiene soporte. ¡Te recomendamos que actualices lo antes posible!
+      subject: "¡Mastodon %{branch} usado en %{instance} no tiene soporte!"
+    end_of_support_three_months_warning:
+      body: La versión de Mastodon actualmente en uso en tu servidor dejará de tener soporte en 3 meses. Es posible que quieras actualizar a una rama más reciente con antelación.
+      subject: El soporte para Mastodon %{branch} usado en %{instance} terminará en 3 meses.
+    end_of_support_two_weeks_warning:
+      body: La versión de Mastodon actualmente en uso en tu servidor dejará de ser compatible en 2 semanas. Te recomendamos que actualices a una rama más reciente con antelación.
+      subject: El soporte para Mastodon %{branch} usado en %{instance} terminará en 2 semanas.
     new_appeal:
       actions:
         delete_statuses: para eliminar sus mensajes
@@ -1165,19 +1584,25 @@ es:
         none: una advertencia
         sensitive: para marcar su cuenta como sensible
         silence: para limitar su cuenta
-        suspend: suspender su cuenta
+        suspend: para suspender su cuenta
       body: "%{target} está apelando a una solicitud de moderación de %{action_taken_by} el %{date}, del tipo %{type}. Ellos escribieron:"
       next_steps: Puedes aprobar la apelación para deshacer la decisión de moderación, o ignorarla.
       subject: "%{username} está apelando a una decisión de moderación en %{instance}"
     new_critical_software_updates:
       body: Se han lanzado nuevas versiones críticas de Mastodon, ¡es posible que quieras actualizar lo antes posible!
       subject: "¡Hay actualizaciones de Mastodon críticas disponibles para %{instance}!"
+    new_moderation_suggestions:
+      body: Las listas de moderación a las que está suscrito tu servidor han publicado nuevas sugerencias.
+      subject: "¡Nuevas sugerencias de moderación disponibles para %{instance}!"
     new_pending_account:
-      body: Los detalles de la nueva cuenta están abajos. Puedes aprobar o rechazar esta aplicación.
+      body: Los detalles de la nueva cuenta están abajo. Puedes aprobar o rechazar esta aplicación.
       subject: Nueva cuenta para revisión en %{instance} (%{username})
+    new_pending_accounts:
+      body: Se han creado nuevas cuentas en %{instance}. Como tu servidor está configurado para posponer correos de confirmación después de la aprobación de moderación, esas cuentas no han podido verificar su dirección de correo electrónico aún. Tienes los detalles de las nuevas cuentas a continuación. Puedes aprobar o rechazar estas solicitudes.
+      subject: Nuevas cuentas para revisar en %{instance}
     new_report:
       body: "%{reporter} ha reportado a %{target}"
-      body_remote: Alguien de %{domain} a reportado a %{target}
+      body_remote: Alguien de %{domain} ha reportado a %{target}
       subject: Nuevo informe para %{instance} (#%{id})
     new_software_updates:
       body: Se han liberado nuevas versiones de Mastodon, ¡es posible que quieras actualizar!
@@ -1203,7 +1628,6 @@ es:
     animations_and_accessibility: Animaciones y accesibilidad
     boosting_preferences: Preferencias de impulso
     boosting_preferences_info_html: "<strong>Consejo:</strong> Sin importar los ajustes, pulsar <kbd>Mayus</kbd> al hacer <kbd>clic</kbd> en el icono de %{icon} Impulsar, dará impulso inmediatamente."
-    discovery: Descubrir
     localization:
       body: Mastodon es traducido con la ayuda de voluntarios.
       guide_link: https://es.crowdin.com/project/mastodon
@@ -1211,15 +1635,14 @@ es:
     sensitive_content: Contenido sensible
   application_mailer:
     notification_preferences: Cambiar preferencias de correo electrónico
-    salutation: "%{name}:"
-    settings: 'Cambiar preferencias de correo: %{link}'
+    salutation: "%{name},"
     unsubscribe: Cancelar suscripción
     view: 'Vista:'
     view_profile: Ver perfil
     view_status: Ver publicación
   applications:
     created: Aplicación creada exitosamente
-    destroyed: Apicación eliminada exitosamente
+    destroyed: Aplicación eliminada exitosamente
     logout: Cerrar sesión
     regenerate_token: Regenerar token de acceso
     token_regenerated: Token de acceso regenerado exitosamente
@@ -1262,6 +1685,7 @@ es:
     progress:
       confirm: Confirmar dirección de correo
       details: Tus detalles
+      list: Progreso de registro
       review: Nuestra revisión
       rules: Aceptar reglas
     providers:
@@ -1277,16 +1701,22 @@ es:
       invited_by: 'Puedes unirte a %{domain} gracias a la invitación que has recibido de:'
       preamble: Estas son establecidas y aplicadas por los moderadores de %{domain}.
       preamble_invited: Antes de continuar, por favor, revisa las reglas básicas establecidas por los moderadores de %{domain}.
+      read_more: Leer más
       title: Algunas reglas básicas.
       title_invited: Has sido invitado.
     security: Cambiar contraseña
     set_new_password: Establecer nueva contraseña
     setup:
+      correct_email: Corregir dirección
       email_below_hint_html: Comprueba tu carpeta de correo no deseado o solicita otro enlace de confirmación. Puedes corregir tu dirección de correo electrónico si está mal.
       email_settings_hint_html: Haz clic en el enlace que enviamos a %{email} para comenzar a usar Mastodon. Estaremos esperando aquí mismo.
+      email_settings_hint_wait_html: Tu solicitud está siendo revisada. Pronto recibirás un correo en %{email}. Una vez que lo recibas, clica en el enlace para empezar a utilizar Mastodon. Estaremos esperándote.
       link_not_received: "¿No recibiste un enlace?"
       new_confirmation_instructions_sent: "¡Recibirás un nuevo correo electrónico con el enlace de confirmación en unos minutos!"
       title: Revisa tu bandeja de entrada
+      title_wait: Revisa tu bandeja de entrada
+      wrong_email: "¿Dirección de correo incorrecta?"
+      wrong_email_below_hint_html: "¡Que no cunda el pánico! Puedes corregir la dirección de correo justo debajo."
     sign_in:
       preamble_html: Inicia sesión con tus credenciales de <strong>%{domain}</strong>. Si tu cuenta está alojada en un servidor diferente, no podrás iniciar sesión aquí.
       title: Iniciar sesión en %{domain}
@@ -1323,6 +1753,12 @@ es:
     auto: Automático
     dark: Oscuro
     light: Claro
+  color_theme:
+    cyan: Cian
+    indigo: Índigo
+    lime: Lima
+    orange: Naranja
+    pink: Rosa
   contrast:
     auto: Automático
     high: Alto
@@ -1350,9 +1786,11 @@ es:
   deletes:
     challenge_not_passed: Los datos introducidos son incorrectos
     confirm_password: Ingresa tu contraseña actual para demostrar tu identidad
-    confirm_username: Escribe tu nombre de usuario para confirmar
+    confirm_username: Confirma el nombre de usuario
+    confirm_username_hint_html: Escribe <code>%{username}</code> para confirmar la cuenta que deseas eliminar
     proceed: Eliminar cuenta
     success_msg: Tu cuenta se eliminó con éxito
+    title: Eliminar cuenta %{acct}
     warning:
       before: 'Antes de continuar, por favor lee con atención las siguientes notas:'
       caches: El contenido que ha sido almacenado en caché por otros servidores puede persistir
@@ -1369,6 +1807,7 @@ es:
       action_taken: Acción realizada
       appeal: Apelar
       appeal_approved: Esta amonestación fue apelada exitosamente y ya no es válida
+      appeal_handled_by: Apelación gestionada por
       appeal_rejected: Se rechazó la apelación
       appeal_submitted_at: Apelación enviada
       appealed_msg: Tu apelación fue enviada. Si se aprueba, se te notificará.
@@ -1395,15 +1834,50 @@ es:
       your_appeal_pending: Has enviado una apelación
       your_appeal_rejected: Tu apelación ha sido rechazada
   edit_profile:
-    basic_information: Información básica
-    hint_html: "<strong>Personaliza lo que la gente ve en tu perfil público junto a tus publicaciones.</strong> Es más probable que otras personas te sigan e interactúen contigo cuando completas tu perfil y foto."
-    other: Otros
+    privacy_redesign_body: La opción de mostrar a quién sigues y tus seguidores ahora está directamente en tu perfil.
+    redesign_body: Ahora puedes acceder a la edición del perfil desde la propia página de perfil.
+    redesign_button: Llévame allí
+    redesign_title: Hay una nueva experiencia de edición de perfil
+  email_subscription_mailer:
+    confirmation:
+      action: Confirmar dirección de correo electrónico
+      instructions_to_confirm: Confirma que quieres recibir correos electrónicos de %{name} (@%{acct}) cuando publique algo nuevo.
+      instructions_to_ignore: Si no estás seguro de por qué recibiste este correo electrónico, puedes eliminarlo. No te suscribirás si no haces clic en el enlace de arriba.
+      subject: Confirma tu dirección de correo electrónico
+      title: "¿Obtener actualizaciones por correo electrónico de %{name}?"
+    notification:
+      create_account: Crear una cuenta de Mastodon
+      footer:
+        privacy_html: Los correos electrónicos son enviados desde %{domain}, un servidor de Mastodon. Para conocer cómo este servidor procesa tus datos personales, consulta la <a href="%{privacy_policy_path}">Política de Privacidad</a>.
+        reason_for_email_html: Estás recibiendo este correo porque has optado por recibir actualizaciones por correo electrónico de %{name}. ¿No quieres recibir estos correos? <a href="%{unsubscribe_path}">Cancela la suscripción</a>
+      interact_with_this_post:
+        one: Interactúa con esta publicación y descubre otras similares.
+        other: Interactúa con estas publicaciones y descubre otras similares.
+      subject:
+        plural: Nuevas publicaciones de %{name}
+        singular: 'Nueva publicación: "%{excerpt}"'
+      title:
+        plural: Nuevas publicaciones de %{name}
+        singular: 'Nueva publicación: "%{excerpt}"'
+  email_subscriptions:
+    active: Activa
+    confirmations:
+      show:
+        changed_your_mind: "¿Cambiaste de opinión?"
+        success_html: Ahora empezarás a recibir correos electrónicos cuando %{name} publique algo nuevo. Añade %{sender} a tus contactos para que estas publicaciones no terminen en tu carpeta de Spam.
+        title: Estás suscrito
+        unsubscribe: Cancelar suscripición
+    disabled: Desactivado
+    inactive: Inactiva
+    no_access: Sin acceso
+    status: Estado
+    subscribers: Suscriptores
   emoji_styles:
     auto: Automático
     native: Nativo
     twemoji: Twemoji
   errors:
-    '400': La solicitud que has enviado no es valida o estaba malformada.
+    '400': La solicitud que has enviado no es válida o estaba mal formada.
     '403': No tienes permiso para acceder a esta página.
     '404': La página que estabas buscando no existe.
     '406': Esta página no está disponible en el formato solicitado.
@@ -1416,7 +1890,8 @@ es:
       content: Lo sentimos, algo ha funcionado mal por nuestra parte.
       title: Esta página no es correcta
     '503': La página no se ha podido cargar debido a un fallo temporal del servidor.
-    noscript_html: Para usar la aplicación web de Mastodon, por favor activa Javascript. Alternativamente, prueba alguna de las <a href="%{apps_path}">aplicaciones nativas</a> para Mastodon para tu plataforma.
+    go_home: Volver al inicio
+    noscript_html: Para usar la aplicación web de Mastodon, por favor activa JavaScript. Alternativamente, prueba alguna de las <a href="%{apps_path}">aplicaciones nativas</a> para Mastodon para tu plataforma.
   existing_username_validator:
     not_found: no pudo encontrar un usuario local con ese nombre de usuario
     not_found_multiple: no pudo encontrar %{usernames}
@@ -1431,15 +1906,15 @@ es:
     blocks: Personas que has bloqueado
     bookmarks: Marcadores
     csv: CSV
+    custom_filters: Filtros
     domain_blocks: Bloqueos de dominios
+    json: JSON
     lists: Listas
     mutes: Tienes en silencio
     storage: Almacenamiento
   featured_tags:
-    add_new: Añadir nuevo
     errors:
       limit: Ya has alcanzado la cantidad máxima de etiquetas
-    hint_html: "<strong>¿Qué son las etiquetas destacadas?</strong> Se muestran de forma prominente en tu perfil público y permiten a los usuarios navegar por tus publicaciones públicas específicamente bajo esas etiquetas. Son una gran herramienta para hacer un seguimiento de trabajos creativos o proyectos a largo plazo."
   filters:
     contexts:
       account: Perfiles
@@ -1455,7 +1930,7 @@ es:
       title: Editar filtro
     errors:
       deprecated_api_multiple_keywords: Estos parámetros no se pueden cambiar desde esta aplicación porque se aplican a más de una palabra clave de filtro. Utilice una aplicación más reciente o la interfaz web.
-      invalid_context: Se suminstró un contexto inválido o vacío
+      invalid_context: Se suministró un contexto inválido o vacío
     index:
       contexts: Filtros en %{contexts}
       delete: Borrar
@@ -1511,7 +1986,12 @@ es:
       empty: Archivo CSV vacío
       incompatible_type: Incompatible con el tipo de importación seleccionado
       invalid_csv_file: 'Archivo CSV no válido. Error: %{error}'
-      over_rows_processing_limit: contiene más de %{count} filas
+      invalid_json_file: 'Fichero JSON no válido. Error: %{error}'
+      no_data: Este archivo no contiene información que coincida con el tipo de importación indicado
+      over_rows_processing_limit:
+        one: contiene más de %{count} fila
+        other: contiene más de %{count} filas
+      status_not_found_warning: Algunos de tus filtros ocultan publicaciones específicas que no son conocidas por este servidor. Estas publicaciones no se filtrarán automáticamente si más tarde son descubiertas por el servidor.
       too_large: El archivo es demasiado grande
     failures: Fallos
     imported: Importado
@@ -1528,6 +2008,9 @@ es:
       bookmarks_html:
         one: Estás a punto de <strong>reemplazar tus marcadores</strong> por <strong>%{count} publicación</strong> proveniente de <strong>%{filename}</strong>.
         other: Estás a punto de <strong>reemplazar tus marcadores</strong> por hasta <strong>%{count} publicaciones</strong> provenientes de <strong>%{filename}</strong>.
+      custom_filters_html:
+        one: Estás a punto de <strong>reemplazar tus filtros</strong> por el contenido de <strong>%{filename}</strong>. Se añadirá hasta <strong>%{count} filtro</strong> a los nuevos filtros.
+        other: Estás a punto de <strong>reemplazar tus filtros</strong> por el contenido de <strong>%{filename}</strong>. Se añadirán hasta <strong>%{count} filtros</strong> a los nuevos filtros.
       domain_blocking_html:
         one: Estás a punto de <strong>reemplazar tu lista de bloqueos de dominio</strong> por <strong>%{count} dominio</strong> proveniente de <strong>%{filename}</strong>.
         other: Estás a punto de <strong>reemplazar tu lista de bloqueos de dominio</strong> por hasta <strong>%{count} dominios</strong> provenientes de <strong>%{filename}</strong>.
@@ -1538,15 +2021,18 @@ es:
         one: Estás a punto de <strong>reemplazar tus listas</strong> con el contenido de <strong>%{filename}</strong>. Se añadirá <strong>%{count} cuenta</strong> a una nueva lista.
         other: Estás a punto de <strong>reemplazar tus listas</strong> con el contenido de <strong>%{filename}</strong>. Se añadirán <strong>%{count} cuentas</strong> a nuevas listas.
       muting_html:
-        one: Estás a punto de <strong>reemplazar tu lista de cuentas silenciadas</strong> con <strong>%{count} cuenta</strong> proveninete de <strong>%{filename}</strong>.
+        one: Estás a punto de <strong>reemplazar tu lista de cuentas silenciadas</strong> con <strong>%{count} cuenta</strong> proveniente de <strong>%{filename}</strong>.
         other: Estás a punto de <strong>reemplazar tu lista de cuentas silenciadas</strong> con hasta <strong>%{count} cuentas</strong> provenientes de <strong>%{filename}</strong>.
     preambles:
       blocking_html:
-        one: Estás a punto de <strong>bloquear</strong> a <strong>%{count} cuenta</strong> proveninete de <strong>%{filename}</strong>.
+        one: Estás a punto de <strong>bloquear</strong> a <strong>%{count} cuenta</strong> proveniente de <strong>%{filename}</strong>.
         other: Estás a punto de <strong>bloquear</strong> hasta <strong>%{count} cuentas</strong> provenientes de <strong>%{filename}</strong>.
       bookmarks_html:
         one: Está a punto de añadir <strong>%{count} publicación</strong> proveniente de <strong>%{filename}</strong> a tus <strong>marcadores</strong>.
         other: Está a punto de añadir hasta <strong>%{count} publicaciones</strong> provenientes de <strong>%{filename}</strong> a tus <strong>marcadores</strong>.
+      custom_filters_html:
+        one: Estás a punto de añadir hasta <strong>%{count} filtro</strong> desde <strong>%{filename}</strong> a tus <strong>filtros</strong>.
+        other: Estás a punto de añadir hasta <strong>%{count} filtros</strong> desde <strong>%{filename}</strong> a tus <strong>filtros</strong>.
       domain_blocking_html:
         one: Estás a punto de <strong>bloquear</strong> <strong>%{count} dominio</strong> proveniente de <strong>%{filename}</strong>.
         other: Estás a punto de <strong>bloquear</strong> hasta <strong>%{count} dominios</strong> provenientes de <strong>%{filename}</strong>.
@@ -1583,6 +2069,7 @@ es:
     types:
       blocking: Lista de bloqueados
       bookmarks: Marcadores
+      custom_filters: Filtros
       domain_blocking: Lista de dominios bloqueados
       following: Lista de seguidos
       lists: Listas
@@ -1632,21 +2119,6 @@ es:
     failed_sign_in_html: Intento de inicio de sesión fallido con %{method} de %{ip} (%{browser})
     successful_sign_in_html: Inicio de sesión exitoso con %{method} desde %{ip} (%{browser})
     title: Historial de autenticación
-  mail_subscriptions:
-    unsubscribe:
-      action: Sí, cancelar suscripción
-      complete: Has cancelado tu suscripción
-      confirmation_html: ¿Estás seguro de que quieres dejar de recibir %{type} de Mastodon en %{domain} a tu correo %{email}? Siempre podrás volver a suscribirte de nuevo desde los <a href="%{settings_path}">ajustes de notificación por correo</a>.
-      emails:
-        notification_emails:
-          favourite: correos de notificación de favoritos
-          follow: correos de notificación de nuevos seguidores
-          follow_request: correos de notificación de solicitud de seguidor
-          mention: correos de notificación de menciones
-          reblog: correos de notificación de impulsos
-      resubscribe_html: Si te has dado de baja por error, puedes volver a darte de alta desde tus <a href="%{settings_path}">ajustes de notificaciones por correo</a>.
-      success_html: Ya no recibirás %{type} de Mastodon en %{domain} a tu correo %{email}.
-      title: Cancelar suscripición
   media_attachments:
     validations:
       images_and_video: No se puede adjuntar un video a una publicación que ya contenga imágenes
@@ -1669,7 +2141,9 @@ es:
     incoming_migrations_html: Para migrar de otra cuenta a esta, primero necesitas <a href="%{path}">crear un alias de la cuenta</a>.
     moved_msg: Tu cuenta ahora se está redirigiendo a %{acct} y tus seguidores se están migrando.
     not_redirecting: Tu cuenta no se está redirigiendo a ninguna otra cuenta actualmente.
-    on_cooldown: Has migrado tu cuenta recientemente. Esta función estará disponible de nuevo en %{count} días.
+    on_cooldown:
+      one: Has migrado tu cuenta recientemente. Esta función estará disponible de nuevo en %{count} día.
+      other: Has migrado tu cuenta recientemente. Esta función está disponible de nuevo en %{count} días.
     past_migrations: Migraciones pasadas
     proceed_with_move: Migrar seguidores
     redirected_msg: Tu cuenta ahora redirige a %{acct}.
@@ -1692,6 +2166,27 @@ es:
     copy_account_note_text: 'Este usuario se mudó desde %{acct}, aquí estaban tus notas anteriores sobre él:'
   navigation:
     toggle_menu: Alternar menú
+  notification_fallbacks:
+    added_to_collection:
+      title_html: "%{name} te añadió a una colección"
+    admin_report:
+      title_html: "%{name} informó de %{target}"
+    admin_sign_up:
+      title_and_others_html:
+        one: "%{name} y uno más se registró"
+        other: "%{name} y %{count} más se registraron"
+      title_html: "%{name} se registró"
+    collection_update:
+      title_html: "%{name} actualizó una colección en la que estás"
+    generic:
+      sign_in: Iniciar sesión en la aplicación web de Mastodon
+      summary_html: Estás en una aplicación que no es compatible con la versión más reciente de Mastodon. %{link} para una funcionalidad completa.
+    moderation_warning:
+      summary_html: Estás en una aplicación que no es compatible con la versión más reciente de Mastodon. %{link}.
+      title: Has recibido una advertencia de moderación.
+    severed_relationships:
+      summary_html: La administración de %{from} ha suspendido %{target}, lo que significa que ya no puedes recibir actualizaciones o interactuar con personas en ese servidor. %{link} para obtener una lista de las relaciones perdidas.
+      title: Conexiones perdidas con %{name}
   notification_mailer:
     admin:
       report:
@@ -1710,7 +2205,7 @@ es:
       action: Administrar solicitudes para seguir
       body: "%{name} ha solicitado seguirte"
       subject: 'Seguidor pendiente: %{name}'
-      title: Nueva solicitud para seguir
+      title: Nueva solicitud de seguimiento
     mention:
       action: Responder
       body: 'Fuiste mencionado por %{name} en:'
@@ -1729,7 +2224,7 @@ es:
     reblog:
       body: 'Tu publicación fue impulsada por %{name}:'
       subject: "%{name} impulsó tu publicación"
-      title: Nueva difusión
+      title: Nuevo impulso
     severed_relationships:
       subject: Has perdido conexiones debido a una decisión de moderación
     status:
@@ -1740,6 +2235,7 @@ es:
     administration_emails: Notificaciones administrativas por correo
     email_events: Eventos para notificaciones por correo electrónico
     email_events_hint: 'Selecciona los eventos para los que deseas recibir notificaciones:'
+    moderation_emails: Notificaciones de moderación por correo
   number:
     human:
       decimal_units:
@@ -1751,19 +2247,21 @@ es:
           thousand: m
           trillion: B
   otp_authentication:
-    code_hint: Introduce el código generado por tu aplicación de autentificación para confirmar
+    code_hint: Introduzca el código generado por su aplicación de autenticación para confirmar
+    delete: Borrar
+    delete_confirmation: "¿Estás seguro de que quieres borrar tu aplicación de autenticación de los métodos de autenticación en dos pasos?"
     description_html: Si habilitas <strong>autenticación de dos factores</strong> a través de una aplicación de autenticación, el ingreso requerirá que estés en posesión de tu teléfono, que generará códigos para que ingreses.
     enable: Activar
-    instructions_html: "<strong>Escanea este código QR desde Google Authenticator o una aplicación similar en tu teléfono</strong>. A partir de ahora, esta aplicación generará códigos que tendrásque ingresar cuando quieras iniciar sesión."
+    instructions_html: "<strong>Escanea este código QR desde Google Authenticator o una aplicación similar en tu teléfono</strong>. A partir de ahora, esta aplicación generará códigos que tendrás que ingresar cuando quieras iniciar sesión."
     manual_instructions: 'Si no puedes escanear el código QR y necesitas introducirlo manualmente, este es el secreto en texto plano:'
     setup: Configurar
-    wrong_code: "¡El código ingresado es inválido! ¿Es correcta la hora del dispositivo y el servidor?"
+    wrong_code: "¡El código ingresado es inválido! ¿Es correcta la hora del dispositivo y del servidor?"
   pagination:
-    newer: Más nuevo
-    next: Próximo
+    newer: Más reciente
+    next: Siguiente
     older: Más antiguo
     prev: Anterior
-    truncate: "&hellip;"
+    truncate_html: "&hellip;"
   polls:
     errors:
       already_voted: Ya has votado en esta encuesta
@@ -1784,14 +2282,18 @@ es:
     posting_defaults: Configuración por defecto de publicaciones
     public_timelines: Líneas de tiempo públicas
   privacy:
+    email_subscriptions: Enviar mensajes por correo electrónico
+    email_subscriptions_hint_html: Añade un formulario de registro por correo electrónico a tu perfil, que aparece para los usuarios que no han iniciado sesión. Cuando los visitantes ingresen su dirección de correo electrónico y opten por ello, Mastodon enviará actualizaciones por correo electrónico para tus publicaciones públicas.
     hint_html: "<strong>Personaliza el descubrimiento de tu perfil y tus publicaciones.</strong> En Mastodon tienes distintas características que te ayudarán a alcanzar una mayor audiencia si las activas. Tómate un momento para revisar estas configuraciones y asegurarte de que cumplen tus necesidades."
     privacy: Privacidad
     privacy_hint_html: Controla cuánto deseas revelar a los demás. Las personas descubren perfiles y aplicaciones interesantes navegando por los seguidores de otras personas y viendo desde qué aplicaciones publican, pero puede que prefieras mantenerlo oculto.
     reach: Alcance
     reach_hint_html: Controla si quieres ser descubierto y seguido por nuevas personas. ¿Quieres que tus publicaciones aparezcan en la sección de Explorar? ¿Quieres que tu cuenta se recomiende a otras personas? ¿Quieres aceptar automáticamente a todos los nuevos seguidores o tener control sobre cada uno de ellos?
+    relays_hint_html: Además, puedes incluirte en los redistribuidores de contenido preconfigurados que distribuyen tus publicaciones a una audiencia aún más amplia a través del fediverso.
     search: Búsqueda
     search_hint_html: Controla cómo quieres que te encuentren. ¿Quieres que otras personas te encuentren por lo que has publicado públicamente? ¿Quieres que las personas de fuera de Mastodon encuentren tu perfil al buscar en la web? Por favor, ten en cuenta que la exclusión total de todos los motores de búsqueda no puede ser garantizada para información pública.
     title: Privacidad y alcance
+    view_relays: Administra tus redistribuidores de contenido
   privacy_policy:
     title: Política de Privacidad
   reactions:
@@ -1822,6 +2324,11 @@ es:
     remove_selected_followers: Eliminar los seguidores seleccionados
     remove_selected_follows: Dejar de seguir a los usuarios seleccionados
     status: Estado de la cuenta
+  relay_preferences:
+    explanation_html: Estos son redistribuidores de contenido con los que %{domain} puede conectar. <strong>Los redistribuidores de contenido pueden ayudar a que tus publicaciones alcancen una audiencia más amplia.</strong> Si te incluyes en un redistribuidor de contenido, tus mensajes <strong>públicos</strong> se compartirán con el redistribuidor de contenido, que a su vez los compartirá. No se compartirá ningún otro tipo de publicación a los redistribuidores de contenido.
+    opt_in: Inclusión para compartir
+    relay: Redistribuidor de contenido
+    title: Preferencias de redistribuidores de contenido
   remote_follow:
     missing_resource: No se pudo encontrar la URL de redirección requerida para tu cuenta
   reports:
@@ -1833,8 +2340,12 @@ es:
       account: Publicaciones públicas de @%{acct}
       tag: 'Publicaciones públicas etiquetadas con #%{hashtag}'
   scheduled_statuses:
-    over_daily_limit: Ha superado el límite de %{limit} publicaciones programadas para ese día
-    over_total_limit: Ha superado el límite de %{limit} publicaciones programadas
+    over_daily_limit:
+      one: Has excedido el límite de %{count} publicación programada para hoy
+      other: Has excedido el límite de %{count} publicaciones programadas para hoy
+    over_total_limit:
+      one: Has excedido el límite de %{count} publicación programada
+      other: Has excedido el límite de %{count} publicaciones programadas
     too_soon: la fecha debe ser en el futuro
   self_destruct:
     lead_html: Desafortunadamente, <strong>%{domain}</strong> va a cerrar permanentemente. Si tenías una cuenta allí, no podrás continuar usándola, pero aún puedes solicitar una copia de tus datos.
@@ -1876,7 +2387,7 @@ es:
       ios: iOS
       kai_os: KaiOS
       linux: GNU Linux
-      mac: Mac
+      mac: macOS
       unknown_platform: Plataforma Desconocida
       windows: Windows
       windows_mobile: Windows Mobile
@@ -1892,7 +2403,6 @@ es:
     appearance: Apariencia
     authorized_apps: Aplicaciones autorizadas
     back: Volver al inicio
-    delete: Borrar cuenta
     development: Desarrollo
     edit_profile: Editar perfil
     export: Exportar
@@ -1944,6 +2454,7 @@ es:
     edited_at_html: Editado %{date}
     errors:
       in_reply_not_found: La publicación a la que intentas responder no existe.
+      quoted_status_not_allowed: La publicación que intentas citar no lo permite.
       quoted_status_not_found: La publicación que estás intentando citar no parece existir.
       quoted_user_not_mentioned: No se puede citar a un usuario no mencionado en una Mención Privada.
     over_character_limit: Límite de caracteres de %{max} superado
@@ -2000,9 +2511,9 @@ es:
       '63113904': 2 años
       '7889238': 3 meses
     min_age_label: Umbral de tiempo
-    min_favs: Mantener mensajes con un número de favoritos mayor que
+    min_favs: Mantener publicaciones con un número de favoritos de al menos
     min_favs_hint: No borra ninguna de las publicaciones que hayan recibido al menos esta cantidad de favoritos. Deja en blanco para eliminar publicaciones sin importar el número de favoritos
-    min_reblogs: Mantener publicaciones reblogueadas más de
+    min_reblogs: Mantener publicaciones impulsadas al menos
     min_reblogs_hint: No borra ninguna de las publicaciones que hayan sido impulsadas más de este número de veces. Deja en blanco para eliminar publicaciones sin importar el número de impulsos
   stream_entries:
     sensitive_content: Contenido sensible
@@ -2019,10 +2530,7 @@ es:
     review_link: Revisar los términos de servicio
     title: Los términos de servicio de %{domain} van a cambiar
   themes:
-    contrast: Mastodon (alto contraste)
-    default: Mastodon (oscuro)
-    mastodon-light: Mastodon (claro)
-    system: Automático (usar tema del sistema)
+    default: Mastodon
   time:
     formats:
       default: "%d de %b del %Y, %H:%M"
@@ -2035,7 +2543,7 @@ es:
       too_many_requests: Ha habido demasiadas solicitudes al servicio de traducción recientemente.
   two_factor_authentication:
     add: Añadir
-    disable: Deshabilitar
+    disable: Deshabilitar 2FA
     disabled_success: Autenticación de doble factor desactivada correctamente
     edit: Editar
     enabled: La autenticación de dos factores está activada
@@ -2047,7 +2555,31 @@ es:
     recovery_codes: Hacer copias de seguridad de tus códigos de recuperación
     recovery_codes_regenerated: Códigos de recuperación regenerados con éxito
     recovery_instructions_html: Si pierdes acceso a tu teléfono, puedes usar uno de los siguientes códigos de recuperación para obtener acceso a tu cuenta. <strong>Mantenlos a salvo</strong>. Por ejemplo, puedes imprimirlos y guardarlos con otros documentos importantes.
+    resume_app_authorization: Reanudar autorización de aplicación
+    role_requirement: "%{domain} requiere que establezcas la autenticación en dos pasos para poder usar Mastodon."
     webauthn: Claves de seguridad
+  unsubscriptions:
+    create:
+      action: Ir a la página de inicio del servidor
+      email_subscription:
+        confirmation_html: Ya no recibirás correos electrónicos de %{name}.
+      title: Ya no estás suscrito
+      user:
+        confirmation_html: Ya no recibirás %{type} de Mastodon en %{domain}.
+    notification_emails:
+      favourite: correos de notificación de favoritos
+      follow: correos de notificación de nuevos seguidores
+      follow_request: correos de notificación de solicitudes de seguimiento
+      mention: correos de notificación de menciones
+      reblog: correos de notificación de impulsos
+    show:
+      action: Cancelar suscripción
+      email_subscription:
+        confirmation_html: Dejarás de recibir correos cuando esta cuenta publique algo nuevo.
+        title: "¿Darse de baja de %{name}?"
+      user:
+        confirmation_html: Dejarás de recibir %{type} de Mastodon en %{domain}.
+        title: "¿Darse de baja de %{type}?"
   user_mailer:
     announcement_published:
       description: 'Los administradores de %{domain} están haciendo un anuncio:'
@@ -2072,9 +2604,17 @@ es:
     failed_2fa:
       details: 'Estos son los detalles del intento de inicio de sesión:'
       explanation: Alguien ha intentado iniciar sesión en tu cuenta pero proporcionó un segundo factor de autenticación inválido.
-      further_actions_html: Si no fuiste tú, se recomienda %{action} inmediatamente ya que puede estar comprometida.
+      further_actions_html: Si no fuiste tú, se recomienda %{action} inmediatamente, ya que puede estar comprometida.
       subject: Fallo de autenticación del segundo factor
       title: Fallo en la autenticación del segundo factor
+    sign_in_token:
+      change_password: cambies tu contraseña
+      details: 'Estos son los detalles del intento:'
+      explanation: 'Hemos detectado un intento de inicio de sesión en tu cuenta después de un largo tiempo de inactividad. Si has sido tú, por favor ingresa el siguiente código de seguridad en la página de comprobación de seguridad:'
+      further_actions: 'Si no has sido tú, cambia tu contraseña y habilita la autenticación en dos pasos en tu cuenta. Puedes hacerlo aquí:'
+      further_actions_html: Si no has sido tú, recomendamos que %{action} inmediatamente y habilites la autenticación en dos pasos para mantener tu cuenta segura.
+      subject: Por favor, confirma el intento de inicio de sesión
+      title: Intento de inicio de sesión
     suspicious_sign_in:
       change_password: cambies tu contraseña
       details: 'Aquí están los detalles del inicio de sesión:'
@@ -2161,12 +2701,16 @@ es:
       share_title: Comparte tu perfil de Mastodon
       sign_in_action: Regístrate
       subject: Bienvenido a Mastodon
-      title: Te damos la bienvenida a bordo, %{name}!
+      title: "¡Te damos la bienvenida a bordo, %{name}!"
   users:
     follow_limit_reached: No puedes seguir a más de %{limit} personas
+    generic_access_help_html: "¿Tienes problemas para acceder a tu cuenta? Puedes ponerte en contacto con %{email} para conseguir ayuda"
     go_to_sso_account_settings: Diríjase a la configuración de la cuenta de su proveedor de identidad
+    inactive_sign_in_confirmation: Ha pasado un tiempo desde que iniciaste sesión, así que estamos enviando un código de seguridad a tu dirección de correo electrónico para confirmar que eres tú.
+    inactive_sign_in_title: Confirma el código de seguridad
     invalid_otp_token: Código de dos factores incorrecto
-    otp_lost_help_html: Si perdiste al acceso a ambos, puedes ponerte en contancto con %{email}
+    invalid_sign_in_token: Código de seguridad no válido
+    otp_lost_help_html: Si perdiste al acceso a ambos, puedes ponerte en contacto con %{email}
     rate_limited: Demasiados intentos de autenticación, inténtalo de nuevo más tarde.
     seamless_external_login: Has iniciado sesión desde un servicio externo, por lo que los ajustes de contraseña y correo electrónico no están disponibles.
     signed_in_as: 'Sesión iniciada como:'
@@ -2194,7 +2738,6 @@ es:
     nickname_hint: Introduzca el apodo de su nueva clave de seguridad
     not_enabled: Aún no has activado WebAuthn
     not_supported: Este navegador no soporta claves de seguridad
-    otp_required: Para usar claves de seguridad, por favor habilite primero la autenticación de doble factor.
     registered_on: Registrado el %{date}
   wrapstodon:
     description: "¡Mira cómo %{name} ha usado Mastodon este año!"

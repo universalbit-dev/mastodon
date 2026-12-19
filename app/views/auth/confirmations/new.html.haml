@@ -8,6 +8,7 @@
     - if resource.approved?
       %h1.title= t('auth.confirmations.welcome_title', name: resource.account.username)
       %p.lead= t('auth.confirmations.registration_complete', domain: site_hostname)
+      -# TODO: after 5.0, remove `redirect_to_app?` code
       - if resource.created_by_application && redirect_to_app?
         - app = resource.created_by_application
         %p.lead= t('auth.confirmations.redirect_to_app_html', app_name: app.name, clicking_this_link: link_to(t('auth.confirmations.clicking_this_link'), app.confirmation_redirect_uri))
@@ -18,6 +19,7 @@
       %p.lead= t('auth.confirmations.awaiting_review', domain: site_hostname)
 - else
   = simple_form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { method: :post }) do |f|
+    %h1.title= t('auth.resend_confirmation', domain: site_hostname)
     = render 'shared/error_messages', object: resource
 
     .fields-group

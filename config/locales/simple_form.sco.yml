@@ -12,13 +12,11 @@ sco:
       admin_account_action:
         include_statuses: The uiser wull see whit posts causit the moderation action or warnin
         send_email_notification: The uiser wull get a explanation o whit happent wi their accoont
-        text_html: Optional. Ye kin uise post syntax. Ye kin <a href="%{path}">add warnin presets</a> tae save time
         type_html: Pick whit tae dae wi <strong>%{acct}</strong>
         types:
           disable: Stap the uiser fae uisin their accoont, but dinnae delete or hide their content.
           none: Uise this fir tae sen a warnin tae the uiser, athoot stertin onie ither actions.
           sensitive: Mak aw this uiser's media attachments hae a flag sayin it's sensitive.
-        warning_preset_id: Optional. Ye kin stull eik custom text tae the en o the preset
       announcement:
         all_day: Whan ticked, ainly the dates o the time range'll get shawn
         ends_at: Optional. Annooncement wull get automatically unpublishit at this time
@@ -44,9 +42,6 @@ sco:
         setting_aggregate_reblogs: Dinnae shaw new heezes fir posts thit haes been juist heezed (ainly affects new-received heezes)
         setting_always_send_emails: Uisually email notes wullnae get sent whan ye'r uisin Mastodon at the time
         setting_default_sensitive: Sensitive media is hid bi defaut an kin be revealt wi a chap
-        setting_display_media_default: Hide media mairked sensitive
-        setting_display_media_hide_all: Aye hide media
-        setting_display_media_show_all: Aye shaw media
         setting_use_blurhash: Gradients is based aff o the colors o the image thit's hid, but ye cannae see onie details
         setting_use_pending_items: Plank timeline updates ahin a chap insteid o automatic scrowin o the feed
         whole_word: Whan the keywird or phrase is alphanumeric ainly, it wull ainly get applied if it matches the haill wird
@@ -99,8 +94,6 @@ sco:
         webauthn: Gin it's a USB key be sure fir tae insert it an, if necessary, tap it.
       tag:
         name: Ye kin ainly chynge the case o the letters, fir example, fir tae mak it mair readable
-      user:
-        chosen_languages: Whan ticked, ainly posts in selectit leids wull be displayit in public timelines
       user_role:
         color: Colour tae be uised fir the role throuoot the UI, as RGB in hex format
         highlighted: This maks the role visible publicly
@@ -120,12 +113,10 @@ sco:
       account_migration:
         acct: Haunnle o the new accoont
       account_warning_preset:
-        text: Preset text
         title: Title
       admin_account_action:
         include_statuses: Pit the clyped posts in the email
         send_email_notification: Tell the uiser bi email
-        text: Custom warnin
         type: Action
         types:
           disable: Freeze
@@ -133,7 +124,6 @@ sco:
           sensitive: Sensitive
           silence: Limit
           suspend: Suspend
-        warning_preset_id: Uise a warnin preset
       announcement:
         all_day: Aw-day event
         ends_at: En o event
@@ -183,7 +173,6 @@ sco:
         setting_reduce_motion: Reduce motion in animations
         setting_system_font_ui: Uise system's defaut font
         setting_theme: Steid theme
-        setting_trends: Shaw the day's trends
         setting_unfollow_modal: Shaw confirmation dialog afore unfollaein somebody
         setting_use_blurhash: Shaw colourfu gradients fir hid media
         setting_use_pending_items: Slaw mode

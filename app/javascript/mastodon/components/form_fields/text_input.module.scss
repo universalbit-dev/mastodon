@@ -1,0 +1,54 @@
+@use '@/styles/mastodon/mixins';
+
+.input {
+  @include mixins.form-control-base;
+
+  caret-color: var(--color-text-brand);
+  outline: var(--outline-focus-default);
+  outline-color: transparent;
+  outline-offset: -2px;
+  transition: all 0.15s ease-out;
+
+  .iconWrapper & {
+    // Make space for icon displayed at start of input
+    padding-inline-start: 30px;
+  }
+
+  &::placeholder {
+    color: var(--color-text-secondary);
+  }
+
+  &:focus:user-invalid,
+  &:required:user-invalid,
+  [data-has-error='true'] & {
+    border-color: var(--color-border-error);
+  }
+
+  &:focus {
+    outline-color: var(--color-border-brand);
+    outline-width: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+textarea.input {
+  resize: vertical;
+}
+
+.iconWrapper {
+  position: relative;
+}
+
+.icon {
+  pointer-events: none;
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  inset-inline-start: var(--space-2);
+  inset-block-start: var(--space-2);
+  color: var(--color-text-secondary);
+}

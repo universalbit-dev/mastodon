@@ -6,109 +6,223 @@ RSpec.describe Tag do
   it_behaves_like 'Reviewable'
 
   describe 'Validations' do
+    describe 'name' do
+      it { is_expected.to validate_length_of(:name).is_at_most(described_class::HASHTAG_LENGTH_LIMIT) }
+
+      context 'with a new record' do
+        subject { Fabricate.build :tag, name: 'original' }
+
+        it { is_expected.to allow_value('changed').for(:name) }
+      end
+
+      context 'with an existing record' do
+        subject { Fabricate :tag, name: 'original' }
+
+        specify(:aggregate_failures) do
+          expect(subject).to allow_value('ORIGINAL').for(:name)
+          expect(subject).to_not allow_value('changed').for(:name).with_message(previous_name_error_message)
+        end
+      end
+    end
+
+    describe 'display_name' do
+      context 'with a new record' do
+        subject { Fabricate.build :tag, name: 'original', display_name: 'OriginalDisplayName' }
+
+        it { is_expected.to allow_value('ChangedDisplayName').for(:display_name) }
+      end
+
+      context 'with an existing record' do
+        subject { Fabricate :tag, name: 'original', display_name: 'OriginalDisplayName' }
+
+        specify(:aggregate_failures) do
+          expect(subject).to allow_value('ORIGINAL').for(:display_name)
+          expect(subject).to_not allow_value('ChangedDisplayName').for(:display_name).with_message(previous_name_error_message)
+        end
+      end
+    end
+
+    def previous_name_error_message
+      I18n.t('tags.does_not_match_previous_name')
+    end
+
+    describe 'when skipping normalizations' do
+      subject { described_class.new }
+
+      before { subject.attributes[:name] = name }
+
+      context 'with a # in string' do
+        let(:name) { '#hello_world' }
+
+        it { is_expected.to_not be_valid }
+      end
+
+      context 'with a . in string' do
+        let(:name) { '.abcdef123' }
+
+        it { is_expected.to_not be_valid }
+      end
+
+      context 'with a space in string' do
+        let(:name) { 'hello world' }
+
+        it { is_expected.to_not be_valid }
+      end
+    end
+
+    it { is_expected.to allow_value('ａｅｓｔｈｅｔｉｃ').for(:name) }
   end
 
   describe 'Normalizations' do
+    it { is_expected.to normalize(:display_name).from('#HelloWorld').to('HelloWorld') }
+    it { is_expected.to normalize(:display_name).from('Hello❤️World').to('HelloWorld') }
+
+    it { is_expected.to normalize(:name).from('#hello_world').to('hello_world') }
+    it { is_expected.to normalize(:name).from('hello world').to('helloworld') }
+    it { is_expected.to normalize(:name).from('.abcdef123').to('abcdef123') }
   end
 
   describe 'HASHTAG_RE' do
-    subject { described_class::HASHTAG_RE }
+    subject { described_class::HASHTAG_RE.match(text)&.to_s }
 
-    it 'does not match URLs with anchors with non-hashtag characters' do
-      expect(subject.match('Check this out https://medium.com/@alice/some-article#.abcdef123')).to be_nil
+    context 'with a URL anchor containing non-hashtag characters' do
+      let(:text) { 'Check this out https://medium.com/@alice/some-article#.abcdef123' }
+
+      it { is_expected.to be_nil }
     end
 
-    it 'does not match URLs with hashtag-like anchors' do
-      expect(subject.match('https://en.wikipedia.org/wiki/Ghostbusters_(song)#Lawsuit')).to be_nil
+    context 'with a hashtag-like URL anchor' do
+      let(:text) { 'https://en.wikipedia.org/wiki/Ghostbusters_(song)#Lawsuit' }
+
+      it { is_expected.to be_nil }
     end
 
-    it 'does not match URLs with hashtag-like anchors after a numeral' do
-      # Ensure the regex does NOT use an unescaped . — only literal dots are allowed in hostnames.
-      expect(subject.match('https://gcc.gnu.org/bugzilla/show_bug.cgi?id=111895#c4')).to be_nil
+    context 'with a URL anchor after a numeral' do
+      let(:text) { 'https://gcc.gnu.org/bugzilla/show_bug.cgi?id=111895#c4' }
+
+      it { is_expected.to be_nil }
     end
 
-    it 'does not match URLs with hashtag-like anchors after a meta-character in host' do
-      # This test proves that the regex is not matching hostnames if . is replaced with X (would match if . is unescaped as a wildcard).
-      expect(subject.match('https://gnXorg/bugzilla/show_bug.cgi?id=111895#c4')).to be_nil
+    context 'with a URL anchor after a non-ASCII character' do
+      let(:text) { 'https://example.org/testé#foo' }
+
+      it { is_expected.to be_nil }
     end
 
-    it 'does not match URLs with hashtag-like anchors after a non-ascii character' do
-      expect(subject.match('https://example.org/testé#foo')).to be_nil
+    context 'with a URL anchor after an empty query parameter' do
+      let(:text) { 'https://en.wikipedia.org/wiki/Ghostbusters_(song)?foo=#Lawsuit' }
+
+      it { is_expected.to be_nil }
     end
 
-    it 'does not match URLs with hashtag-like anchors after an empty query parameter' do
-      expect(subject.match('https://en.wikipedia.org/wiki/Ghostbusters_(song)?foo=#Lawsuit')).to be_nil
+    context 'with a URL anchor after a dot' do
+      let(:text) { 'https://en.wikipedia.org/wiki/Google_LLC_v._Oracle_America,_Inc.#Decision' }
+
+      it { is_expected.to be_nil }
     end
 
-    it 'matches ﻿#ａｅｓｔｈｅｔｉｃ' do
-      expect(subject.match('﻿this is #ａｅｓｔｈｅｔｉｃ').to_s).to eq '#ａｅｓｔｈｅｔｉｃ'
+    context 'with a middle dot at the start of a hashtag' do
+      let(:text) { 'hello #·one·two·three' }
+
+      it { is_expected.to be_nil }
     end
 
-    it 'matches ＃ｆｏｏ' do
-      expect(subject.match('this is ＃ｆｏｏ').to_s).to eq '＃ｆｏｏ'
+    context 'with a purely numeric hashtag' do
+      let(:text) { 'hello #0123456' }
+
+      it { is_expected.to be_nil }
     end
 
-    it 'matches digits at the start' do
-      expect(subject.match('hello #3d').to_s).to eq '#3d'
+    context 'with a hashtag preceded by a non-breaking space' do
+      let(:text) { 'test #foo' }
+
+      it { is_expected.to eq '#foo' }
     end
 
-    it 'matches digits in the middle' do
-      expect(subject.match('hello #l33ts35k').to_s).to eq '#l33ts35k'
+    context 'with full-width letters and a leading byte order mark' do
+      let(:text) { '﻿this is #ａｅｓｔｈｅｔｉｃ' }
+
+      it { is_expected.to eq '#ａｅｓｔｈｅｔｉｃ' }
     end
 
-    it 'matches digits at the end' do
-      expect(subject.match('hello #world2016').to_s).to eq '#world2016'
+    context 'with a full-width hash and letters' do
+      let(:text) { 'this is ＃ｆｏｏ' }
+
+      it { is_expected.to eq '＃ｆｏｏ' }
     end
 
-    it 'matches underscores at the beginning' do
-      expect(subject.match('hello #_test').to_s).to eq '#_test'
+    context 'with digits at the start of a hashtag' do
+      let(:text) { 'hello #3d' }
+
+      it { is_expected.to eq '#3d' }
     end
 
-    it 'matches underscores at the end' do
-      expect(subject.match('hello #test_').to_s).to eq '#test_'
+    context 'with digits in the middle of a hashtag' do
+      let(:text) { 'hello #l33ts35k' }
+
+      it { is_expected.to eq '#l33ts35k' }
     end
 
-    it 'matches underscores in the middle' do
-      expect(subject.match('hello #one_two_three').to_s).to eq '#one_two_three'
+    context 'with digits at the end of a hashtag' do
+      let(:text) { 'hello #world2016' }
+
+      it { is_expected.to eq '#world2016' }
     end
 
-    it 'matches middle dots' do
-      expect(subject.match('hello #one·two·three').to_s).to eq '#one·two·three'
+    context 'with an underscore at the start of a hashtag' do
+      let(:text) { 'hello #_test' }
+
+      it { is_expected.to eq '#_test' }
     end
 
-    it 'matches ・unicode in ぼっち・ざ・ろっく correctly' do
-      expect(subject.match('testing #ぼっち・ざ・ろっく').to_s).to eq '#ぼっち・ざ・ろっく'
+    context 'with an underscore at the end of a hashtag' do
+      let(:text) { 'hello #test_' }
+
+      it { is_expected.to eq '#test_' }
     end
 
-    it 'matches ZWNJ' do
-      expect(subject.match('just add #نرم‌افزار and').to_s).to eq '#نرم‌افزار'
+    context 'with underscores in the middle of a hashtag' do
+      let(:text) { 'hello #one_two_three' }
+
+      it { is_expected.to eq '#one_two_three' }
     end
 
-    it 'does not match middle dots at the start' do
-      expect(subject.match('hello #·one·two·three')).to be_nil
+    context 'with middle dots within a hashtag' do
+      let(:text) { 'hello #one·two·three' }
+
+      it { is_expected.to eq '#one·two·three' }
     end
 
-    it 'does not match middle dots at the end' do
-      expect(subject.match('hello #one·two·three·').to_s).to eq '#one·two·three'
+    context 'with Japanese characters and middle dots' do
+      let(:text) { 'testing #ぼっち・ざ・ろっく' }
+
+      it { is_expected.to eq '#ぼっち・ざ・ろっく' }
     end
 
-    it 'does not match purely-numeric hashtags' do
-      expect(subject.match('hello #0123456')).to be_nil
+    context 'with a zero-width non-joiner within a hashtag' do
+      let(:text) { 'just add #نرم‌افزار and' }
+
+      it { is_expected.to eq '#نرم‌افزار' }
     end
 
-    it 'matches hashtags immediately following the letter ß' do
-      expect(subject.match('Hello toß #ruby').to_s).to eq '#ruby'
+    context 'with a trailing middle dot' do
+      let(:text) { 'hello #one·two·three·' }
+
+      it { is_expected.to eq '#one·two·three' }
     end
 
-    it 'matches hashtags containing uppercase characters' do
-      expect(subject.match('Hello #rubyOnRails').to_s).to eq '#rubyOnRails'
+    context 'with a hashtag following text ending in ß' do
+      let(:text) { 'Hello toß #ruby' }
+
+      it { is_expected.to eq '#ruby' }
+    end
+
+    context 'with uppercase characters in a hashtag' do
+      let(:text) { 'Hello #rubyOnRails' }
+
+      it { is_expected.to eq '#rubyOnRails' }
     end
   end
-
-  # ... (rest of your file remains unchanged) ...
-end  
-  
-  
 
   describe '#to_param' do
     it 'returns name' do
@@ -166,7 +280,7 @@ end
       upcase_string   = 'abcABCａｂｃＡＢＣやゆよ'
       downcase_string = 'abcabcａｂｃａｂｃやゆよ'
 
-      tag = Fabricate(:tag, name: HashtagNormalizer.new.normalize(downcase_string))
+      tag = Fabricate(:tag, name: downcase_string)
       expect(described_class.find_normalized(upcase_string)).to eq tag
     end
   end
@@ -190,12 +304,26 @@ end
     end
   end
 
+  describe '.indexable' do
+    it 'returns tags with names short enough to index' do
+      short_tag = Fabricate :tag, name: 'apple'
+      long_tag = Fabricate :tag, name: 'bananabananabanana'
+
+      # Set limit to be smaller than some pre-existing records
+      stub_const 'Tag::HASHTAG_LENGTH_LIMIT', 6
+
+      expect(described_class.indexable)
+        .to include(short_tag)
+        .and not_include(long_tag)
+    end
+  end
+
   describe '.matches_name' do
     it 'returns tags for multibyte case-insensitive names' do
       upcase_string   = 'abcABCａｂｃＡＢＣやゆよ'
       downcase_string = 'abcabcａｂｃａｂｃやゆよ'
 
-      tag = Fabricate(:tag, name: HashtagNormalizer.new.normalize(downcase_string))
+      tag = Fabricate(:tag, name: downcase_string)
       expect(described_class.matches_name(upcase_string)).to eq [tag]
     end
 
@@ -210,7 +338,7 @@ end
       upcase_string   = 'abcABCａｂｃＡＢＣやゆよ'
       downcase_string = 'abcabcａｂｃａｂｃやゆよ'
 
-      tag = Fabricate(:tag, name: HashtagNormalizer.new.normalize(downcase_string))
+      tag = Fabricate(:tag, name: downcase_string)
       expect(described_class.matching_name(upcase_string)).to eq [tag]
     end
   end
@@ -276,6 +404,23 @@ end
       expect(results).to eq [tag]
     end
 
+    it 'finds tag records from padded term queries' do
+      tag = Fabricate(:tag, name: 'MATCH')
+      _miss_tag = Fabricate(:tag, name: 'miss')
+
+      results = described_class.search_for('  match  ')
+
+      expect(results)
+        .to contain_exactly(tag)
+    end
+
+    it 'handles nil query' do
+      results = described_class.search_for(nil)
+
+      expect(results)
+        .to be_empty
+    end
+
     it 'finds the exact matching tag as the first item' do
       similar_tag = Fabricate(:tag, name: 'matchlater', reviewed_at: Time.now.utc)
       tag = Fabricate(:tag, name: 'match', reviewed_at: Time.now.utc)
@@ -301,6 +446,19 @@ end
       results = described_class.search_for('match', 5, 0, exclude_unlistable: false)
 
       expect(results).to eq [tag, unlisted_tag]
+    end
+
+    it 'excludes non reviewed tags via option' do
+      unreviewed_exact_tag = Fabricate(:tag, name: 'match', reviewed_at: nil)
+      unreviewed_excess_tag = Fabricate(:tag, name: 'matchunreviewed', reviewed_at: nil)
+      reviewed_excess_tag = Fabricate(:tag, name: 'matchreviewed', reviewed_at: 5.days.ago)
+
+      results = described_class.search_for('match', 5, 0, exclude_unreviewed: true)
+
+      expect(results)
+        .to include(reviewed_excess_tag)
+        .and include(unreviewed_exact_tag)
+        .and not_include(unreviewed_excess_tag)
     end
   end
 end

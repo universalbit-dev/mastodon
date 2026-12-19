@@ -15,7 +15,8 @@ A "vulnerability in Mastodon" is a vulnerability in the code distributed through
 
 | Version | Supported        |
 | ------- | ---------------- |
-| 4.5.x   | Yes              |
-| 4.4.x   | Yes              |
-| 4.3.x   | Until 2026-05-06 |
-| < 4.3   | No               |
+| 5.0.0   | Yes              |
+| 4.7.0   | Yes              |
+| 4.6.0   | Until 2027-02-20 |
+| 4.5.x   | Until 2027-02-20 |
+| < 4.5   | No               |

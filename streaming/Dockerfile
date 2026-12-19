@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1.18
+# syntax=docker/dockerfile:1.28
 
 # Please see https://docs.docker.com/engine/reference/builder for information about
 # the extended buildx capabilities used in this file.
@@ -8,9 +8,9 @@ ARG TARGETPLATFORM=${TARGETPLATFORM}
 ARG BUILDPLATFORM=${BUILDPLATFORM}
 ARG BASE_REGISTRY="docker.io"
 
-# Node version to use in base image, change with [--build-arg NODE_MAJOR_VERSION="22"]
+# Node version to use in base image, change with [--build-arg NODE_MAJOR_VERSION="26"]
 # renovate: datasource=node-version depName=node
-ARG NODE_MAJOR_VERSION="24"
+ARG NODE_MAJOR_VERSION="26"
 # Debian image to use for base image, change with [--build-arg DEBIAN_VERSION="trixie"]
 ARG DEBIAN_VERSION="trixie"
 # Node image to use for base image based on combined variables (ex: 20-trixie-slim)
@@ -32,20 +32,18 @@ ARG GID="991"
 
 # Apply Mastodon build options based on options above
 ENV \
-  # Apply Mastodon version information
   MASTODON_VERSION_PRERELEASE="${MASTODON_VERSION_PRERELEASE}" \
   MASTODON_VERSION_METADATA="${MASTODON_VERSION_METADATA}" \
-  # Apply timezone
   TZ=${TZ}
 
+# Configure the IP to bind Mastodon to when serving traffic
+# Explicitly set PORT to match the exposed port
+# Use production settings for Yarn, Node and related nodejs based tools
+# Add Ruby and Mastodon installation to the PATH
 ENV \
-  # Configure the IP to bind Mastodon to when serving traffic
   BIND="0.0.0.0" \
-  # Explicitly set PORT to match the exposed port
   PORT=4000 \
-  # Use production settings for Yarn, Node and related nodejs based tools
   NODE_ENV="production" \
-  # Add Ruby and Mastodon installation to the PATH
   DEBIAN_FRONTEND="noninteractive"
 
 # Set default shell used for running commands
@@ -93,10 +91,10 @@ RUN \
   # Mount local Corepack and Yarn caches from Docker buildx caches
   --mount=type=cache,id=corepack-cache-${TARGETPLATFORM},target=/usr/local/share/.cache/corepack,sharing=locked \
   --mount=type=cache,id=yarn-cache-${TARGETPLATFORM},target=/usr/local/share/.cache/yarn,sharing=locked \
-  # Configure Corepack
-  rm /usr/local/bin/yarn*; \
-  corepack enable; \
-  corepack prepare --activate;
+  # Remove pre-installed Yarn binaries (only present on Node <26)
+  rm -f /usr/local/bin/yarn*; \
+  # Install Corepack
+  npm i -g corepack;
 
 RUN \
   # Mount Corepack and Yarn caches from Docker buildx caches

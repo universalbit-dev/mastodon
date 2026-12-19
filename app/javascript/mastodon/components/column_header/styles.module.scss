@@ -1,0 +1,158 @@
+@use '@/styles/mastodon/mixins';
+@use '@/styles/mastodon/variables';
+
+.root {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  // Cover up outer borders on Column component
+  margin-inline: calc(-1 * var(--bw-default));
+  padding-top: var(--space-1);
+  color: var(--color-text-primary);
+  background: var(--color-bg-desktop);
+
+  @media (width < variables.$mobile-menu-breakpoint) {
+    :global(.layout-single-column) & {
+      padding-top: 0;
+      margin-inline: 0;
+      background: var(--color-bg-primary);
+    }
+  }
+
+  // Drop shadow when scrolled down
+  &::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    bottom: 0;
+    inset-inline: 0;
+    z-index: -1;
+    height: var(--space-2);
+    background: var(--color-bg-primary);
+    @include mixins.elevation-1;
+
+    border: none;
+    opacity: 0;
+    transition: opacity 250ms ease-in;
+
+    @media (width > variables.$mobile-menu-breakpoint) {
+      // Prevent shadow from overlapping column border
+      inset-inline: var(--bw-default);
+    }
+  }
+
+  &.rootScrolledDown::after {
+    opacity: 1;
+    transition-timing-function: ease-out;
+  }
+
+  // Glow effect when there's new content
+  &::before {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    bottom: calc(-1 * var(--space-4));
+    inset-inline: 0;
+    z-index: -2;
+    height: var(--space-8);
+    background: radial-gradient(
+      ellipse,
+      rgb(from var(--color-bg-brand-base) r g b / 25%) 0%,
+      transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 250ms ease-in;
+  }
+
+  &.withGlow::before {
+    opacity: 1;
+    transition-timing-function: ease-out;
+  }
+}
+
+.layout {
+  position: relative;
+  display: grid;
+
+  // Ensure title is centered regardless of side-content
+  grid-template-columns:
+    minmax(min-content, 1fr)
+    minmax(0, auto)
+    minmax(min-content, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+
+  // Ensure that a header without buttons is as tall as one with.
+  min-height: 32px; // height of column header buttons
+  padding: var(--space-3);
+  padding-bottom: var(--space-2);
+  text-align: center;
+  background: var(--color-bg-primary);
+  border: var(--border-column);
+  border-bottom: none;
+  border-radius: var(--radius-6) var(--radius-6) 0 0;
+
+  .rootScrolledDown & {
+    cursor: pointer;
+  }
+
+  @media (width < variables.$mobile-menu-breakpoint) {
+    :global(.layout-single-column) & {
+      border: none;
+      border-radius: 0;
+    }
+  }
+}
+
+.leftButton {
+  grid-area: 1 / 1;
+  justify-self: start;
+  cursor: default;
+}
+
+.rightButtons {
+  grid-area: 1 / 3;
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  cursor: default;
+}
+
+.title {
+  @include mixins.type-heading-sm;
+  @include mixins.text-ellipsis;
+
+  grid-area: 1 / 2;
+  white-space: nowrap;
+  min-width: 0;
+  border-radius: var(--radius-4);
+
+  &:focus {
+    outline: none;
+  }
+
+  :global(body.show-column-header-focus) &:focus-visible,
+  &:has(+ .scrollTopButton:focus-visible) {
+    outline: var(--outline-focus-default);
+    outline-offset: var(--space-1);
+  }
+}
+
+.scrollTopButton {
+  @include mixins.text-ellipsis;
+
+  grid-area: 1 / 2;
+  opacity: 0;
+}
+
+.extraStickyContent {
+  background: var(--color-bg-primary);
+  border-inline: var(--border-column);
+
+  @media (width < variables.$mobile-menu-breakpoint) {
+    :global(.layout-single-column) & {
+      border-inline: none;
+    }
+  }
+}

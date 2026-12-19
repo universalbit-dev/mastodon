@@ -69,8 +69,9 @@ on('change', '#batch_checkbox_all', ({ target }) => {
     '.batch-table__select-all',
   );
 
-  document
-    .querySelectorAll<HTMLInputElement>(batchCheckboxClassName)
+  target
+    .closest('.batch-table')
+    ?.querySelectorAll<HTMLInputElement>(batchCheckboxClassName)
     .forEach((content) => {
       content.checked = target.checked;
     });
@@ -112,17 +113,20 @@ on('click', '.batch-table__select-all button', () => {
   }
 });
 
-on('change', batchCheckboxClassName, () => {
-  const checkAllElement = document.querySelector<HTMLInputElement>(
+on('change', batchCheckboxClassName, (event) => {
+  const targetTable = (event.target as HTMLElement).closest('.batch-table');
+  if (!targetTable) return;
+
+  const checkAllElement = targetTable.querySelector<HTMLInputElement>(
     'input#batch_checkbox_all',
   );
-  const selectAllMatchingElement = document.querySelector(
+  const selectAllMatchingElement = targetTable.querySelector(
     '.batch-table__select-all',
   );
 
   if (checkAllElement) {
     const allCheckboxes = Array.from(
-      document.querySelectorAll<HTMLInputElement>(batchCheckboxClassName),
+      targetTable.querySelectorAll<HTMLInputElement>(batchCheckboxClassName),
     );
     checkAllElement.checked = allCheckboxes.every((content) => content.checked);
     checkAllElement.indeterminate =
@@ -164,6 +168,158 @@ const onDomainBlockSeverityChange = (target: HTMLSelectElement) => {
 
 on('change', '#domain_block_severity', ({ target }) => {
   if (target instanceof HTMLSelectElement) onDomainBlockSeverityChange(target);
+});
+
+const onChangeInviteUsersPermission = (target: HTMLInputElement) => {
+  const inviteBypassApprovalCheckbox = document.querySelector<HTMLInputElement>(
+    'input#user_role_permissions_as_keys_invite_bypass_approval',
+  );
+
+  if (inviteBypassApprovalCheckbox) {
+    inviteBypassApprovalCheckbox.disabled = !target.checked;
+
+    if (target.checked) {
+      inviteBypassApprovalCheckbox.parentElement?.classList.remove('disabled');
+      inviteBypassApprovalCheckbox.parentElement?.parentElement?.classList.remove(
+        'disabled',
+      );
+    } else {
+      inviteBypassApprovalCheckbox.parentElement?.classList.add('disabled');
+      inviteBypassApprovalCheckbox.parentElement?.parentElement?.classList.add(
+        'disabled',
+      );
+    }
+  }
+};
+
+on(
+  'change',
+  'input#user_role_permissions_as_keys_invite_users',
+  ({ target }) => {
+    if (target instanceof HTMLInputElement) {
+      onChangeInviteUsersPermission(target);
+    }
+  },
+);
+
+const onChangeEmailNotification = (target: HTMLInputElement) => {
+  const emailText = document.querySelectorAll<HTMLLIElement>(
+    '#data-action-text-box .email',
+  );
+
+  emailText.forEach((element) => {
+    if (!target.checked) {
+      element.style.display = 'none';
+    } else {
+      element.style.display = 'list-item';
+    }
+  });
+
+  const mailContent = document.getElementById('mail-content') as HTMLElement;
+
+  if (!target.checked) {
+    mailContent.hidden = true;
+  } else {
+    mailContent.hidden = false;
+  }
+
+  const statusesCheckbox = document.getElementById(
+    'include_statuses',
+  ) as HTMLInputElement | null;
+
+  if (statusesCheckbox) {
+    if (!target.checked) {
+      statusesCheckbox.checked = false;
+    }
+  }
+};
+
+on(
+  'change',
+  'input#admin_account_action_send_email_notification',
+  ({ target }) => {
+    if (target instanceof HTMLInputElement) {
+      onChangeEmailNotification(target);
+    }
+  },
+);
+
+const onChangeAccountActionSelection = (target: HTMLSelectElement) => {
+  const accountAction = target.value;
+  if (!target.value) return;
+
+  const selectedOption = target.options[target.selectedIndex];
+
+  const button = document.querySelector<HTMLElement>(
+    'form#action_type button[type=submit]',
+  );
+  const buttonContent = selectedOption?.dataset.buttonLabel ?? null;
+  if (button) {
+    button.textContent = buttonContent;
+  }
+
+  const strikeCardParent = document.querySelector<HTMLElement>(
+    '#data-action-strike-card .preview',
+  );
+  const strikeCard = document.querySelector<HTMLElement>(
+    '#data-action-strike-card .preview p',
+  );
+  const strikeCardContent = selectedOption?.dataset.strikeCard ?? null;
+  if (strikeCard) {
+    if (accountAction === 'none' && strikeCardParent) {
+      strikeCardParent.hidden = true;
+    } else if (strikeCardParent) {
+      strikeCardParent.hidden = false;
+    }
+    strikeCard.textContent = strikeCardContent;
+  }
+
+  const presetsDropdown = document.getElementById(
+    'presets_dropdown',
+  ) as HTMLSelectElement | null;
+
+  if (presetsDropdown) {
+    const allOptions = Array.from(presetsDropdown.options);
+    presetsDropdown.value = '';
+
+    allOptions.forEach((element) => {
+      const optionType = element.dataset.type;
+
+      if (optionType === 'all_actions' || optionType === accountAction) {
+        element.hidden = false;
+        element.disabled = false;
+      } else {
+        element.hidden = true;
+        element.disabled = true;
+      }
+    });
+  }
+};
+
+const onChangeAccountActionTextBox = (target: HTMLSelectElement) => {
+  const accountAction = target.value;
+  if (!target.value) return;
+
+  const allMessages = document.querySelectorAll<HTMLElement>(
+    '#data-action-text-box .flash-message',
+  );
+
+  allMessages.forEach((element) => {
+    const optionType = element.dataset.type;
+
+    if (optionType === accountAction) {
+      element.classList.remove('hidden');
+    } else {
+      element.classList.add('hidden');
+    }
+  });
+};
+
+on('input', 'select[name="admin_account_action[type]"]', ({ target }) => {
+  if (target instanceof HTMLSelectElement) {
+    onChangeAccountActionSelection(target);
+    onChangeAccountActionTextBox(target);
+  }
 });
 
 function onEnableBootstrapTimelineAccountsChange(target: HTMLInputElement) {
@@ -248,6 +404,30 @@ on('change', '#form_admin_settings_registrations_mode', ({ target }) => {
   if (target instanceof HTMLSelectElement) onChangeRegistrationMode(target);
 });
 
+function onChangeOverrideRobots(target: HTMLInputElement) {
+  const enabled = target.checked;
+
+  document
+    .querySelectorAll<HTMLDivElement>('.form_admin_settings_custom_robots')
+    .forEach((element) => {
+      const container = element.closest<HTMLDivElement>('.fields-group');
+
+      if (!container) {
+        return;
+      }
+
+      if (enabled) {
+        container.classList.remove('hidden');
+      } else {
+        container.classList.add('hidden');
+      }
+    });
+}
+
+on('change', '#form_admin_settings_override_robots', ({ target }) => {
+  if (target instanceof HTMLInputElement) onChangeOverrideRobots(target);
+});
+
 async function mountReactComponent(element: Element) {
   const componentName = element.getAttribute('data-admin-component');
   const stringProps = element.getAttribute('data-props');
@@ -290,6 +470,29 @@ ready(() => {
     'select#form_admin_settings_registrations_mode',
   );
   if (registrationMode) onChangeRegistrationMode(registrationMode);
+
+  const overrideRobots = document.querySelector<HTMLInputElement>(
+    '#form_admin_settings_override_robots',
+  );
+  if (overrideRobots) onChangeOverrideRobots(overrideRobots);
+
+  const accountActionSelection = document.querySelector<HTMLSelectElement>(
+    'select#admin_account_action_type',
+  );
+  if (accountActionSelection)
+    onChangeAccountActionSelection(accountActionSelection);
+
+  const accountActionTextBox = document.querySelector<HTMLSelectElement>(
+    'select#admin_account_action_type',
+  );
+  if (accountActionTextBox) onChangeAccountActionTextBox(accountActionTextBox);
+
+  const inviteUsersPermissionChecbkox =
+    document.querySelector<HTMLInputElement>(
+      'input#user_role_permissions_as_keys_invite_users',
+    );
+  if (inviteUsersPermissionChecbkox)
+    onChangeInviteUsersPermission(inviteUsersPermissionChecbkox);
 
   const checkAllElement = document.querySelector<HTMLInputElement>(
     '#batch_checkbox_all',

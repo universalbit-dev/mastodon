@@ -5,10 +5,11 @@ import { browserHistory } from 'mastodon/components/router';
 import api from '../api';
 
 import { showAlert } from './alerts';
-import { ensureComposeIsVisible, setComposeToStatus } from './compose';
+import { setComposeToStatus } from './compose';
 import { importFetchedStatus, importFetchedAccount } from './importer';
 import { fetchContext } from './statuses_typed';
 import { deleteFromTimelines } from './timelines';
+import { statusLink } from '../components/status/utils';
 
 export * from './statuses_typed';
 
@@ -109,14 +110,15 @@ export function fetchStatusFail(id, error, skipLoading, parentQuotePostId) {
   };
 }
 
-export function redraft(status, raw_text) {
+export function redraft(status, raw_text, quoted_status_id = null) {
   return (dispatch, getState) => {
-    const maxOptions = getState().server.getIn(['server', 'configuration', 'polls', 'max_options']);
+    const maxOptions = getState().server.server.item?.configuration.polls.max_options;
 
     dispatch({
       type: REDRAFT,
       status,
       raw_text,
+      quoted_status_id,
       maxOptions,
     });
   };
@@ -133,7 +135,6 @@ export const editStatus = (id) => (dispatch, getState) => {
 
   api().get(`/api/v1/statuses/${id}/source`).then(response => {
     dispatch(fetchStatusSourceSuccess());
-    ensureComposeIsVisible(getState);
     dispatch(setComposeToStatus(status, response.data.text, response.data.spoiler_text));
   }).catch(error => {
     dispatch(fetchStatusSourceFail(error));
@@ -169,8 +170,7 @@ export function deleteStatus(id, withRedraft = false) {
       dispatch(importFetchedAccount(response.data.account));
 
       if (withRedraft) {
-        dispatch(redraft(status, response.data.text));
-        ensureComposeIsVisible(getState);
+        dispatch(redraft(status, response.data.text, response.data.quote?.quoted_status?.id));
       } else {
         dispatch(showAlert({ message: messages.deleteSuccess }));
       }
@@ -358,10 +358,10 @@ export const navigateToStatus = (statusId) => {
   return (_dispatch, getState) => {
     const state = getState();
     const accountId = state.statuses.getIn([statusId, 'account']);
-    const acct = state.accounts.getIn([accountId, 'acct']);
+    const account = state.accounts.get(accountId);
 
-    if (acct) {
-      browserHistory.push(`/@${acct}/${statusId}`);
+    if (account) {
+      browserHistory.push(statusLink({account, id: statusId}));
     }
   };
 };

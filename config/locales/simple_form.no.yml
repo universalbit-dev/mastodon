@@ -3,7 +3,6 @@
   simple_form:
     hints:
       account:
-        discoverable: Dine offentlige innlegg og profil kan bli omtalt eller anbefalt i ulike deler av Mastodon, og profilen din kan foreslås til andre brukere.
         display_name: Ditt fulle navn eller ditt morsomme navn.
         fields: Din hjemmeside, uttalelse, alder, eller alt annet du vil.
         indexable: Dine offentlige innlegg kan vises i søkeresultat på Mastodon. Personer som har samhandlet med innleggene dine kan finne de uansett.
@@ -19,7 +18,6 @@
       admin_account_action:
         include_statuses: Brukeren vil se hvilke innlegg som forårsaket moderator-handlingen eller -advarselen
         send_email_notification: Brukeren vil motta en forklaring på hva som har skjedd med deres bruker
-        text_html: Valgfritt. Du kan bruke innlegg-syntaks. Du kan <a href="%{path}">legge til advarsels-forhåndsinnstillinger</a> for å spare tid
         type_html: Velg hva du vil gjøre med <strong>%{acct}</strong>
         types:
           disable: Forhindre brukeren fra å bruke kontoen sin, men ikke slett eller skjul innholdet deres.
@@ -27,7 +25,6 @@
           sensitive: Tving alle denne brukerens medievedlegg til å bli merket som følsomme.
           silence: Forhindre at brukeren kan legge ut innlegg med offentlig synlighet, skjul innleggene deres og varslene fra folk som ikke følger dem. Lukker alle rapporter mot denne kontoen.
           suspend: Forhindre interaksjon fra eller til denne kontoen og slett innholdet. Tilbakestiller innholdet innen 30 dager. Lukk alle rapporter mot denne kontoen.
-        warning_preset_id: Valgfritt. Du kan fortsatt legge til tilpasset tekst til slutten av forhåndsinnstillingen
       announcement:
         all_day: Hvis noen av dem er valgt, vil kun datoene av tidsrammen bli vist
         ends_at: Valgfritt. Kunngjøring vil bli automatisk avpublisert på dette tidspunktet
@@ -55,9 +52,6 @@
         setting_aggregate_reblogs: Ikke vis nye fremhevinger for innlegg som nylig har blitt fremhevet (påvirker kun nylige fremhevinger)
         setting_always_send_emails: E-postvarsler sendes normalt sett ikke mens du aktivt bruker Mastodon
         setting_default_sensitive: Følsomme media blir i utgangspunktet skjult, og kan vises frem ved hjelp av et klikk
-        setting_display_media_default: Skjul media som er merket som følsomt
-        setting_display_media_hide_all: Skjul alltid all media
-        setting_display_media_show_all: Alltid vis media som er merket som sensitivt
         setting_use_blurhash: Gradientene er basert på fargene til de skjulte visualitetene, men gjør alle detaljer uklare
         setting_use_pending_items: Skjul tidslinjeoppdateringer bak et klikk, i stedet for å automatisk la strømmen skrolle
         username: Du kan bruke bokstaver, tall og understrekingstegn
@@ -117,8 +111,6 @@
         show_application: Du vil uansett kunne se hvilken app publiserte ditt innlegg.
       tag:
         name: Du kan bare forandre bruken av store/små bokstaver, f.eks. for å gjøre det mer lesbart
-      user:
-        chosen_languages: Hvis noen av dem er valgt, vil kun innlegg i de valgte språkene bli vist i de offentlige tidslinjene
       user_role:
         color: Farge som skal brukes for rollen gjennom hele UI, som RGB i hex-format
         highlighted: Dette gjør rollen offentlig synlig
@@ -131,7 +123,6 @@
         url: Hvor hendelser vil bli sendt til
     labels:
       account:
-        discoverable: Anbefal profil og innlegg i Mastodons algoritmer
         fields:
           name: Etikett
           value: Innhold
@@ -143,12 +134,10 @@
       account_migration:
         acct: Brukernavnet til den nye brukeren
       account_warning_preset:
-        text: Forhåndsvalgt tekst
         title: Tittel
       admin_account_action:
         include_statuses: Inkluder rapporterte innlegg i e-posten
         send_email_notification: Si ifra til brukeren over E-post
-        text: Tilpasset advarsel
         type: Handling
         types:
           disable: Deaktiver pålogging
@@ -156,7 +145,6 @@
           sensitive: Følsom
           silence: Begrens
           suspend: Suspender og ugjenkallelig slett brukerdata
-        warning_preset_id: Bruk en advarsels-forhåndsinnstilling
       announcement:
         all_day: Heldagshendelse
         ends_at: Slutten av hendelsen
@@ -206,7 +194,6 @@
         setting_reduce_motion: Reduser bevegelser i animasjoner
         setting_system_font_ui: Bruk systemets standardfont
         setting_theme: Sidens tema
-        setting_trends: Vis dagens trender
         setting_unfollow_modal: Vis bekreftelse før du slutter å følge noen
         setting_use_blurhash: Vis fargerike gradienter for skjulte media
         setting_use_pending_items: Saktemodus

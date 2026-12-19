@@ -8,7 +8,7 @@ class ActivityPub::Forwarder
   end
 
   def forwardable?
-    @json['signature'].present? && @status.distributable?
+    (@json['signature'].present? || @json['proof'].present?) && @status.distributable?
   end
 
   def forward!
@@ -20,7 +20,7 @@ class ActivityPub::Forwarder
   private
 
   def payload
-    @payload ||= Oj.dump(@json)
+    @payload ||= JSON.generate(@json)
   end
 
   def reblogged_by_account_ids

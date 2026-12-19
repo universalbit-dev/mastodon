@@ -16,19 +16,19 @@ RSpec.describe 'Admin Reports' do
       visit admin_reports_path
 
       expect(page)
-        .to have_content(unresolved_report.comment)
-        .and have_no_content(resolved_report.comment)
+        .to have_text(unresolved_report.comment)
+        .and have_no_text(resolved_report.comment)
 
       click_on I18n.t('admin.reports.resolved')
       expect(page)
-        .to have_content(resolved_report.comment)
-        .and have_no_content(unresolved_report.comment)
+        .to have_text(resolved_report.comment)
+        .and have_no_text(unresolved_report.comment)
 
       click_on resolved_report.comment
       expect(page)
         .to have_title(I18n.t('admin.reports.report', id: resolved_report.id))
-        .and have_content(resolved_report.comment)
-        .and have_content(report_note.content)
+        .and have_text(resolved_report.comment)
+        .and have_text(report_note.content)
     end
   end
 
@@ -43,7 +43,7 @@ RSpec.describe 'Admin Reports' do
 
       expect(page)
         .to have_title(I18n.t('admin.reports.title'))
-        .and have_content(I18n.t('admin.reports.resolved_msg'))
+        .and have_text(I18n.t('admin.reports.resolved_msg'))
 
       report.reload
       expect(report.action_taken_by_account)
@@ -52,6 +52,30 @@ RSpec.describe 'Admin Reports' do
         .to be_action_taken
       expect(last_action_log.target)
         .to eq(report)
+    end
+  end
+
+  describe 'Resolving a report by deleting posts' do
+    let(:account) { Fabricate(:remote_account) }
+    let(:status) { Fabricate(:status, account: account) }
+    let(:report) { Fabricate(:report, target_account: account, status_ids: [status.id]) }
+
+    it 'resolves the report and delete statuses' do
+      visit admin_report_path(report)
+
+      within '.report-actions' do
+        click_on I18n.t('admin.reports.delete_and_resolve')
+      end
+
+      # Shows the confirmation page
+      expect(page)
+        .to have_title(I18n.t('admin.account_actions.title', acct: account.acct))
+
+      expect { click_on(I18n.t('admin.account_actions.types.delete')) }
+        .to change { report.reload.action_taken_by_account }.to(user.account)
+        .and change { report.reload.action_taken? }.to(true)
+        .and change { last_action_log&.target }.to(report)
+        .and enqueue_sidekiq_job(RemovalWorker).with(status.id, anything)
     end
   end
 

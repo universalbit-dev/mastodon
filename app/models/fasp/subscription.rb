@@ -29,6 +29,9 @@ class Fasp::Subscription < ApplicationRecord
   scope :category_account, -> { where(category: 'account') }
   scope :lifecycle, -> { where(subscription_type: 'lifecycle') }
   scope :trends, -> { where(subscription_type: 'trends') }
+  scope :active, lambda {
+    joins(:fasp_provider).merge(Fasp::Provider.with_capability('data_sharing'))
+  }
 
   def threshold=(threshold)
     self.threshold_timeframe = threshold['timeframe'] || 15

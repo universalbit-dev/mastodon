@@ -4,7 +4,6 @@ ja:
     hints:
       account:
         attribution_domains: 1行につき1つずつ入力してください。この設定は関わりのないwebサイトに対して虚偽の帰属表示が行われることを防止する役割があります。
-        discoverable: プロフィールと公開投稿をMastodonのおすすめやハイライトとしてほかのユーザーに表示することを許可します。
         display_name: フルネーム、ハンドルネームなど
         fields: ホームページ、代名詞、年齢など何でも構いません。
         indexable: "「公開」で送信された投稿がMastodonの検索結果にヒットするようになります。ここのチェック状態にかかわらず、ほかのユーザーにブーストやお気に入り登録された投稿はそのユーザーから検索されることがあります。"
@@ -21,7 +20,6 @@ ja:
       admin_account_action:
         include_statuses: ユーザーは取られた制限や警告の原因となった投稿を確認できるようになります
         send_email_notification: ユーザーは自分のアカウントに何が起こったのか説明を受け取ります
-        text_html: オプションです。投稿に用いる構文を使うことができます。簡略化のため<a href="%{path}">プリセット警告文を追加</a>することができます
         type_html: "<strong>%{acct}</strong>さんに対し、何を行うか選択してください"
         types:
           disable: ユーザーが自分のアカウントを使用できないようにします。コンテンツを削除したり非表示にすることはありません。
@@ -29,7 +27,6 @@ ja:
           sensitive: このユーザーが添付したメディアを強制的に閲覧注意にする
           silence: ユーザーによる公開投稿を禁止し、フォローしていない人に投稿や通知が表示されないようにします。また、このアカウントに対するすべての通報をクローズします。
           suspend: このアカウントによるすべての活動を禁止し、コンテンツを削除します。この操作は30日以内であれば取り消しが可能です。また、このアカウントに対するすべての通報をクローズします。
-        warning_preset_id: オプションです。プリセット警告文の末尾に任意の文字列を追加することができます
       announcement:
         all_day: 有効化すると、対象期間の箇所に日付だけが表示されます
         ends_at: オプションです。指定すると、お知らせの掲載はその日時で自動的に終了します
@@ -58,13 +55,11 @@ ja:
         setting_aggregate_reblogs: 最近ブーストされた投稿が新たにブーストされても表示しません (設定後受信したものにのみ影響)
         setting_always_send_emails: 通常、Mastodon からメール通知は行われません。
         setting_boost_modal: 有効にすると、ブーストによって、まず、ブーストの公開範囲を設定できる確認ダイアログが表示されます。
+        setting_default_quote_policy_private: Mastodon で作成されたフォロワーのみの投稿は他人から引用できません。
+        setting_default_quote_policy_unlisted: 誰かがあなたを引用すると、その投稿もトレンドから非表示になります。
         setting_default_sensitive: 閲覧注意状態のメディアはデフォルトでは内容が伏せられ、クリックして初めて閲覧できるようになります
-        setting_display_media_default: 閲覧注意としてマークされたメディアは隠す
-        setting_display_media_hide_all: メディアを常に隠す
-        setting_display_media_show_all: メディアを常に表示する
-        setting_emoji_style: 絵文字の表示方法。「オート」の場合、可能ならネイティブの絵文字を使用し、レガシーなブラウザではTwemojiで代替します。
+        setting_emoji_style: 絵文字の表示方法。「自動」の場合、可能ならネイティブの絵文字を使用し、レガシーなブラウザではTwemojiで代替します。
         setting_quick_boosting_html: 有効にすると、%{boost_icon} ブーストアイコンのクリックで即座にブーストされます。ブースト/引用ドロップダウンは開きません。引用アクションは %{options_icon} (オプション) メニューに移されます。
-        setting_system_scrollbars_ui: Safari/Chromeベースのデスクトップブラウザーでのみ有効です
         setting_use_blurhash: ぼかしはメディアの色を元に生成されますが、細部は見えにくくなっています
         setting_use_pending_items: 新着があってもタイムラインを自動的にスクロールしないようにします
         username: アルファベット大文字と小文字、数字、アンダーバー「_」が使えます
@@ -77,6 +72,7 @@ ja:
       featured_tag:
         name: 最近使用したハッシュタグ
       filters:
+        action: 投稿がフィルタに一致したときの動作を選択します
         actions:
           blur: メディアは警告して非表示にするが、テキストは表示する
           hide: フィルタに一致した投稿を完全に非表示にします
@@ -85,6 +81,7 @@ ja:
         activity_api_enabled: 週単位でローカルで公開された投稿数、アクティブユーザー数、新規登録者数を表示します
         app_icon: モバイル端末で表示されるデフォルトのアプリアイコンを独自のアイコンで上書きします。WEBP、PNG、GIF、JPGが利用可能です。
         backups_retention_period: ユーザーには、後でダウンロードするために投稿のアーカイブを生成する機能があります。正の値に設定すると、これらのアーカイブは指定された日数後に自動的にストレージから削除されます。
+        bootstrap_timeline_accounts: これらのアカウントは新規ユーザーへのフォローのお勧めの最初に固定されます。コンマ区切りでアカウントを列挙してください。
         closed_registrations_message: アカウント作成を停止している時に表示されます
         content_cache_retention_period: 他のサーバーからのすべての投稿（ブーストや返信を含む）は、指定された日数が経過すると、ローカルユーザーとのやりとりに関係なく削除されます。これには、ローカルユーザーがブックマークやお気に入りとして登録した投稿も含まれます。異なるサーバーのユーザー間の非公開な返信も失われ、復元することは不可能です。この設定の使用は特別な目的のインスタンスのためのものであり、一般的な目的のサーバーで使用した場合、多くのユーザーの期待を裏切ることになります。
         custom_css: ウェブ版のMastodonでカスタムスタイルを適用できます。
@@ -92,6 +89,7 @@ ja:
         mascot: 上級者向けWebインターフェースのイラストを上書きします。
         media_cache_retention_period: リモートユーザーが投稿したメディアファイルは、あなたのサーバーにキャッシュされます。正の値を設定すると、メディアは指定した日数後に削除されます。削除後にメディアデータが要求された場合、ソースコンテンツがまだ利用可能であれば、再ダウンロードされます。リンクプレビューカードがサードパーティのサイトを更新する頻度に制限があるため、この値を少なくとも14日に設定することをお勧めします。
         min_age: ユーザーはサインアップ中に生年月日を確認するよう求められます
+        override_robots: ルールに従うボットのアクセス条件を指定できます
         peers_api_enabled: このサーバーが Fediverse で遭遇したドメイン名のリストです。このサーバーが知っているだけで、特定のサーバーと連合しているかのデータは含まれません。これは一般的に Fediverse に関する統計情報を収集するサービスによって使用されます。
         profile_directory: ディレクトリには、掲載する設定をしたすべてのユーザーが一覧表示されます。
         require_invite_text: アカウント登録が承認制の場合、登録の際の申請事由の入力を必須にします
@@ -106,6 +104,7 @@ ja:
         thumbnail: サーバー情報と共に表示される、アスペクト比が約 2:1 の画像。
         trendable_by_default: トレンドの審査を省略します。トレンドは掲載後でも個別に除外できます。
         trends: トレンドは、サーバー上で人気を集めている投稿、ハッシュタグ、ニュース記事などが表示されます。
+        wrapstodon: ローカルユーザーが、1年間のMastodonの利用について楽しい概要を生成する機能です。この機能は、その年に、1つ以上の公開またはひかえめな公開での投稿をして、1つ以上のハッシュタグを使ったユーザーが、毎年12月10日から31日まで利用できます。
       form_challenge:
         current_password: セキュリティ上重要なエリアにアクセスしています
       imports:
@@ -147,14 +146,16 @@ ja:
         jurisdiction: 運営責任者が居住する国を記載します。企業や他の団体である場合は、その組織の所在国に加えて、市・区・州などの地域を記載します。
         min_age: お住まいの国や地域の法律によって定められている最低年齢を下回ってはなりません。
       user:
-        chosen_languages: 選択すると、選択した言語の投稿のみが公開タイムラインに表示されるようになります
+        chosen_languages: いずれかを選択すると、選択した言語の投稿のみが公開タイムラインに表示されます。この設定はホームタイムラインとリストには影響しません。
         role: そのロールは、ユーザーが持つ権限を制御します。
       user_role:
+        collection_limit: このロールのユーザーが作成できるコレクションの数を制限します。上限を引き下げても、すでに作成されたコレクションは削除されません。上限に達しているユーザーは、新しいコレクションを作成できなくなります。
         color: UI 全体でロールの表示に使用される色（16進数RGB形式）
         highlighted: これによりロールが公開されます。
         name: ロールのバッジを表示する際の表示名
         permissions_as_keys: このロールを持つユーザーは次の機能にアクセスできます
         position: 場合により、より高いロールのユーザーが紛争の解決を決定します。特定のアクションは優先度が低いロールでのみ実行できます。
+        require_2fa: このロールのユーザーが Mastodon を利用するには、二要素認証を設定する必要があります
       webhook:
         events: 送信するイベントを選択
         template: 変数補完を使用して、独自のJSONペイロードを構成できます。デフォルトのJSONを使用する場合は空白のままにします。
@@ -162,7 +163,6 @@ ja:
     labels:
       account:
         attribution_domains: あなたの著者表示を許可するwebサイト
-        discoverable: アカウントを見つけやすくする
         fields:
           name: ラベル
           value: 内容
@@ -174,12 +174,10 @@ ja:
       account_migration:
         acct: 引っ越し先のユーザーID
       account_warning_preset:
-        text: プリセット警告文
         title: タイトル
       admin_account_action:
         include_statuses: 通報された投稿をメールに含める
         send_email_notification: メールでユーザーに通知
-        text: カスタム警告文
         type: アクション
         types:
           disable: ログインを無効化
@@ -187,7 +185,6 @@ ja:
           sensitive: 閲覧注意
           silence: サイレンス
           suspend: 停止
-        warning_preset_id: プリセット警告文を使用
       announcement:
         all_day: 終日
         ends_at: 予定終了日時
@@ -210,6 +207,7 @@ ja:
         email: メールアドレス
         expires_in: 有効期限
         fields: プロフィール補足情報
+        filter_action: フィルターの動作
         header: ヘッダー
         honeypot: "%{label} (入力しない)"
         inbox_url: リレーサーバーの inbox URL
@@ -226,6 +224,7 @@ ja:
         setting_always_send_emails: 常にメール通知を送信する
         setting_auto_play_gif: アニメーションGIFを自動再生する
         setting_boost_modal: ブーストの公開範囲の設定
+        setting_contrast: コントラスト
         setting_default_language: 投稿する言語
         setting_default_privacy: 投稿の公開範囲
         setting_default_quote_policy: 引用できるユーザー
@@ -237,16 +236,18 @@ ja:
         setting_display_media_default: 標準
         setting_display_media_hide_all: 非表示
         setting_display_media_show_all: 表示
+        setting_display_own_boosts: 自分のブーストをメインフィードに表示する
+        setting_display_own_posts: 自分の投稿をメインフィードに表示する
         setting_emoji_style: 絵文字スタイル
         setting_expand_spoilers: 閲覧注意としてマークされた投稿を常に展開する
         setting_hide_network: 繋がりを隠す
         setting_missing_alt_text_modal: 代替テキストなしでメディアを投稿する前に警告する
         setting_quick_boosting: クイックブーストの有効化
         setting_reduce_motion: アニメーションの動きを減らす
+        setting_split_default_privacy_discoverable: 公開フィードと検索結果で自分の投稿を見つけられるようにする
         setting_system_font_ui: システムのデフォルトフォントを使う
         setting_system_scrollbars_ui: システムのデフォルトのスクロールバーを使う
         setting_theme: サイトテーマ
-        setting_trends: 本日のトレンドタグを表示する
         setting_unfollow_modal: フォローを解除する前に確認ダイアログを表示する
         setting_use_blurhash: 非表示のメディアを色付きのぼかしで表示する
         setting_use_pending_items: 手動更新モード
@@ -278,6 +279,7 @@ ja:
         mascot: カスタムマスコット（レガシー）
         media_cache_retention_period: メディアキャッシュの保持期間
         min_age: 最低年齢の要件
+        override_robots: 既定の robots.txt を上書きする
         peers_api_enabled: 発見したサーバーのリストをAPIで公開する
         profile_directory: プロフィール一覧を有効にする
         registrations_mode: 新規登録が可能な人
@@ -295,6 +297,7 @@ ja:
         thumbnail: サーバーのサムネイル
         trendable_by_default: 審査前のトレンドの掲載を許可する
         trends: トレンドを有効にする
+        wrapstodon: Wrapstodonを有効にする
       interactions:
         must_be_follower: フォロワー以外からの通知をブロック
         must_be_following: フォローしていないユーザーからの通知をブロック
@@ -355,15 +358,19 @@ ja:
         jurisdiction: 裁判管轄
         min_age: 登録可能な最低年齢
       user:
+        date_of_birth_1i: 年
         date_of_birth_2i: 月
+        date_of_birth_3i: 日
         role: ロール
         time_zone: タイムゾーン
       user_role:
+        collection_limit: ユーザーごとのコレクション作成上限
         color: バッジの色
         highlighted: プロフィールにロールのバッジを表示する
         name: 名前
         permissions_as_keys: 権限
         position: 優先度
+        require_2fa: 二要素認証を必須にする
       username_block:
         allow_with_approval: 承認制での新規登録を可能にする
         comparison: 比較方法

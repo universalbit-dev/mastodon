@@ -13,8 +13,6 @@ ast:
       other: Publicaciones
     posts_tab_heading: Artículos
   admin:
-    account_actions:
-      action: Facer l'aición
     account_moderation_notes:
       create: Dexar la nota
     accounts:
@@ -235,15 +233,12 @@ ast:
         notes:
           one: "%{count} nota"
           other: "%{count} notes"
-      actions:
-        silence_description_html: La cuenta va ser visible namás pa quien yá la siguiere o la buscare manualmente, lo que llenda'l so algame. Esta decisión pue desfacese en cualesquier momentu. Si escueyes esta opción, zárrense tolos informes escontra esta cuenta.
       add_to_report: Amestar más al informe
       are_you_sure: "¿De xuru que quies facer esta aición?"
       category: Categoría
       category_description_html: El motivu pol que s'informó d'esta cuenta y/o conteníu cítase na comunicación cola cuenta de la que s'informó
       comment_description_html: 'Pa fornir más información, %{name} escribió:'
       created_at: Data del informe
-      delete_and_resolve: Desaniciar los artículos
       mark_as_resolved: Marcar como resueltu
       mark_as_sensitive: Marcar como sensible
       mark_as_unresolved: Marcar como ensin resolver
@@ -261,7 +256,6 @@ ast:
       resolved_msg: "¡L'informe resolvióse correutamente!"
       skip_to_actions: Saltar a les aiciones
       status: Estáu
-      statuses: Conteníu del que s'informó
       statuses_description_html: El conteníu ofensivu cítase na comunicación cola cuenta de la que s'informó
       target_origin: Orixe de la cuenta de la que s'infomó
       title: Informes
@@ -318,7 +312,6 @@ ast:
         follow_recommendations: Recomendación de cuentes
         profile_directory: Direutoriu de perfiles
         public_timelines: Llinies de tiempu públiques
-        publish_statistics: Espublizamientu d'estadístiques
         title: Descubrimientu
         trends: Tendencies
       domain_blocks:
@@ -361,9 +354,6 @@ ast:
         suspend: "%{name} suspendió la cuenta de: %{target}"
       appeal_approved: Apellóse
       appeal_pending: Apellación pendiente
-    system_checks:
-      elasticsearch_running_check:
-        message_html: Nun se pudo conectar con Elasticsearch. Revisa que tea n'execución o desactiva la busca de testos completos
     title: Alministración
     trends:
       allow: Permitir
@@ -432,7 +422,6 @@ ast:
     empty: Nun tienes nengún nomatu.
   appearance:
     animations_and_accessibility: Animaciones y accesibilidá
-    discovery: Descubrimientu
     localization:
       body: Mastodon tradúcenlu voluntarios,
       guide_link: https://crowdin.com/project/mastodon
@@ -524,9 +513,6 @@ ast:
       your_appeal_approved: Aprobóse la to apellación
       your_appeal_pending: Unviesti una apellación
       your_appeal_rejected: Refugóse la to apellación
-  edit_profile:
-    basic_information: Información básica
-    other: Otres preferencies
   errors:
     '400': La solicitú qu'unviesti nun yera válida o yera incorreuta.
     '403': Nun tienes permisu pa ver esta páxina.
@@ -555,8 +541,6 @@ ast:
     domain_blocks: Dominios bloquiaos
     lists: Llistes
     storage: Almacenamientu multimedia
-  featured_tags:
-    add_new: Amestar
   filters:
     contexts:
       account: Perfiles
@@ -597,8 +581,6 @@ ast:
     save_changes: Guardar los cambeos
     today: güei
   imports:
-    errors:
-      over_rows_processing_limit: contién más de %{count} fileres
     modes:
       merge: Mecíu
       merge_long: Caltién los rexistros esistentes y amiesta otros nuevos
@@ -695,7 +677,6 @@ ast:
     wrong_code: "¡El códigu introducíu nun yera válidu! ¿La hora del sirvidor y la del preséu son correutes?"
   pagination:
     next: Siguiente
-    truncate: "&hellip;"
   polls:
     errors:
       already_voted: Yá votesti nesta encuesta
@@ -725,9 +706,6 @@ ast:
     primary: Principal
     relationship: Rellación
     remove_selected_follows: Dexar de siguir a los perfiles seleicionaos
-  scheduled_statuses:
-    over_daily_limit: Superesti la llende de %{limit} artículos programaos pa güei
-    over_total_limit: Superesti la llende de %{limit} artículos programaos
   sessions:
     activity: Última actividá
     browser: Restolador
@@ -834,10 +812,6 @@ ast:
     sensitive_content: Conteníu sensible
   tags:
     does_not_match_previous_name: nun concasa col nome anterior
-  themes:
-    contrast: Mastodon (contraste altu)
-    default: Mastodon (escuridá)
-    mastodon-light: Mastodon (claridá)
   two_factor_authentication:
     enabled: L'autenticación en dos pasos ta activada
     enabled_success: L'autenticación en dos pasos activóse correutamente
@@ -894,4 +868,3 @@ ast:
     invalid_credential: La llave de seguranza nun ye válida
     not_enabled: Nun activesti la función WebAuthn
     not_supported: Esti restolador nun ye compatible coles llaves de seguranza
-    otp_required: Pa usar les llaves de seguranza, activa primero l'autenticación en dos pasos.

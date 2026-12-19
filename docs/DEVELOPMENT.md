@@ -3,7 +3,7 @@
 ## Overview
 
 Before starting local development, read the [CONTRIBUTING] guide to understand
-what changes are desirable and what general processes to use.
+what changes are desirable and what general processes to use. You should also read the project's [AI Contribution Policy] to understand how we approach AI-assisted contributions.
 
 ## Environments
 
@@ -11,7 +11,6 @@ The following instructions will guide you through the process of setting up a lo
 
 There are instructions for these environments:
 
-- [Vagrant](#vagrant)
 - [macOS](#macos)
 - [Linux](#linux)
 - [Docker](#docker)
@@ -19,18 +18,6 @@ There are instructions for these environments:
 - [GitHub Codespaces](#github-codespaces)
 
 Once completed, continue with the [Next steps](#next-steps) section below.
-
-### Vagrant
-
-A **Vagrant** configuration is included for development purposes. To use it,
-complete the following steps:
-
-- Install Vagrant and Virtualbox
-- Install the `vagrant-hostsupdater` plugin:
-  `vagrant plugin install vagrant-hostsupdater`
-- Run `vagrant up`
-- Run `vagrant ssh -c "cd /vagrant && bin/dev"`
-- Open `http://mastodon.local` in your browser
 
 ### macOS
 
@@ -95,6 +82,14 @@ development environment configured with the software needed for this project.
 - Check out the [Mastodon docs] for tips on working with emails in development (you'll need this when creating new user accounts) as well as a list of useful commands for testing and updating your dev instance.
 - You can optionally populate your database with sample data by running `bin/rails dev:populate_sample_data`. This will create a `@showcase_account` account with various types of contents.
 
+## Automated tests
+
+The unit tests can be run as follows:
+
+```
+RAILS_ENV=test bin/rspec
+```
+
 [codespace]: https://codespaces.new/mastodon/mastodon?quickstart=1&devcontainer_path=.devcontainer%2Fcodespaces%2Fdevcontainer.json
 [CONTRIBUTING]: ../CONTRIBUTING.md
 [Dev Container extension]: https://containers.dev/supporting#dev-containers
@@ -103,3 +98,4 @@ development environment configured with the software needed for this project.
 [GitHub Codespaces]: https://docs.github.com/en/codespaces
 [Homebrew]: https://brew.sh
 [Mastodon docs]: https://docs.joinmastodon.org/dev/setup/#working-with-emails-in-development
+[AI Contribution Policy]: https://github.com/mastodon/.github/blob/main/AI_POLICY.md

@@ -10,7 +10,6 @@ si:
     followers:
       one: අනුගාමිකයා
       other: අනුගාමිකයින්
-    following: අනුගමන
     instance_actor_flash: මෙම ගිණුම සේවාදායකයම නියෝජනය කිරීමට භාවිතා කරන අතථ්‍ය නළුවෙකු වන අතර කිසිදු තනි පරිශීලකයෙකු නොවේ. එය ෆෙඩරේෂන් අරමුණු සඳහා භාවිතා කරන අතර අත්හිටුවිය යුතු නොවේ.
     last_active: අවසාන ක්රියාකාරී
     link_verified_on: මෙම සබැඳියේ හිමිකාරිත්වය %{date}හි පරීක්ෂා කරන ලදී
@@ -20,8 +19,6 @@ si:
       other: ලිපි
     posts_tab_heading: ලිපි
   admin:
-    account_actions:
-      action: ක්‍රියාමාර්ගයක් ගන්න
     account_moderation_notes:
       create: සටහනක් තබන්න
     accounts:
@@ -463,7 +460,6 @@ si:
       disabled: අබලයි
       enable: සබල කරන්න
       enabled: සබල කර ඇත
-      inbox_url: රිලේ URL
       pending: රිලේ අනුමැතිය සඳහා රැඳී සිටිමින්
       save_and_enable: සුරකින්න හා සබල කරන්න
       setup: රිලේ සම්බන්ධතාවයක් සකසන්න
@@ -481,7 +477,6 @@ si:
       action_log: විගණන සටහන
       action_taken_by: විසින් ගන්නා ලද පියවර
       actions:
-        other_description_html: ගිණුමේ හැසිරීම පාලනය කිරීම සහ වාර්තා කළ ගිණුමට සන්නිවේදනය අභිරුචිකරණය කිරීම සඳහා තවත් විකල්ප බලන්න.
         resolve_description_html: වාර්තා කරන ලද ගිණුමට එරෙහිව කිසිදු ක්‍රියාමාර්ගයක් නොගනු ඇත, වැඩ වර්ජනයක් වාර්තා නොකෙරේ, වාර්තාව වසා දමනු ඇත.
       add_to_report: වාර්තා කිරීමට තවත් එක් කරන්න
       are_you_sure: ඔබට විශ්වාසද?
@@ -494,7 +489,6 @@ si:
         none: කිසිවක් නැත
       comment_description_html: 'වැඩි විස්තර සැපයීම සඳහා, %{name} ලිවීය:'
       created_at: වාර්තා කර ඇත
-      delete_and_resolve: ලිපි මකන්න
       forwarded: හරවා යවා ඇත
       forwarded_to: "%{domain} වෙත හරවා යැවිණි"
       mark_as_resolved: විසඳූ බව යොදන්න
@@ -518,7 +512,6 @@ si:
       resolved_msg: වාර්තාව සාර්ථකව විසඳා ඇත!
       skip_to_actions: ක්‍රියාවන් වෙත යන්න
       status: තත්වය
-      statuses: වාර්තා කළ අන්තර්ගතය
       statuses_description_html: වාර්තා කරන ලද ගිණුම සමඟ සන්නිවේදනය කිරීමේදී වැරදි අන්තර්ගතයන් උපුටා දක්වනු ඇත
       target_origin: වාර්තා කළ ගිණුමේ ආරම්භය
       title: වාර්තා
@@ -620,27 +613,6 @@ si:
         suspend: "%{name} %{target}ගේ ගිණුම අත්හිටුවා ඇත"
       appeal_approved: අභියාචනා කළා
       appeal_pending: අභියාචනය පොරොත්තුවෙන්
-    system_checks:
-      database_schema_check:
-        message_html: පොරොත්තු දත්ත සමුදා සංක්‍රමණයන් ඇත. යෙදුම අපේක්ෂිත පරිදි ක්‍රියා කරන බව සහතික කිරීමට කරුණාකර ඒවා ධාවනය කරන්න
-      elasticsearch_preset:
-        action: ප්‍රලේඛනය බලන්න
-      elasticsearch_preset_single_node:
-        action: ප්‍රලේඛනය බලන්න
-      elasticsearch_running_check:
-        message_html: Elasticsearch වෙත සම්බන්ධ වීමට නොහැකි විය. කරුණාකර එය ක්‍රියාත්මක වන බව පරීක්ෂා කරන්න, නැතහොත් සම්පූර්ණ පෙළ සෙවීම අක්‍රීය කරන්න
-      elasticsearch_version_check:
-        message_html: 'නොගැලපෙන ඉලාස්ටික් සෙවුම් අනුවාදය: %{value}'
-        version_comparison: Elasticsearch %{running_version} ක්‍රියාත්මක වන අතර %{required_version} අවශ්‍ය වේ
-      rules_check:
-        action: සේවාදායකයේ නීති කළමනාකරණය
-        message_html: ඔබ සේවාදායක රීති කිසිවක් නිර්වචනය කර නැත.
-      sidekiq_process_check:
-        message_html: "%{value} පෝලිම්(ය) සඳහා Sidekiq ක්‍රියාවලියක් ක්‍රියාත්මක නොවේ. කරුණාකර ඔබේ Sidekiq වින්‍යාසය සමාලෝචනය කරන්න"
-      software_version_critical_check:
-        action: තිබෙන යාවත්කාල බලන්න
-      software_version_patch_check:
-        action: තිබෙන යාවත්කාල බලන්න
     tags:
       review: තත්‍වය සමාලෝචනය
       updated_msg: Hashtag සැකසුම් සාර්ථකව යාවත්කාලීන කරන ලදී
@@ -658,7 +630,6 @@ si:
           one: පසුගිය සතිය පුරා එක් පුද්ගලයෙකු විසින් බෙදා ගන්නා ලදී
           other: පසුගිය සතිය පුරා පුද්ගලයින් %{count} දෙනෙකු විසින් බෙදා ගන්නා ලදී
         title: නැඟී එන සබැඳි
-        usage_comparison: ඊයේ %{yesterday} හා සසඳන විට අද %{today} වරක් බෙදා ගන්නා ලදී
       pending_review: පොරොත්තු සමාලෝචනය
       preview_card_providers:
         allowed: මෙම ප්‍රකාශකයාගේ සබැඳි නැඹුරු විය හැක
@@ -693,7 +664,6 @@ si:
         trendable: ප්රවණතා යටතේ පෙනී සිටිය හැක
         trending_rank: 'නැඹුරු #%{rank}'
         usable: භාවිතා කළ හැක
-        usage_comparison: ඊයේ %{yesterday} හා සසඳන විට අද %{today} වරක් භාවිතා වේ
         used_by_over_week:
           one: පසුගිය සතිය පුරා එක් පුද්ගලයෙකු විසින් භාවිතා කරන ලදී
           other: පසුගිය සතිය පුරා පුද්ගලයින් %{count} දෙනෙකු විසින් භාවිතා කරන ලදී
@@ -701,8 +671,6 @@ si:
     warning_presets:
       add_new: අලුතින් එකතු කරන්න
       delete: මකන්න
-      edit_preset: අනතුරු ඇඟවීමේ පෙර සැකසුම සංස්කරණය කරන්න
-      empty: ඔබ තවම කිසිදු අනතුරු ඇඟවීමේ පෙරසිටුවක් නිර්වචනය කර නැත.
     webhooks:
       add_new: අන්ත ලක්ෂ්‍යය එක් කරන්න
       delete: මකන්න
@@ -755,7 +723,6 @@ si:
     remove: අන්වර්ථය විසන්ධි කරන්න
   appearance:
     animations_and_accessibility: සජීවිකරණ සහ ප්‍රවේශ්‍යතාව
-    discovery: සොයාගැනීම
     localization:
       body: මාස්ටඩන් ස්වේච්ඡාවෙන් පරිවර්තනය කර ඇත.
       guide_link: https://crowdin.com/project/mastodon
@@ -846,7 +813,6 @@ si:
   deletes:
     challenge_not_passed: ඔබ ඇතුල් කරන ලද තොරතුරු වැරදියි
     confirm_password: ඔබගේ අනන්‍යතාවය තහවුරු කිරීමට ඔබගේ වත්මන් මුරපදය ඇතුලත් කරන්න
-    confirm_username: ක්රියා පටිපාටිය තහවුරු කිරීමට ඔබගේ පරිශීලක නාමය ඇතුලත් කරන්න
     proceed: ගිණුම මකන්න
     success_msg: ඔබගේ ගිණුම සාර්ථකව මකා ඇත
     warning:
@@ -886,9 +852,6 @@ si:
       your_appeal_approved: ඔබගේ අභියාචනය අනුමත කර ඇත
       your_appeal_pending: ඔබ අභියාචනයක් ඉදිරිපත් කර ඇත
       your_appeal_rejected: ඔබගේ අභියාචනය ප්‍රතික්ෂේප කර ඇත
-  edit_profile:
-    basic_information: මූලික තොරතුරු
-    other: වෙනත්
   errors:
     '400': ඔබ ඉදිරිපත් කළ ඉල්ලීම අවලංගු හෝ විකෘති විය.
     '403': ඔබට මෙම පිටුව බැලීමට අවසර නැත.
@@ -922,8 +885,6 @@ si:
     lists: ලැයිස්තු
     mutes: ඔබ නිහඬ කරන්න
     storage: මාධ්‍ය ආචයනය
-  featured_tags:
-    add_new: අලුතින් එකතු කරන්න
   filters:
     contexts:
       account: පැතිකඩයන්
@@ -978,7 +939,6 @@ si:
   imports:
     errors:
       empty: හිස් CSV ගොනුවකි
-      over_rows_processing_limit: පේළි %{count} කට වඩා අඩංගු වේ
       too_large: ගොනුව ඉතා විශාලයි
     imported: ආයාත විය
     modes:
@@ -1054,7 +1014,6 @@ si:
     incoming_migrations_html: වෙනත් ගිණුමකින් මෙම ගිණුමට මාරු වීමට, පළමුව ඔබ <a href="%{path}">අන්වර්ථ</a>ගිණුමක් සෑදිය යුතුය.
     moved_msg: ඔබගේ ගිණුම දැන් %{acct} වෙත හරවා යවනු ලබන අතර ඔබගේ අනුගාමිකයින් එහා මෙහා ගෙන යමින් පවතී.
     not_redirecting: ඔබගේ ගිණුම දැනට වෙනත් කිසිදු ගිණුමකට හරවා යවන්නේ නැත.
-    on_cooldown: ඔබ මෑතකදී ඔබගේ ගිණුම සංක්‍රමණය කර ඇත. මෙම කාර්යය දින %{count} කින් නැවත ලබා ගත හැකි වනු ඇත.
     past_migrations: අතීත සංක්‍රමණ
     proceed_with_move: අනුගාමිකයන් මාරු කරන්න
     redirected_msg: ඔබගේ ගිණුම දැන් %{acct}වෙත හරවා යවනු ලැබේ.
@@ -1124,7 +1083,6 @@ si:
     next: ඊළඟ
     older: වැඩිහිටි
     prev: පෙර
-    truncate: "&hellip;"
   polls:
     errors:
       already_voted: ඔබ මෙම මත විමසුමට ඡන්දය දී ඇත
@@ -1224,7 +1182,6 @@ si:
     appearance: පෙනුම
     authorized_apps: බලයලත් යෙදුම්
     back: මාස්ටඩන් වෙත ආපසු
-    delete: ගිණුම මැකීම
     development: සංවර්ධනය
     edit_profile: පැතිකඩ සංස්කරණය
     featured_tags: විශේෂාංගගත හැෂ් ටැග්
@@ -1300,9 +1257,6 @@ si:
       too_late: මෙම වර්ජනයට අභියාචනයක් ඉදිරිපත් කිරීමට ප්‍රමාද වැඩියි
   tags:
     does_not_match_previous_name: පෙර නමට නොගැලපේ
-  themes:
-    default: මාස්ටඩන් (අඳුරු)
-    mastodon-light: මාස්ටඩන් (දීප්ත)
   time:
     formats:
       default: "%Y %b %d, %H:%M"
@@ -1396,5 +1350,4 @@ si:
     nickname_hint: ඔබගේ නව ආරක්ෂක යතුරේ අන්වර්ථ නාමය ඇතුළත් කරන්න
     not_enabled: ඔබ තවමත් WebAuthn සබල කර නැත
     not_supported: මෙම බ්‍රවුසරය ආරක්ෂක යතුරු සඳහා සහය නොදක්වයි
-    otp_required: ආරක්ෂක යතුරු භාවිතා කිරීමට කරුණාකර පළමුව ද්වි-සාධක සත්‍යාපනය සක්‍රීය කරන්න.
     registered_on: "%{date} දී ලියාපදිංචි වී ඇත"

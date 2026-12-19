@@ -9,16 +9,12 @@ af:
     followers:
       one: Volgeling
       other: Volgelinge
-    following: Volg
     nothing_here: Daar is niks hier nie!
     posts:
       one: Plasing
       other: Plasings
     posts_tab_heading: Plasings
   admin:
-    account_actions:
-      action: Voer aksie uit
-      title: Voer modereer aksie uit op %{acct}
     account_moderation_notes:
       create: Los nota
     accounts:

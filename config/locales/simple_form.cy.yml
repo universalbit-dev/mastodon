@@ -4,7 +4,7 @@ cy:
     hints:
       account:
         attribution_domains: Un i bob llinell. Yn diogelu rhag priodoli ffug.
-        discoverable: Mae'n bosibl y bydd eich postiadau cyhoeddus a'ch proffil yn cael sylw neu'n cael eu hargymell mewn gwahanol feysydd o Mastodon ac efallai y bydd eich proffil yn cael ei awgrymu i ddefnyddwyr eraill.
+        discoverable: Efallai y byddwch chi'n cael eich cynnwys mewn casgliadau wedi'u creu gan ddefnyddwyr eraill. Efallai y byddwch chi a'ch postiadau cyhoeddus hefyd yn cael eu hawgrymu i ddefnyddwyr mewn profiadau darganfod eraill ledled Mastodon.
         display_name: Eich enw llawn neu'ch enw hwyl.
         fields: Eich tudalen cartref, rhagenwau, oed, neu unrhyw beth.
         indexable: Mae'n bosib y bydd eich postiadau cyhoeddus yn ymddangos yng nghanlyniadau chwilio ar Mastodon. Mae'n bosibl y bydd pobl sydd wedi rhyngweithio â'ch postiadau yn dal i allu eu chwilio.
@@ -16,12 +16,13 @@ cy:
       account_migration:
         acct: Rhowch enwdefnyddiwr@parth y cyfrif rydych chi am symud iddo
       account_warning_preset:
+        action_category: Dewiswch y weithred gymedroli y dylid defnyddio'r ymateb hwn ar ei chyfer. Dewiswch "Pob gweithred" os yw'r ymateb yn berthnasol i fwy nag un weithred.
         text: Gallwch defnyddio cystrawen post, fel URLs, hashnodau a chrybwylliadau
         title: Dewisol. Nid yw'n weladwy i'r derbynnydd
       admin_account_action:
         include_statuses: Bydd y defnyddiwr yn gweld pa bostiadau sydd wedi achosi'r weithred gymedroli neu'r rhybudd
         send_email_notification: Bydd y defnyddiwr yn derbyn esboniad o'r hyn a ddigwyddodd â'i gyfrif
-        text_html: Yn ddewisol. Gallwch defnyddio cystrawen post. Gallwch <a href="%{path}">ychwanegu rhagosodiadau rhybydd</a> i arbed amser
+        text: Dewisol. Gallwch ddefnyddio cystrawen postio. Bydd yn ymddangos o dan yr ymateb llafar parod.
         type_html: Dewis beth i wneud gyda <strong>%{acct}</strong>
         types:
           disable: Yn atal y defnyddiwr rhag defnyddio ei gyfrif, ond peidio â dileu neu guddio ei gynnwys.
@@ -29,7 +30,6 @@ cy:
           sensitive: Gorfodi holl atodiadau cyfryngau'r defnyddiwr hwn i gael eu nodi fel rhai sensitif.
           silence: Atal y defnyddiwr rhag gallu postio gyda gwelededd cyhoeddus, cuddio ei bostiadau a'i hysbysiadau rhag pobl nad ydyn nhw'n eu dilyn. Yn cau pob adroddiad yn erbyn y cyfrif hwn.
           suspend: Atal unrhyw ryngweithio o neu i'r cyfrif hwn a dileu ei gynnwys. Dychwelyd o fewn 30 diwrnod. Yn cau pob adroddiad yn erbyn y cyfrif hwn.
-        warning_preset_id: Yn ddewisol. Gallwch dal ychwanegu testun cyfaddas i ddiwedd y rhagosodiad
       announcement:
         all_day: Pan gaiff ei wirio, dim ond dyddiadau'r ystod amser fydd yn cael eu harddangos
         ends_at: Dewisol. N fydd y cyhoeddiad yn cael ei gyhoeddi'n awtomatig ar yr adeg hon
@@ -61,12 +61,11 @@ cy:
         setting_default_quote_policy_private: Does dim modd dyfynnu postiadau sydd wedi'u hysgrifennu ar Mastodon ar gyfer dim ond dilynwyr.
         setting_default_quote_policy_unlisted: Pan fydd pobl yn eich dyfynnu, bydd eu postiad hefyd yn cael ei guddio rhag llinellau amser sy'n trendio.
         setting_default_sensitive: Mae cyfryngau sensitif wedi'u cuddio yn rhagosodedig a gellir eu datgelu trwy glicio
-        setting_display_media_default: Cuddio cyfryngau wedi eu marcio'n sensitif
-        setting_display_media_hide_all: Cuddio cyfryngau bob tro
-        setting_display_media_show_all: Dangos cyfryngau bob tro
+        setting_display_media_default: Rhybuddio cyn dangos cyfryngau sydd wedi'u marcio fel rhai sensitif
+        setting_display_media_hide_all: Rhybuddio cyn dangos yr holl gyfryngau
+        setting_display_media_show_all: Dangos yr holl gyfryngau heb rybudd, gan gynnwys cyfryngau sydd wedi'u marcio fel rhai sensitif
         setting_emoji_style: Sut i arddangos emojis. Bydd "Awto" yn ceisio defnyddio emoji cynhenid, ond mae'n disgyn yn ôl i Twemoji ar gyfer porwyr traddodiadol.
         setting_quick_boosting_html: Pan fydd wedi'i alluogi, bydd clicio ar yr eicon Hwb %{boost_icon} yn rhoi hwb ar unwaith yn lle agor y gwymplen hwb/dyfynnu. Mae'n symud y weithred dyfynnu i'r ddewislen %{options_icon} (Dewisiadau).
-        setting_system_scrollbars_ui: Yn berthnasol i borwyr bwrdd gwaith yn seiliedig ar Safari a Chrome yn unig
         setting_use_blurhash: Mae graddiannau wedi'u seilio ar liwiau'r delweddau cudd ond maen nhw'n cuddio unrhyw fanylion
         setting_use_pending_items: Cuddio diweddariadau llinell amser y tu ôl i glic yn lle sgrolio'n awtomatig
         username: Gallwch ddefnyddio nodau, rhifau a thanlinellau
@@ -92,12 +91,16 @@ cy:
         closed_registrations_message: Yn cael eu dangos pan fydd cofrestriadau wedi cau
         content_cache_retention_period: Bydd yr holl bostiadau gan weinyddion eraill (gan gynnwys hwb ac atebion) yn cael eu dileu ar ôl y nifer penodedig o ddyddiau, heb ystyried unrhyw ryngweithio defnyddiwr lleol â'r postiadau hynny. Mae hyn yn cynnwys postiadau lle mae defnyddiwr lleol wedi ei farcio fel nodau tudalen neu ffefrynnau. Bydd cyfeiriadau preifat rhwng defnyddwyr o wahanol achosion hefyd yn cael eu colli ac yn amhosibl eu hadfer. Mae'r defnydd o'r gosodiad hwn wedi'i fwriadu ar gyfer achosion pwrpas arbennig ac mae'n torri llawer o ddisgwyliadau defnyddwyr pan gaiff ei weithredu at ddibenion cyffredinol.
         custom_css: Gallwch gymhwyso arddulliau cyfaddas ar fersiwn gwe Mastodon.
+        custom_robots_html: <a href="%{path}">Cystrawen</a>
+        email_footer_text: Testun dewisol sydd dim ond yn ymddangos yn y troedyn e-byst cylchlythyr.
         favicon: WEBP, PNG, GIF neu JPG. Yn diystyru'r favicon Mastodon rhagosodedig gydag eicon cyfaddas.
         landing_page: Yn dewis pa dudalen y mae ymwelwyr newydd yn ei gweld pan fyddan nhw'n cyrraedd eich gweinydd am y tro cyntaf. Os dewiswch "Trendio", yna mae angen galluogi tueddiadau yn y Gosodiadau Darganfod. Os dewiswch "Ffrydiau lleol", yna mae angen gosod "Mynediad i ffrydiau byw sy'n cynnwys postiadau lleol" i "Pawb" yn y Gosodiadau Darganfod.
         mascot: Yn diystyru'r darlun yn y rhyngwyneb gwe uwch.
         media_cache_retention_period: Mae ffeiliau cyfryngau o bostiadau a wneir gan ddefnyddwyr o bell yn cael eu storio ar eich gweinydd. Pan gaiff ei osod i werth positif, bydd y cyfryngau yn cael eu dileu ar ôl y nifer penodedig o ddyddiau. Os gofynnir am y data cyfryngau ar ôl iddo gael ei ddileu, caiff ei ail-lwytho i lawr, os yw'r cynnwys ffynhonnell yn dal i fod ar gael. Oherwydd cyfyngiadau ar ba mor aml y mae cardiau rhagolwg cyswllt yn pleidleisio i wefannau trydydd parti, argymhellir gosod y gwerth hwn i o leiaf 14 diwrnod, neu ni fydd cardiau rhagolwg cyswllt yn cael eu diweddaru ar alw cyn yr amser hwnnw.
         min_age: Mae gofyn i ddefnyddwyr gadarnhau eu dyddiad geni wrth gofrestru
+        override_robots: Yn caniatáu ichi gyfaddasu rheolau mynediad ar gyfer botiau sy'n ymddwyn yn dda
         peers_api_enabled: Rhestr o enwau parth y mae'r gweinydd hwn wedi dod ar eu traws yn y ffediws. Nid oes unrhyw ddata wedi'i gynnwys yma ynghylch a ydych chi'n ffedereiddio â gweinydd penodol, dim ond bod eich gweinydd yn gwybod amdano. Defnyddir hwn gan wasanaethau sy'n casglu ystadegau ar ffedereiddio mewn ystyr cyffredinol.
+        postpone_confirmation_emails: Pan fydd y gosodiad hwn wedi'i alluogi, dim ond ar ôl i'r cyfrifon hynny gael eu cymeradwyo y bydd e-byst cadarnhau ar gyfer cyfrifon sy'n aros am gymeradwyaeth yn cael eu hanfon. Gall hyn ddarparu profiad cofrestru gwaeth i ddefnyddwyr gan y bydd angen iddyn nhw gadarnhau eu cyfeiriad e-bost mewn modd amserol ar ôl derbyn yr e-bost ond fyddan nhw ddim yn rheoli pryd y caiff ei anfon mwyach. Ar ben hynny, gall hyn ddarparu llwyth gwaith cynyddol i gymedrolwyr, gan na fydd Mastodon yn gallu hidlo cyfrifon sy'n aros am gymeradwyaeth gyda chyfeiriad e-bost annilys cyn iddynt gael eu cymeradwyo.
         profile_directory: Mae'r cyfeiriadur proffil yn rhestru'r holl ddefnyddwyr sydd wedi dewis i fod yn ddarganfyddiadwy.
         require_invite_text: Pan fydd angen cymeradwyaeth â llaw ar gyfer cofrestriadau, gwnewch y “Pam ydych chi am ymuno?” mewnbwn testun yn orfodol yn hytrach na dewisol
         site_contact_email: Sut y gall pobl gysylltu â chi ar gyfer ymholiadau cyfreithiol neu gymorth.
@@ -109,6 +112,7 @@ cy:
         status_page_url: URL tudalen lle gall pobl weld statws y gweinydd hwn yn ystod cyfnod o doriad gwasanaeth
         theme: Thema sy'n allgofnodi ymwelwyr a defnyddwyr newydd yn gweld.
         thumbnail: Delwedd tua 2:1 yn cael ei dangos ochr yn ochr â manylion eich gweinydd.
+        thumbnail_description: Disgrifiad o'r ddelwedd i helpu pobl â nam ar eu golwg i ddeall ei chynnwys.
         trendable_by_default: Hepgor adolygiad llaw o gynnwys sy'n tueddu. Gall eitemau unigol gael eu tynnu o dueddiadau o hyd ar ôl y ffaith.
         trends: Mae pynciau llosg yn dangos y postiadau, hashnodau, a newyddion sy'n denu sylw ar eich gweinydd.
         wrapstodon: Cynigiwch i ddefnyddwyr lleol greu crynodeb chwareus o'u defnydd o Mastodon yn ystod y flwyddyn. Mae'r nodwedd hon ar gael rhwng y 10fed a'r 31ain o Ragfyr bob blwyddyn, ac mae'n cael ei gynig i ddefnyddwyr a wnaeth o leiaf un postiad Cyhoeddus neu Gyhoeddus Tawel ac sydd wedi defnyddio o leiaf un hashnod o fewn y flwyddyn.
@@ -134,6 +138,7 @@ cy:
         otp: 'Mewnbynnwch y cod dau gam a gynhyrchwyd gan eich ap ffôn neu defnyddiwch un o''ch codau adfer:'
         webauthn: Os mai allwedd USB ydyw, gwnewch yn siŵr ei fewnosod ac, os oes angen, tapiwch ef.
       settings:
+        email_subscriptions: Mae analluogi yn cadw tanysgrifwyr presennol ond yn atal anfon e-byst.
         indexable: Mae'n bosib y bydd eich tudalen broffil yn ymddangos mewn canlyniadau chwilio ar Google, Bing ac eraill.
         show_application: Byddwch bob amser yn gallu gweld pa ap a gyhoeddodd eich postiad beth bynnag.
       tag:
@@ -153,7 +158,7 @@ cy:
         jurisdiction: Rhestrwch y wlad lle mae pwy bynnag sy'n talu'r biliau yn byw. Os yw'n gwmni neu'n endid arall, rhestrwch y wlad lle mae wedi'i ymgorffori, a'r ddinas, rhanbarth, tiriogaeth neu wladwriaeth fel y bo'n briodol.
         min_age: Ni ddylai fod yn is na'r isafswm oedran sy'n ofynnol gan gyfreithiau eich awdurdodaeth.
       user:
-        chosen_languages: Wedi eu dewis, dim ond tŵtiau yn yr ieithoedd hyn bydd yn cael eu harddangos mewn ffrydiau cyhoeddus
+        chosen_languages: Pan gaiff ei dicio, dim ond postiadau mewn ieithoedd penodol fydd yn cael eu dangos mewn llinellau amser cyhoeddus. Dyw'r gosodiad hwn ddim yn effeithio ar eich llinell amser a'ch rhestrau Cartref.
         date_of_birth:
           few: Mae'n rhaid i ni sicrhau eich bod chi yn o leiaf %{count} oed i ddefnyddio %{domain}. Fyddwn ni ddim yn cadw hyn.
           many: Mae'n rhaid i ni sicrhau eich bod chi yn o leiaf %{count} oed i ddefnyddio %{domain}. Fyddwn ni ddim yn cadw hyn.
@@ -163,11 +168,13 @@ cy:
           zero: Mae'n rhaid i ni sicrhau eich bod chi yn o leiaf %{count} oed i ddefnyddio %{domain}. Fyddwn ni ddim yn cadw hyn.
         role: Mae'r rôl yn rheoli pa ganiatâd sydd gan y defnyddiwr.
       user_role:
+        collection_limit: Yn cyfyngu ar nifer y Casgliadau y gall un defnyddiwr gyda'r rôl hon eu creu. Cofiwch, pan fyddwch chi'n lleihau'r nifer hwn, bydd y defnyddwyr sydd eisoes ar y terfyn hwn ddim yn colli unrhyw Gasgliadau. Ond fyddan nhw ddim yn gallu creu rhai ychwanegol.
         color: Lliw i'w ddefnyddio ar gyfer y rôl drwy'r UI, fel RGB mewn fformat hecs
         highlighted: Mae hyn yn gwneud y rôl yn weladwy i'r cyhoedd
         name: Enw cyhoeddus y rôl, os yw'r rôl wedi'i gosod i'w dangos fel bathodyn
         permissions_as_keys: Bydd defnyddwyr sydd â'r rôl hon yn cael mynediad at...
         position: Mae rôl uwch yn penderfynu ar ddatrys gwrthdrawiadau mewn rhai sefyllfaoedd. Dim ond ar rolau â blaenoriaeth is y gellir cyflawni rhai gweithredoedd
+        require_2fa: Bydd gofyn i ddefnyddwyr sydd â'r rôl hon osod dilysiad dau ffactor i ddefnyddio Mastodon
       username_block:
         allow_with_approval: Yn lle atal cofrestru’n llwyr, bydd angen eich cymeradwyaeth rhag cofrestru cyfatebol
         comparison: Byddwch yn ymwybodol o Broblem Scunthorpe wrth rwystro cyfatebion rhannol
@@ -179,7 +186,7 @@ cy:
     labels:
       account:
         attribution_domains: Gwefannau sy'n cael caniatâd i'ch cydnabod chi
-        discoverable: Proffil nodwedd a phostiadau mewn algorithmau darganfod
+        discoverable: Dangoswch fi mewn profiadau darganfod
         fields:
           name: Label
           value: Cynnwys
@@ -191,20 +198,22 @@ cy:
       account_migration:
         acct: Enw'r cyfrif newydd
       account_warning_preset:
-        text: Testun rhagosodedig
+        action_category: Neilltuo gweithred cymedroli
+        text: Testun ymateb
         title: Teitl
       admin_account_action:
         include_statuses: Cynhwyswch postiadau yr adroddwyd amdanynt yn yr e-bost
         send_email_notification: Hysbysu'r defnyddiwr trwy e-bost
-        text: Rhybudd cyfaddas
+        text: Ymateb cyfaddas
         type: Gweithredu
         types:
+          all_actions: Pob gweithred
           disable: Analluogi
           none: Anfon rhybudd
           sensitive: Sensitif
           silence: Cyfyngu
           suspend: Dileu data cyfrif
-        warning_preset_id: Defnyddiwch ragnod rhag rhybudd
+        warning_preset_id: Ymateb llafar parod
       announcement:
         all_day: Digwyddiad trwy'r dydd
         ends_at: Diwedd y digwyddiad
@@ -227,6 +236,7 @@ cy:
         email: Cyfeiriad e-bost
         expires_in: Yn dod i ben ar ôl
         fields: Metadata proffil
+        filter_action: Gweithred hidlo
         header: Pennyn
         honeypot: "%{label} (peidiwch â llenwi)"
         inbox_url: URL y mewnflwch relái
@@ -256,21 +266,26 @@ cy:
         setting_display_media_default: Rhagosodiad
         setting_display_media_hide_all: Cuddio popeth
         setting_display_media_show_all: Dangos popeth
+        setting_display_own_boosts: Dangos fy hybiau fy hun yn fy mhrif ffrwd
+        setting_display_own_posts: Dangos fy mhostiadau fy hun yn fy mhrif ffrwd
         setting_emoji_style: Arddull Emojis
         setting_expand_spoilers: Dangos postiadau wedi'u marcio â rhybudd cynnwys bob tro
         setting_hide_network: Cuddio eich graff cymdeithasol
         setting_missing_alt_text_modal: Rhybuddio fi cyn postio cyfryngau heb destun amgen
         setting_quick_boosting: Galluogi hybu cyflym
         setting_reduce_motion: Lleihau mudiant mewn animeiddiadau
+        setting_show_stats_in_feed: Dangos ystadegau rhyngweithio mewn ffrydiau
+        setting_split_default_privacy_discoverable: Gwneud fy mhostiadau yn weladwy mewn ffrwd gyhoeddus a chanlyniadau chwilio
         setting_system_font_ui: Defnyddio ffont rhagosodedig y system
         setting_system_scrollbars_ui: Defnyddiwch far sgrolio rhagosodedig y system
         setting_theme: Thema'r wefan
-        setting_trends: Dangos pynciau llosg heddiw
+        setting_theme_color: Lliw thema
         setting_unfollow_modal: Dangos deialog cadarnhau cyn dad-ddilyn rhywun
         setting_use_blurhash: Dangos graddiannau lliwgar ar gyfryngau cudd
         setting_use_pending_items: Modd araf
         severity: Difrifoldeb
         sign_in_token_attempt: Cod diogelwch
+        sign_in_token_resend: Ail anfon y cod diogelwch
         title: Teitl
         type: Modd mewnforio
         username: Enw defnyddiwr
@@ -293,6 +308,8 @@ cy:
         closed_registrations_message: Neges bersonol pan nad yw cofrestriadau ar gael
         content_cache_retention_period: Cyfnod cadw cynnwys o bell
         custom_css: CSS cyfaddas
+        custom_robots: robots.txt cyfaddas
+        email_footer_text: Testun troedyn ychwanegol
         favicon: Favicon
         landing_page: Tudalen cychwyn ar gyfer ymwelwyr newydd
         local_live_feed_access: Mynediad i ffrydiau byw sy'n cynnwys postiadau lleol
@@ -300,7 +317,9 @@ cy:
         mascot: Mascot cyfaddas (hen)
         media_cache_retention_period: Cyfnod cadw storfa cyfryngau
         min_age: Gofyniad oed ieuengaf
+        override_robots: Diystyru robots.txt arferol
         peers_api_enabled: Cyhoeddi rhestr o weinyddion a ddarganfuwyd yn yr API
+        postpone_confirmation_emails: Gohirio e-byst cadarnhau ar ôl cymeradwyaeth
         profile_directory: Galluogi cyfeiriadur proffil
         registrations_mode: Pwy all gofrestru
         remote_live_feed_access: Mynediad i ffrydiau byw sy'n cynnwys postiadau pell
@@ -317,9 +336,13 @@ cy:
         status_page_url: URL tudalen statws
         theme: Thema ragosodedig
         thumbnail: Bawdlun y gweinydd
+        thumbnail_description: Testun amgen llun bach
         trendable_by_default: Caniatáu pynciau llosg heb adolygiad
         trends: Galluogi pynciau llosg
         wrapstodon: Galluogi Wrapstodon
+      form_email_subscriptions_confirmation:
+        agreement_email_volume: Rwy'n deall y gall galluogi'r nodwedd hon gynyddu'n sylweddol nifer yr e-byst sy'n cael eu hanfon gan y gweinydd ac mai fi yn unig sy'n gyfrifol am unrhyw gostau ychwanegol.
+        agreement_privacy_and_terms: Rwyf wedi diweddaru'r Polisi Preifatrwydd a Thelerau Gwasanaeth.
       interactions:
         must_be_follower: Blocio hysbysiadau o bobl nad ydynt yn eich dilyn
         must_be_following: Blocio hysbysiadau o bobl nad ydych yn eu dilyn
@@ -339,10 +362,12 @@ cy:
       notification_emails:
         appeal: Mae rhywun yn apelio yn erbyn penderfyniad y cymedrolwr
         digest: Anfonwch e-byst crynhoi
+        end_of_support: Mae'r fersiwn Mastodon presennol yn agosáu at ddiwedd y gefnogaeth
         favourite: Mae rhywun wedi ffafrio eich postiad
         follow: Mae rhywun yn eich dilyn chi
         follow_request: Mae rhywun yn ceisio eich dilyn chi
         mention: Mae rhywun yn sôn amdanoch chi
+        moderation_suggestions: Mae awgrymiadau cymedroli awtomatig ar gael
         pending_account: Mae cyfrif newydd angen adolygiad
         quote: Dyfynnodd rhywun chi
         reblog: Mae rhywun wedi hybu eich postiad
@@ -358,6 +383,7 @@ cy:
         hint: Gwybodaeth ychwanegol
         text: Rheol
       settings:
+        email_subscriptions: Galluogi cofrestru e-bost
         indexable: Cynnwys tudalen proffil mewn peiriannau chwilio
         show_application: Dangoswch o ba ap yr anfonoch chi bostiad
       tag:
@@ -386,11 +412,13 @@ cy:
         role: Rôl
         time_zone: Cylchfa amser
       user_role:
+        collection_limit: Uchafswm nifer y Casgliadau fesul defnyddiwr
         color: Lliw bathodyn
         highlighted: Dangos rôl fel bathodyn ar broffiliau defnyddwyr
         name: Enw
         permissions_as_keys: Caniatâd
         position: Blaenoriaeth
+        require_2fa: Gofyn am ddilysiad dau ffactor
       username_block:
         allow_with_approval: Caniatáu cofrestru gyda chymeradwyaeth
         comparison: Dull cymharu

@@ -1,13 +1,11 @@
-import { useState, useRef, useCallback, useId } from 'react';
+import { useState, useCallback, useId } from 'react';
 
 import { FormattedMessage, useIntl, defineMessages } from 'react-intl';
 
-import classNames from 'classnames';
+import { QuestionIcon } from '@phosphor-icons/react';
 
-import Overlay from 'react-overlays/Overlay';
-
-import QuestionMarkIcon from '@/material-icons/400-24px/question_mark.svg?react';
-import { Icon } from 'mastodon/components/icon';
+import { IconButton } from '@/mastodon/components/button';
+import { Popover } from '@/mastodon/components/popover';
 import { useSelectableClick } from 'mastodon/hooks/useSelectableClick';
 
 const messages = defineMessages({
@@ -17,7 +15,7 @@ const messages = defineMessages({
 export const InfoButton: React.FC = () => {
   const intl = useIntl();
   const [open, setOpen] = useState(false);
-  const triggerRef = useRef<HTMLButtonElement>(null);
+  const [trigger, setTrigger] = useState<HTMLButtonElement | null>(null);
   const accessibilityId = useId();
 
   const handleClick = useCallback(() => {
@@ -28,25 +26,23 @@ export const InfoButton: React.FC = () => {
 
   return (
     <>
-      <button
-        type='button'
-        className={classNames('help-button', { active: open })}
-        ref={triggerRef}
+      <IconButton
+        ref={setTrigger}
         onClick={handleClick}
+        icon={QuestionIcon}
+        size='sm'
         aria-expanded={open}
         aria-controls={accessibilityId}
-        aria-label={intl.formatMessage(messages.help)}
       >
-        <Icon id='' icon={QuestionMarkIcon} />
-      </button>
+        {intl.formatMessage(messages.help)}
+      </IconButton>
 
-      <Overlay
-        show={open}
-        rootClose
+      <Popover
+        isOpen={open}
         placement='top'
-        onHide={handleClick}
-        offset={[5, 5]}
-        target={triggerRef}
+        onClose={handleClick}
+        offset={5}
+        reference={trigger}
       >
         {({ props }) => (
           <div // eslint-disable-line jsx-a11y/no-noninteractive-element-interactions
@@ -81,7 +77,7 @@ export const InfoButton: React.FC = () => {
             />
           </div>
         )}
-      </Overlay>
+      </Popover>
     </>
   );
 };

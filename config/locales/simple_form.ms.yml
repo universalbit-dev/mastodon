@@ -3,7 +3,6 @@ ms:
   simple_form:
     hints:
       account:
-        discoverable: Siaran awam dan profil anda mungkin dipaparkan atau disyorkan dalam pelbagai kawasan Mastodon dan profil anda mungkin dicadangkan kepada pengguna lain.
         display_name: Nama penuh anda atau nama anda yang menyeronokkan.
         fields: Halaman utama anda, kata ganti nama, umur, apa sahaja yang anda mahukan.
         indexable: Kiriman awam anda mungkin muncul dalam hasil carian di Mastodon. Orang yang telah berinteraksi dengan kiriman anda mungkin boleh mencarinya.
@@ -19,7 +18,6 @@ ms:
       admin_account_action:
         include_statuses: Pengguna akan melihat kiriman mana yang menyebabkan tindakan atau amaran penyederhanaan
         send_email_notification: Pengguna akan menerima penjelasan tentang apa yang berlaku dengan akaun mereka
-        text_html: Pilihan. Anda boleh menggunakan sintaks hantaran. Anda juga boleh <a href="%{path}">menambahkan praset amaran</a> untuk menjimatkan masa
         type_html: Pilih apa yang ingin dilakukan dengan <strong>%{acct}</strong>
         types:
           disable: Halang pengguna daripada menggunakan akaun mereka, tetapi jangan hapus atau sorokkan kandungan mereka.
@@ -27,7 +25,6 @@ ms:
           sensitive: Memaksa semua lampiran media pengguna ini ditandakan sebagai sensitif.
           silence: Halang pengguna daripada dapat membuat siaran dengan keterlihatan awam, menyembunyikan siaran dan pemberitahuan mereka daripada orang yang tidak mengikutinya. Menutup semua laporan terhadap akaun ini.
           suspend: Halang sebarang interaksi daripada atau ke akaun ini dan padamkan kandungannya. Boleh diterbalikkan dalam masa 30 hari. Menutup semua laporan terhadap akaun ini.
-        warning_preset_id: Pilihan. Anda masih boleh menambah teks tersuai pada akhir praset
       announcement:
         all_day: Apabila diperiksa, hanya tarikh dalam julat masa yang akan dipaparkan
         ends_at: Pilihan. Pengumuman akan dinyahterbitkan secara automatik pada masa ini
@@ -53,9 +50,6 @@ ms:
         setting_aggregate_reblogs: Jangan tunjukkan rangsangan baharu untuk siaran yang telah dirangsang baru-baru ini (hanya menjejaskan rangsangan yang baru diterima)
         setting_always_send_emails: Biasanya pemberitahuan e-mel tidak akan dihantar apabila anda selalu menggunakan Mastodon
         setting_default_sensitive: Media sensitif disembunyikan secara lalai dan boleh didedahkan dengan satu klik
-        setting_display_media_default: Sembunyikan media yang ditanda sebagai sensitif
-        setting_display_media_hide_all: Sentiasa sembunyikan media
-        setting_display_media_show_all: Sentiasa paparkan media
         setting_use_blurhash: Kecerunan adalah berdasarkan warna visual tersembunyi tetapi mengelirukan sebarang butiran
         setting_use_pending_items: Sembunyikan kemas kini garis masa di belakang satu klik dan bukannya menatal suapan secara automatik
         username: Anda boleh menggunakan huruf, nombor dan garis bawah
@@ -118,8 +112,6 @@ ms:
         name: Anda hanya boleh menukar selongsong huruf, sebagai contoh, untuk menjadikannya lebih mudah dibaca
       terms_of_service_generator:
         choice_of_law: City, region, territory or state the internal substantive laws of which shall govern any and all claims.
-      user:
-        chosen_languages: Apabila disemak, hanya siaran dalam bahasa terpilih akan dipaparkan dalam garis masa awam
       user_role:
         color: Warna yang akan digunakan untuk peranan ini dalam seluruh UI, sebagai RGB dalam format hex
         highlighted: Ini menjadikan peranan ini dipaparkan secara umum
@@ -132,7 +124,6 @@ ms:
         url: Di mana acara akan dihantar
     labels:
       account:
-        discoverable: Ciri profil dan siaran dalam algoritma penemuan
         fields:
           name: Label
           value: Kandungan
@@ -144,12 +135,10 @@ ms:
       account_migration:
         acct: Pengendali akaun baharu
       account_warning_preset:
-        text: Teks pratetap
         title: Tajuk
       admin_account_action:
         include_statuses: Sertakan siaran yang dilaporkan dalam e-mel
         send_email_notification: Beritahu pengguna setiap e-mel
-        text: Amaran tersuai
         type: Tindakan
         types:
           disable: Bekukan
@@ -157,7 +146,6 @@ ms:
           sensitive: Sensitif
           silence: Hadkan
           suspend: Gantung
-        warning_preset_id: Gunakan amaran yang ditetapkan
       announcement:
         all_day: Acara sepanjang hari
         ends_at: Tamat acara
@@ -207,7 +195,6 @@ ms:
         setting_reduce_motion: Kurangkan gerakan dalam animasi
         setting_system_font_ui: Gunakan fon lalai sistem
         setting_theme: Tema halaman
-        setting_trends: Paparkan trend hari ini
         setting_unfollow_modal: Tunjukkan dialog pengesahan sebelum berhenti mengikuti seseorang
         setting_use_blurhash: Tunjukkan kecerunan berwarna-warni untuk media tersembunyi
         setting_use_pending_items: Mod perlahan

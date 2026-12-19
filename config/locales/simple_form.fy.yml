@@ -4,7 +4,6 @@ fy:
     hints:
       account:
         attribution_domains: Ien per rigel. Beskermet tsjin falske attribúsjes.
-        discoverable: Jo iepenbiere berjochten kinne útljochte wurde op ferskate plakken binnen Mastodon en jo account kin oanrekommandearre wurde oan oare brûkers.
         display_name: Jo folsleine namme of in aardige bynamme.
         fields: Jo website, persoanlike foarnammewurden, leeftiid, alles wat jo mar kwyt wolle.
         indexable: Jo iepenbiere berjochten kinne ferskine yn de sykresultaten op Mastodon. Minsken dy’t reagearre hawwe op jo berjochten kinne se hoe dan ek trochsykje.
@@ -21,7 +20,6 @@ fy:
       admin_account_action:
         include_statuses: De brûker sjocht hokker berjochten ferantwurdlik binne foar de moderaasjemaatregel of warskôging
         send_email_notification: De brûker ûntfangt in útlis oer wat der mei harren account bard is
-        text_html: Opsjoneel. Jo kinne spesifike tekst foar berjochten brûke. Om tiid te besparjen kinne jo <a href="%{path}">presets foar warskôgingen tafoegje</a>
         type_html: Kies wat der mei <strong>%{acct}</strong> barre moat
         types:
           disable: Foarkom dat de brûker harren account brûkt, mar wiskje of ferstopje de ynhâld net.
@@ -29,7 +27,6 @@ fy:
           sensitive: Forsearje dat alle mediabylagen fan dizze brûker as gefoelich markearre wurde.
           silence: Foarkom dat de brûker iepenbiere berjochten ferstjoere kin, ferstopje harren berjochten en meldingen foar minsken dy’t dyjinge net folgje. Dit slút alle rapportaazjes oer dizze account.
           suspend: Alle ynteraksjes fan en mei dizze account opkeare, en de accountgegevens fuortsmite. Dit kin binnen 30 dagen weromdraaid wurde. Dit slút alle rapportaazjes oer dizze account.
-        warning_preset_id: Opsjoneel. Jo kinne noch hieltyd hânmjittich tekst tafoegje oan it ein fan de foarynstelling
       announcement:
         all_day: Wannear dit oanfinkt is, wurde allinnich de datums binnen it tiidrek toand
         ends_at: Opsjoneel. De publikaasje fan de meidieling wurdt op dit tiidstip automatysk beëinige
@@ -57,11 +54,7 @@ fy:
         setting_aggregate_reblogs: Gjin nije boosts toane foar berjochten dy’t resintlik noch boost binne (hat allinnich effekt op nij ûntfongen boosts)
         setting_always_send_emails: Normaliter wurde der gjin e-mailmeldingen ferstjoerd wannear’t jo aktyf Mastodon brûke
         setting_default_sensitive: Gefoelige media wurdt standert ferstoppe en kin mei ien klik toand wurde
-        setting_display_media_default: As gefoelich markearre media ferstopje
-        setting_display_media_hide_all: Media altyd ferstopje
-        setting_display_media_show_all: Media altyd toane
         setting_emoji_style: Wêrmei moatte emojis werjûn wurde. ‘Automatysk’ probearret de systeemeigen emojis te brûken, mar falt werom op Twemoji foar âldere browsers.
-        setting_system_scrollbars_ui: Allinnich fan tapassing op desktopbrowsers basearre op Safari en Chromium
         setting_use_blurhash: Dizige kleuroergongen binne basearre op de kleuren fan de ferstoppe media, wêrmei elk detail ferdwynt
         setting_use_pending_items: De tiidline wurdt bywurke troch op it oantal nije items te klikken, yn stee fan dat dizze automatysk bywurke wurdt
         username: Jo kinne letters, sifers en ûnderstreekjes brûke
@@ -144,7 +137,6 @@ fy:
         jurisdiction: Fermeld it lân wêr’t de persoan wennet dy’t de rekkeningen betellet. As it in bedriuw of in oare entiteit is, fermeld it lân wêr’t it opnommen is en de stêd, regio, grûngebiet of steat, foar safier fan tapassing.
         min_age: Mei net leger wêze as de minimale fereaske leeftiid neffens de wetten fan jo jurisdiksje.
       user:
-        chosen_languages: Allinnich berjochten yn de selektearre talen wurde op de iepenbiere tiidline toand
         date_of_birth:
           one: Wy moatte derfoar soargje dat jo op syn minst %{count} binne om %{domain} brûke te meien. Dit wurdt net bewarre.
           other: Wy moatte derfoar soargje dat jo op syn minst %{count} binne om %{domain} brûke te meien. Dit wurdt net bewarre.
@@ -162,7 +154,6 @@ fy:
     labels:
       account:
         attribution_domains: Websites dy’t jo wurdearring jaan meie
-        discoverable: Profyl en bydragen yn sykalgoritmen opnimme litte
         fields:
           name: Label
           value: Ynhâld
@@ -174,12 +165,10 @@ fy:
       account_migration:
         acct: Mastodonadres fan it nije account
       account_warning_preset:
-        text: Tekst fan preset
         title: Titel
       admin_account_action:
         include_statuses: Rapportearre berjochten oan it e-mailberjocht tafoegje
         send_email_notification: Meld dit per e-mailberjocht oan de brûker
-        text: Oanpaste warskôging
         type: Aksje
         types:
           disable: Befrieze
@@ -187,7 +176,6 @@ fy:
           sensitive: Gefoelich
           silence: Beheine
           suspend: Utstelle en definityf accountgegevens fuortsmite
-        warning_preset_id: Brûk in foarynstelling fan in warskôging
       announcement:
         all_day: De hiele dei troch
         ends_at: Einiget
@@ -241,7 +229,6 @@ fy:
         setting_system_font_ui: Standertlettertype fan jo systeem brûke
         setting_system_scrollbars_ui: Standert skowbalke fan jo systeem brûke
         setting_theme: Websitetema
-        setting_trends: Trends fan hjoed toane
         setting_unfollow_modal: Freegje foar it ûntfolgjen fan ien in befêstiging
         setting_use_blurhash: Dizige kleuroergongen foar ferstoppe media toane
         setting_use_pending_items: Stadige modus

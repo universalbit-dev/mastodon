@@ -1,11 +1,19 @@
 import { useCallback } from 'react';
-import type { ComponentProps, FC } from 'react';
 
 import classNames from 'classnames';
 import { Link } from 'react-router-dom';
 
+import { mergeProps } from '@react-aria/utils';
+
 import type { ApiMentionJSON } from '@/mastodon/api_types/statuses';
+import { getCollectionPath } from '@/mastodon/features/collections/utils';
 import type { OnElementHandler } from '@/mastodon/utils/html';
+
+import { HashtagMenu } from '../hashtag_menu';
+import { MenuTriggerText } from '../menu';
+import { Tooltip } from '../tooltip';
+
+import classes from './handled_link.module.scss';
 
 export interface HandledLinkProps {
   href: string;
@@ -13,14 +21,18 @@ export interface HandledLinkProps {
   prevText?: string;
   hashtagAccountId?: string;
   mention?: Pick<ApiMentionJSON, 'id' | 'acct'>;
+  collectionId?: string;
 }
 
-export const HandledLink: FC<HandledLinkProps & ComponentProps<'a'>> = ({
+export const HandledLink: React.FC<
+  HandledLinkProps & React.ComponentProps<'a'>
+> = ({
   href,
   text,
   prevText,
   hashtagAccountId,
   mention,
+  collectionId,
   className,
   children,
   ...props
@@ -36,23 +48,33 @@ export const HandledLink: FC<HandledLinkProps & ComponentProps<'a'>> = ({
     const hashtag = text.slice(1).trim();
 
     return (
-      <Link
-        className={classNames('mention hashtag', className)}
-        to={`/tags/${encodeURIComponent(hashtag)}`}
-        rel='tag'
-        data-menu-hashtag={hashtagAccountId}
-      >
-        {children}
-      </Link>
+      <HashtagMenu tagId={hashtag} accountId={hashtagAccountId}>
+        <MenuTriggerText
+          className={classes.hashtag}
+          href={`/tags/${encodeURIComponent(hashtag)}`}
+        >
+          {children}
+        </MenuTriggerText>
+      </HashtagMenu>
     );
   } else if (mention) {
     // Handle mentions
     return (
       <Link
         className={classNames('mention', className)}
-        to={`/@${mention.acct}`}
+        to={{ pathname: `/@${mention.acct}`, state: { reference: 'status' } }}
         title={`@${mention.acct}`}
         data-hover-card-account={mention.id}
+        data-hover-card-reference='status'
+      >
+        {children}
+      </Link>
+    );
+  } else if (collectionId) {
+    return (
+      <Link
+        className={classNames(className)}
+        to={getCollectionPath(collectionId)}
       >
         {children}
       </Link>
@@ -62,38 +84,52 @@ export const HandledLink: FC<HandledLinkProps & ComponentProps<'a'>> = ({
   // Non-absolute paths treated as internal links. This shouldn't happen, but just in case.
   if (href.startsWith('/')) {
     return (
-      <Link className={classNames('unhandled-link', className)} to={href}>
-        {children}
-      </Link>
+      <Tooltip text={href}>
+        {({ getTooltipProps }) => (
+          <Link
+            {...getTooltipProps()}
+            className={classNames('unhandled-link', className)}
+            to={href}
+          >
+            {children}
+          </Link>
+        )}
+      </Tooltip>
     );
   }
 
   return (
-    <a
-      {...props}
-      href={href}
-      title={href}
-      className={classNames('unhandled-link', className)}
-      target='_blank'
-      rel='noopener'
-      translate='no'
-    >
-      {children}
-    </a>
+    <Tooltip text={href}>
+      {({ getTooltipProps }) => (
+        <a
+          {...mergeProps(props, getTooltipProps())}
+          href={href}
+          className={classNames('unhandled-link', className)}
+          target='_blank'
+          rel='noopener'
+          translate='no'
+        >
+          {children}
+        </a>
+      )}
+    </Tooltip>
   );
 };
 
 export const useElementHandledLink = ({
   hashtagAccountId,
+  hrefToCollectionId: hrefToCollection,
   hrefToMention,
 }: {
   hashtagAccountId?: string;
+  hrefToCollectionId?: (href: string) => string | undefined;
   hrefToMention?: (href: string) => ApiMentionJSON | undefined;
 } = {}) => {
   const onElement = useCallback<OnElementHandler>(
     (element, { key, ...props }, children) => {
       if (element instanceof HTMLAnchorElement) {
         const mention = hrefToMention?.(element.href);
+        const collectionId = hrefToCollection?.(element.href);
         return (
           <HandledLink
             {...props}
@@ -103,6 +139,7 @@ export const useElementHandledLink = ({
             prevText={element.previousSibling?.textContent ?? undefined}
             hashtagAccountId={hashtagAccountId}
             mention={mention}
+            collectionId={collectionId}
           >
             {children}
           </HandledLink>
@@ -110,7 +147,7 @@ export const useElementHandledLink = ({
       }
       return undefined;
     },
-    [hashtagAccountId, hrefToMention],
+    [hashtagAccountId, hrefToCollection, hrefToMention],
   );
   return { onElement };
 };

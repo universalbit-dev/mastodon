@@ -2,11 +2,11 @@ import { useCallback, useEffect, useState } from 'react';
 
 import { FormattedMessage } from 'react-intl';
 
+import { StatusReplyIcon } from '@/mastodon/components/status/icons';
 import CampaignIcon from '@/material-icons/400-24px/campaign.svg?react';
 import DomainDisabledIcon from '@/material-icons/400-24px/domain_disabled.svg?react';
 import HistoryIcon from '@/material-icons/400-24px/history.svg?react';
 import PersonRemoveIcon from '@/material-icons/400-24px/person_remove.svg?react';
-import ReplyIcon from '@/material-icons/400-24px/reply.svg?react';
 import VisibilityOffIcon from '@/material-icons/400-24px/visibility_off.svg?react';
 import { blockAccount } from 'mastodon/actions/accounts';
 import { blockDomain } from 'mastodon/actions/domain_blocks';
@@ -14,7 +14,7 @@ import { closeModal } from 'mastodon/actions/modal';
 import { apiRequest } from 'mastodon/api';
 import { Button } from 'mastodon/components/button';
 import { Icon } from 'mastodon/components/icon';
-import { LoadingIndicator } from 'mastodon/components/loading_indicator';
+import { NavigationFocusTarget } from 'mastodon/components/navigation_focus_target';
 import { ShortNumber } from 'mastodon/components/short_number';
 import { useAppDispatch } from 'mastodon/store';
 
@@ -77,21 +77,21 @@ export const DomainBlockModal: React.FC<{
           </div>
 
           <div>
-            <h1>
+            <NavigationFocusTarget as='h1'>
               <FormattedMessage
                 id='domain_block_modal.title'
                 defaultMessage='Block domain?'
               />
-            </h1>
-            <div>{domain}</div>
+            </NavigationFocusTarget>
+            <p>{domain}</p>
           </div>
         </div>
 
-        <div className='safety-action-modal__bullet-points'>
+        <ul className='safety-action-modal__bullet-points'>
           {preview &&
             preview !== 'error' &&
             preview.followers_count + preview.following_count > 0 && (
-              <div>
+              <li>
                 <div className='safety-action-modal__bullet-points__icon'>
                   <Icon id='' icon={PersonRemoveIcon} />
                 </div>
@@ -113,11 +113,11 @@ export const DomainBlockModal: React.FC<{
                     />
                   </strong>
                 </div>
-              </div>
+              </li>
             )}
 
           {preview === 'error' && (
-            <div>
+            <li>
               <div className='safety-action-modal__bullet-points__icon'>
                 <Icon id='' icon={PersonRemoveIcon} />
               </div>
@@ -129,10 +129,10 @@ export const DomainBlockModal: React.FC<{
                   />
                 </strong>
               </div>
-            </div>
+            </li>
           )}
 
-          <div className='safety-action-modal__bullet-points--deemphasized'>
+          <li className='safety-action-modal__bullet-points--deemphasized'>
             <div className='safety-action-modal__bullet-points__icon'>
               <Icon id='' icon={CampaignIcon} />
             </div>
@@ -142,9 +142,9 @@ export const DomainBlockModal: React.FC<{
                 defaultMessage="They won't know they've been blocked."
               />
             </div>
-          </div>
+          </li>
 
-          <div className='safety-action-modal__bullet-points--deemphasized'>
+          <li className='safety-action-modal__bullet-points--deemphasized'>
             <div className='safety-action-modal__bullet-points__icon'>
               <Icon id='' icon={VisibilityOffIcon} />
             </div>
@@ -154,11 +154,11 @@ export const DomainBlockModal: React.FC<{
                 defaultMessage="You won't see posts or notifications from users on this server."
               />
             </div>
-          </div>
+          </li>
 
-          <div className='safety-action-modal__bullet-points--deemphasized'>
+          <li className='safety-action-modal__bullet-points--deemphasized'>
             <div className='safety-action-modal__bullet-points__icon'>
-              <Icon id='' icon={ReplyIcon} />
+              <Icon icon={StatusReplyIcon} />
             </div>
             <div>
               <FormattedMessage
@@ -166,11 +166,11 @@ export const DomainBlockModal: React.FC<{
                 defaultMessage='Nobody from this server can follow you.'
               />
             </div>
-          </div>
+          </li>
 
-          <div className='safety-action-modal__bullet-points--deemphasized'>
+          <li className='safety-action-modal__bullet-points--deemphasized'>
             <div className='safety-action-modal__bullet-points__icon'>
-              <Icon id='' icon={HistoryIcon} />
+              <Icon icon={HistoryIcon} />
             </div>
             <div>
               <FormattedMessage
@@ -178,13 +178,13 @@ export const DomainBlockModal: React.FC<{
                 defaultMessage='People from this server can interact with your old posts.'
               />
             </div>
-          </div>
-        </div>
+          </li>
+        </ul>
       </div>
 
       <div className='safety-action-modal__bottom'>
         <div className='safety-action-modal__actions'>
-          <Button onClick={handleSecondaryClick} secondary>
+          <Button onClick={handleSecondaryClick} color='destructive'>
             <FormattedMessage
               id='domain_block_modal.block_account_instead'
               defaultMessage='Block @{name} instead'
@@ -194,28 +194,30 @@ export const DomainBlockModal: React.FC<{
 
           <div className='spacer' />
 
-          <button onClick={handleCancel} className='link-button' type='button'>
-            <FormattedMessage
-              id='confirmation_modal.cancel'
-              defaultMessage='Cancel'
-            />
-          </button>
+          <div className='safety-action-modal__button-group'>
+            <Button onClick={handleCancel}>
+              <FormattedMessage
+                id='confirmation_modal.cancel'
+                defaultMessage='Cancel'
+              />
+            </Button>
 
-          <Button onClick={handleClick} dangerous aria-busy={loading}>
-            {loading ? (
-              <LoadingIndicator />
-            ) : (
+            <Button
+              onClick={handleClick}
+              variant='solid'
+              color='destructive'
+              loading={loading}
+            >
               <FormattedMessage
                 id='domain_block_modal.block'
                 defaultMessage='Block server'
               />
-            )}
-          </Button>
+            </Button>
+          </div>
         </div>
       </div>
     </div>
   );
 };
 
-// eslint-disable-next-line import/no-default-export
 export default DomainBlockModal;

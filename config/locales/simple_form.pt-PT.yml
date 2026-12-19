@@ -4,7 +4,7 @@ pt-PT:
     hints:
       account:
         attribution_domains: Um por linha. Protege contra falsas atribuições.
-        discoverable: As suas publicações e perfil públicos podem ser destacados ou recomendados em várias áreas do Mastodon e o seu perfil pode ser sugerido a outros utilizadores.
+        discoverable: Poderá aparecer em coleções criadas por outros utilizadores. Você e as suas publicações públicas também poderão ser sugeridos a utilizadores noutras funcionalidades de descoberta disponíveis no Mastodon.
         display_name: O seu nome completo ou o seu nome divertido.
         fields: A sua página inicial, os seus pronomes, idade e tudo o que quiser.
         indexable: As suas mensagens públicas podem aparecer nos resultados da pesquisa no Mastodon. Independentemente disso, as pessoas que interagiram com as suas publicações podem ser capazes de as pesquisar.
@@ -21,15 +21,13 @@ pt-PT:
       admin_account_action:
         include_statuses: O utilizador verá quais as publicações que foram a razão da moderação ou advertência
         send_email_notification: O utilizador receberá uma explicação sobre o que aconteceu com a sua conta
-        text_html: Opcional. Pode utilizar sintaxe de escrita. Pode <a href="%{path}">adicionar avisos predefinidos</a> para poupar tempo
         type_html: Escolhe o que fazer com <strong>%{acct}</strong>
         types:
           disable: Impede o utilizador de usar a sua conta, mas não elimina ou oculta o seu conteúdo.
           none: Use isto para enviar um aviso ao utilizador, sem espoletar nenhuma outra ação.
-          sensitive: Forçar todos os anexos multimédia deste utilizador a serem assinalados como sensíveis.
+          sensitive: Força todos os anexos de media deste utilizador a serem sinalizados como sensíveis.
           silence: Impede que o utilizador possa publicar com visibilidade pública, ocultando as suas publicações e notificações de pessoas que não o seguem. Encerra todas as denúncias contra esta conta.
           suspend: Evita qualquer interação de ou para esta conta e elimina o seu conteúdo. Reversível num período de 30 dias. Encerra todas as denúncias contra esta conta.
-        warning_preset_id: Opcional. Tu ainda podes adicionar texto personalizado no fim do predefinido
       announcement:
         all_day: Quando marcado, apenas as datas do intervalo de tempo serão apresentadas
         ends_at: Opcional. A mensagem de manutenção deixará de estar publicada neste momento
@@ -60,13 +58,12 @@ pt-PT:
         setting_boost_modal: Quando ativado, ao partilhar abrirá primeiro uma caixa de diálogo de confirmação onde poderá alterar a visibilidade da sua partilha.
         setting_default_quote_policy_private: As publicações exclusivas para seguidores criadas no Mastodon não podem ser citadas por outras pessoas.
         setting_default_quote_policy_unlisted: Quando as pessoas o citarem, as respetivas publicações também serão ocultadas dos destaques.
-        setting_default_sensitive: Os multimédia sensíveis são ocultados por predefinição e podem ser revelados com um clique/toque
-        setting_display_media_default: Esconder multimédia marcada como sensível
-        setting_display_media_hide_all: Esconder sempre toda a multimédia
-        setting_display_media_show_all: Mostrar sempre a multimédia
+        setting_default_sensitive: Os media sensíveis são ocultados por predefinição e podem ser revelados com um clique
+        setting_display_media_default: Avisar antes de mostrar media marcada como sensível
+        setting_display_media_hide_all: Avisar antes de mostrar qualquer media
+        setting_display_media_show_all: Mostrar toda a media sem aviso, incluindo media marcada como sensível
         setting_emoji_style: Como apresentar emojis. "Auto" tenta usar emojis nativos, mas reverte para Twemoji em navegadores mais antigos.
         setting_quick_boosting_html: Quando ativado, clicar no ícone %{boost_icon} Partilhar irá de imediato partilhar ao invés de abrir o menu de Partilhar/Citar. Relocaliza a ação Citar para o menu %{options_icon} (Opções).
-        setting_system_scrollbars_ui: Aplica-se apenas a navegadores de desktop baseados no Safari e Chrome
         setting_use_blurhash: Os gradientes são baseados nas cores das imagens escondidas, mas ofuscam quaisquer pormenores
         setting_use_pending_items: Ocultar as atualizações da cronologia após um clique em vez de percorrer automaticamente a cronologia
         username: Podes utilizar letras, números e traços inferiores (_)
@@ -81,7 +78,7 @@ pt-PT:
       filters:
         action: Escolha que ação executar quando uma publicação corresponder ao filtro
         actions:
-          blur: Esconder multimédia com um aviso à frente, sem esconder o texto
+          blur: Ocultar o conteúdo media por trás de um aviso, sem ocultar o próprio texto
           hide: Ocultar completamente o conteúdo filtrado, comportando-se como se não existisse
           warn: Ocultar o conteúdo filtrado por trás de um aviso mencionando o título do filtro
       form_admin_settings:
@@ -92,6 +89,7 @@ pt-PT:
         closed_registrations_message: Apresentado quando as inscrições estiverem encerradas
         content_cache_retention_period: Todas as publicações de outros servidores (incluindo partilhas e respostas) serão eliminadas após o número de dias especificado, independentemente de qualquer interação do utilizador local com essas publicações. Isto inclui mensagens em que um utilizador local as tenha salvo ou adicionado aos favoritos. As menções privadas entre utilizadores de instâncias diferentes também se perderão e serão impossíveis de recuperar. A utilização desta definição destina-se a instâncias para fins especiais e quebra muitas expectativas dos utilizadores quando implementada para utilização geral.
         custom_css: Pode aplicar estilos personalizados na versão web do Mastodon.
+        email_footer_text: Texto opcional que aparece no rodapé de e-mails de newsletters apenas.
         favicon: WEBP, PNG, GIF ou JPG. Substitui o ícone de favorito padrão do Mastodon por um ícone personalizado.
         landing_page: Seleciona a página que os novos visitantes veem quando chegam ao seu servidor pela primeira vez. Se selecionar «Tendências», então as tendências precisam estar ativas nas Definições de Descoberta. Se selecionar «Cronologia local», então «Acesso a cronologias com publicações locais em destaque» precisa de estar definido como «Todos» nas Definições de Descoberta.
         mascot: Sobrepõe-se à ilustração na interface web avançada.
@@ -109,6 +107,7 @@ pt-PT:
         status_page_url: URL de uma página onde as pessoas podem ver o estado deste servidor durante uma interrupção
         theme: Tema que os visitantes e os novos utilizadores veem.
         thumbnail: Uma imagem de cerca de 2:1, apresentada ao lado da informação do seu servidor.
+        thumbnail_description: Uma descrição da imagem para ajudar pessoas com deficiências visuais a compreender o seu conteúdo.
         trendable_by_default: Ignorar a revisão manual do conteúdo em destaque. Os itens individuais poderão ainda assim ser posteriormente removidos das tendências.
         trends: As tendências mostram quais as publicações, etiquetas e notícias que estão a ganhar destaque no seu servidor.
         wrapstodon: Ofereça aos utilizadores locais a possibilidade de gerar um resumo divertido da sua utilização do Mastodon durante o ano. Esta funcionalidade está disponível entre 10 e 31 de Dezembro de cada ano e é oferecida aos utilizadores que fizeram pelo menos uma publicação Pública ou Não listada e utilizaram pelo menos uma etiqueta durante o ano.
@@ -134,6 +133,7 @@ pt-PT:
         otp: 'Insira o código de autenticação de dois fatores gerado pelo seu telemóvel ou use um dos seus códigos de recuperação:'
         webauthn: Se for uma chave USB tenha certeza de inseri-la e, se necessário, toque nela.
       settings:
+        email_subscriptions: A desativação mantém os subscritores existentes, mas interrompe o envio de e-mails.
         indexable: A sua página de perfil pode aparecer nos resultados de pesquisa no Google, Bing e outros.
         show_application: Independentemente disso será sempre capaz de ver em que aplicação publicou a sua mensagem.
       tag:
@@ -153,17 +153,19 @@ pt-PT:
         jurisdiction: Indique o país de residência de quem paga as contas. Se se tratar de uma empresa ou outra entidade, indique o país onde está constituída, bem como a cidade, região, território ou estado, consoante o caso.
         min_age: Não deve ter menos do que a idade mínima exigida pela legislação da sua jurisdição.
       user:
-        chosen_languages: Quando selecionado, só serão mostradas nas cronologias públicas as publicações nos idiomas escolhidos
+        chosen_languages: Quando esta opção estiver marcada, apenas as publicações nos idiomas selecionados serão exibidas nas cronologias públicas. Esta configuração não afeta a sua cronologia inicial nem as suas listas.
         date_of_birth:
           one: Temos de nos certificar que tem pelo menos %{count} para utilizar %{domain}. Não vamos guardar esta informação.
           other: Temos de nos certificar que tem pelo menos %{count} para utilizar %{domain}. Não vamos guardar esta informação.
         role: A função controla as permissões que o utilizador tem.
       user_role:
+        collection_limit: Limita o número de Coleções que um único utilizador com esta função pode criar. Tenha em atenção que, ao diminuir este número, os utilizadores que já atingiram este limite não perderão quaisquer Coleções. No entanto, estes não poderão criar outras adicionais.
         color: Cor a ser utilizada para a função em toda a interface de utilizador, como RGB no formato hexadecimal
         highlighted: Isto torna a função visível publicamente
         name: Nome público da função, se esta estiver definida para ser apresentada com um emblema
         permissions_as_keys: Utilizadores com esta função terão acesso a...
         position: Funções mais altas decidem a resolução de conflitos em certas situações. Certas ações só podem ser executadas com certas funções com uma menor prioridade
+        require_2fa: Aos utilizadores com esta função será requerido que configurem a autenticação de dois fatores para utilizar o Mastodon
       username_block:
         allow_with_approval: Em vez de impedir totalmente a inscrição, as inscrições correspondentes exigirão a sua aprovação
         comparison: Tenha em atenção o Problema de Scunthorpe ao bloquear correspondências parciais
@@ -175,7 +177,7 @@ pt-PT:
     labels:
       account:
         attribution_domains: Websites autorizados a atribuir-lhe crédito
-        discoverable: Destacar perfil e publicações nos algoritmos de descoberta
+        discoverable: Destaque-me nas funcionalidades de descoberta
         fields:
           name: Rótulo
           value: Conteúdo
@@ -187,12 +189,10 @@ pt-PT:
       account_migration:
         acct: Nome de utilizador da nova conta
       account_warning_preset:
-        text: Texto pré-definido
         title: Título
       admin_account_action:
         include_statuses: Incluir no e-mail as publicações denunciadas
         send_email_notification: Notificar o utilizador por e-mail
-        text: Aviso personalizado
         type: Ação
         types:
           disable: Congelar
@@ -200,7 +200,6 @@ pt-PT:
           sensitive: Sensível
           silence: Limitar
           suspend: Suspender
-        warning_preset_id: Usar um aviso pré-definido
       announcement:
         all_day: Evento de dia inteiro
         ends_at: Fim do evento
@@ -212,7 +211,7 @@ pt-PT:
       defaults:
         autofollow: Convidar para seguir a sua conta
         avatar: Imagem de perfil
-        bot: Esta é uma conta robô
+        bot: Esta é uma conta automatizada
         chosen_languages: Filtrar idiomas
         confirm_new_password: Confirmar nova palavra-passe
         confirm_password: Confirmar palavra-passe
@@ -223,6 +222,7 @@ pt-PT:
         email: Endereço de correio electrónico
         expires_in: Expira em
         fields: Metadados de perfil
+        filter_action: Ação do filtro
         header: Imagem de cabeçalho
         honeypot: "%{label} (não preencher)"
         inbox_url: URL da caixa de entrada do repetidor
@@ -239,34 +239,36 @@ pt-PT:
         setting_always_send_emails: Enviar sempre notificações por e-mail
         setting_auto_play_gif: Reproduzir GIF automaticamente
         setting_boost_modal: Controlar visibilidade da partilha
-        setting_color_scheme: Modo
         setting_contrast: Contraste
         setting_default_language: Idioma de publicação
         setting_default_privacy: Visibilidade da publicação
         setting_default_quote_policy: Quem pode citar
-        setting_default_sensitive: Marcar sempre os multimédia como sensíveis
+        setting_default_sensitive: Marcar sempre os media como sensíveis
         setting_delete_modal: Avisar-me antes de eliminar uma publicação
         setting_disable_hover_cards: Desativar visualização de perfil ao passar o cursor
         setting_disable_swiping: Desativar os movimentos de deslize
-        setting_display_media: Visualização de multimédia
+        setting_display_media: Visualização de media
         setting_display_media_default: Pré-definição
-        setting_display_media_hide_all: Esconder todos
+        setting_display_media_hide_all: Ocultar todos
         setting_display_media_show_all: Mostrar todos
+        setting_display_own_boosts: Mostrar os meus próprios impulsos no meu feed principal
+        setting_display_own_posts: Mostrar as minhas próprias publicações no meu feed principal
         setting_emoji_style: Estilo de emojis
         setting_expand_spoilers: Expandir sempre as publicações marcadas com avisos de conteúdo
         setting_hide_network: Esconder a tua rede
         setting_missing_alt_text_modal: Avisar-me antes de publicar media sem texto alternativo
         setting_quick_boosting: Ativar partilha rápida
         setting_reduce_motion: Reduzir movimento em animações
+        setting_split_default_privacy_discoverable: Tornar as minhas publicações visíveis no feed público & resultados de pesquisa
         setting_system_font_ui: Usar o tipo de letra padrão do sistema
         setting_system_scrollbars_ui: Utilizar a barra de deslocação predefinida do sistema
         setting_theme: Tema do sítio
-        setting_trends: Mostrar as tendências de hoje
         setting_unfollow_modal: Solicitar confirmação antes de deixar de seguir alguém
-        setting_use_blurhash: Mostrar gradientes coloridos para multimédias ocultas
+        setting_use_blurhash: Mostrar gradientes coloridos para medias ocultas
         setting_use_pending_items: Modo lento
         severity: Gravidade
         sign_in_token_attempt: Código de segurança
+        sign_in_token_resend: Reenviar código de segurança
         title: Título
         type: Tipo de importação
         username: Nome de utilizador
@@ -278,7 +280,7 @@ pt-PT:
         name: Etiqueta
       filters:
         actions:
-          blur: Esconder multimédia com um aviso
+          blur: Ocultar media com um aviso
           hide: Ocultar por completo
           warn: Ocultar com um aviso
       form_admin_settings:
@@ -289,6 +291,7 @@ pt-PT:
         closed_registrations_message: Mensagem personalizada quando as inscrições não estiverem disponíveis
         content_cache_retention_period: Período de retenção de conteúdos remotos
         custom_css: CSS personalizado
+        email_footer_text: Texto adicional de rodapé
         favicon: Ícone de favoritos
         landing_page: Página inicial para novos visitantes
         local_live_feed_access: Acesso a cronologias com publicações locais em destaque
@@ -313,9 +316,13 @@ pt-PT:
         status_page_url: URL da página de estado
         theme: Tema predefinido
         thumbnail: Miniatura do servidor
+        thumbnail_description: Texto alternativo da miniatura
         trendable_by_default: Permitir tendências sem revisão prévia
         trends: Ativar destaques
         wrapstodon: Ativar Wrapstodon
+      form_email_subscriptions_confirmation:
+        agreement_email_volume: Compreendo que ativar esta funcionalidade pode aumentar significativamente o volume de e-mails enviados pelo servidor e que sou o único responsável por quaisquer custos incorridos.
+        agreement_privacy_and_terms: Eu atualizei a Política de Privacidade e os Termos de Serviço.
       interactions:
         must_be_follower: Bloquear notificações de não-seguidores
         must_be_following: Bloquear notificações de pessoas que não segues
@@ -335,6 +342,7 @@ pt-PT:
       notification_emails:
         appeal: Alguém contestou uma decisão de moderação
         digest: Enviar e-mails de resumo
+        end_of_support: A versão atual do Mastodon está a aproximar-se do fim do suporte
         favourite: Quando alguém adiciona uma publicação sua aos favoritos
         follow: Alguém começou a segui-lo
         follow_request: Alguém pediu para ser seu seguidor
@@ -354,6 +362,7 @@ pt-PT:
         hint: Informação Adicional
         text: Regra
       settings:
+        email_subscriptions: Ativar subscrições por e-mail
         indexable: Incluir página de perfil nos motores de busca
         show_application: Mostrar de que aplicação criou uma publicação
       tag:
@@ -382,11 +391,13 @@ pt-PT:
         role: Função
         time_zone: Fuso horário
       user_role:
+        collection_limit: Número máximo de Coleções por utilizador
         color: Cor do emblema
         highlighted: Apresentar o cargo como emblema nos perfis de utilizador
         name: Nome
         permissions_as_keys: Permissões
         position: Prioridade
+        require_2fa: Requerer autenticação de dois fatores
       username_block:
         allow_with_approval: Permitir inscrições com aprovação
         comparison: Método de comparação

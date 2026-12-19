@@ -12,7 +12,6 @@ br:
       one: Heulier·ez
       other: Heulier·ez
       two: Heulier·ez
-    following: Koumanantoù
     last_active: oberiantiz ziwezhañ
     nothing_here: N'eus netra amañ !
     posts:
@@ -24,7 +23,6 @@ br:
     posts_tab_heading: Toudoù
   admin:
     account_actions:
-      action: Arloañ
       already_suspended: Astalet eo bet ar gont-mañ endeo.
     account_moderation_notes:
       create: Leuskel un notenn
@@ -241,7 +239,6 @@ br:
         name: Anv
         registrations:
           confirm: Kadarnaat
-        save: Enrollañ
         sign_in: Kevreañ
         status: Statud
     follow_recommendations:
@@ -321,7 +318,6 @@ br:
       comment:
         none: Hini ebet
       confirm: Kadarnaat
-      delete_and_resolve: Dilemel ar c'hannadoù
       forwarded: Treuzkaset
       no_one_assigned: Den ebet
       notes:
@@ -381,18 +377,13 @@ br:
       content_retention:
         danger_zone: Takad dañjer
       discovery:
-        privacy: Buhez prevez
         profile_directory: Kavlec'h ar profiloù
-        publish_statistics: Embann ar stadegoù
         title: Dizoloadur
         trends: Luskadoù
       domain_blocks:
         all: D'an holl dud
         disabled: Da zen ebet
         users: D'an implijerien·ezed lec'hel kevreet
-      landing_page:
-        values:
-          about: Diwar-benn
       title: Arventennoù ar servijer
     site_uploads:
       delete: Dilemel ar restr pellgaset
@@ -427,24 +418,6 @@ br:
         delete_statuses: Dilamet eo bet toudoù %{target} gant %{name}
         disable: Skornet eo bet kont %{target} gant %{name}
         suspend: Astalet eo bet kont %{target} gant %{name}
-    system_checks:
-      elasticsearch_preset:
-        action: Gwelet an teuliadur
-      elasticsearch_preset_single_node:
-        action: Gwelet an teuliadur
-      rules_check:
-        action: Merañ reolennoù ar servijer
-      software_version_check:
-        action: Gwelet an hizivadennoù hegerz
-        message_html: Un hizivadenn eus Mastodon a zo hegerz.
-      software_version_critical_check:
-        action: Gwelet an hizivadennoù hegerz
-      software_version_patch_check:
-        action: Gwelet an hizivadennoù hegerz
-      upload_check_privacy_error:
-        action: Gwelet amañ evit kaout muioc'h a ditouroù
-      upload_check_privacy_error_object_storage:
-        action: Gwelet amañ evit kaout muioc'h a ditouroù
     tags:
       name: Anv
       search: Klask
@@ -509,13 +482,12 @@ br:
     empty: N'ho peus alias ebet.
     remove: Dilemel an alias
   appearance:
-    discovery: Dizoloadur
     localization:
       body: Gant tud a-youl vat eo troet Mastodon.
       guide_link: https://crowdin.com/project/mastodon
   application_mailer:
     salutation: "%{name},"
-    view: 'Sellet :'
+    view: 'Sellet:'
     view_profile: Gwelet ar profil
     view_status: Gwelet ar c'hannad
   applications:
@@ -584,9 +556,6 @@ br:
         disable: Skornañ ar gont
         none: Diwall
         suspend: Astaliñ ar gont
-  edit_profile:
-    basic_information: Titouroù diavaez
-    other: All
   emoji_styles:
     auto: Emgefreek
     twemoji: Twemoji
@@ -599,8 +568,6 @@ br:
     bookmarks: Sinedoù
     csv: CSV
     lists: Listennoù
-  featured_tags:
-    add_new: Ouzhpennañ unan nevez
   filters:
     contexts:
       account: Profiloù
@@ -684,9 +651,6 @@ br:
     authentication_methods:
       password: ger-tremen
       webauthn: alc’hwezioù surentez
-  mail_subscriptions:
-    unsubscribe:
-      action: Ya, digoumanantiñ
   media_attachments:
     validations:
       images_and_video: N'haller stagañ ur video ouzh un embannadur a zo fotoioù gantañ dija
@@ -734,7 +698,6 @@ br:
     next: Da-heul
     older: Koshoc'h
     prev: A-raok
-    truncate: "&hellip;"
   polls:
     errors:
       self_vote: N'hallit ket votiñ en ho sontadegoù deoc'h-c'hwi
@@ -805,7 +768,6 @@ br:
     aliases: Aliasoù ar gont
     appearance: Neuz
     back: Distreiñ da vMastodon
-    delete: Dilemel ar gont
     development: Diorren
     edit_profile: Kemmañ ar profil
     export: Ezporzhiañ
@@ -868,11 +830,6 @@ br:
       '7889238': 3 mizvezh
   terms_of_service:
     title: Divizoù implijout
-  themes:
-    contrast: Mastodon (Dargemm kreñv)
-    default: Mastodon (Teñval)
-    mastodon-light: Mastodon (Sklaer)
-    system: Emgefreek (implijout neuz ar reizhiad)
   time:
     formats:
       default: "%d a viz %b %Y, %H:%M"
@@ -950,5 +907,4 @@ br:
     nickname_hint: Skrivit lesanv hoc'h alc'hwez surentez nevez
     not_enabled: WebAuthn n'eo ket aotreet ganeoc'h c'hoazh
     not_supported: Alc'hwezioù surentez a zo diembreg gant ar merdeer-se
-    otp_required: Evit implijout alc'hwezioù surentez, aotrit dilesadur dre eil-elfenn da gentañ.
     registered_on: Enrollet d'ar %{date}

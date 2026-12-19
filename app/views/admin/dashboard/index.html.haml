@@ -4,13 +4,9 @@
 - content_for :heading_actions do
   = date_range(@time_period)
 
-- unless @system_checks.empty?
-  .flash-message-stack
-    - @system_checks.each do |message|
-      .flash-message{ class: message.critical ? 'alert' : 'warning' }
-        = t("admin.system_checks.#{message.key}.message_html", value: message.value ? content_tag(:strong, message.value) : nil)
-        - if message.action
-          = link_to t("admin.system_checks.#{message.key}.action"), message.action
+- if @pending_server_checks.positive?
+  .flash-message.warning
+    = t('admin.dashboard.pending_server_checks_html', count: @pending_server_checks, url: admin_server_checks_path)
 
 .dashboard
   .dashboard__item

@@ -5,28 +5,27 @@ require 'rails_helper'
 RSpec.describe ApplicationHelper do
   describe 'html_classes' do
     context 'with non-default user settings' do
+      let(:user) { Fabricate :user }
+
       before do
-        user = Fabricate :user
         user.settings['web.use_system_font'] = true
         user.settings['web.reduce_motion'] = true
-        user.save
+        user.save!
 
-        helper.extend controller_helpers
+        helper.extend controller_helpers(user.account)
       end
 
       it 'uses the current theme and user settings classes in the result' do
         expect(helper.html_classes)
-          .to match(/system-font/)
-          .and match(/reduce-motion/)
+          .to include('system-font')
+          .and include('reduce-motion')
       end
 
       private
 
-      def controller_helpers
+      def controller_helpers(account)
         Module.new do
-          def current_account
-            @current_account ||= Fabricate(:account, user: User.last)
-          end
+          define_method(:current_account) { account }
         end
       end
     end
@@ -38,7 +37,7 @@ RSpec.describe ApplicationHelper do
         helper.content_for(:body_classes) { 'admin' }
 
         expect(helper.body_classes)
-          .to match(/admin/)
+          .to include('admin')
       end
     end
   end
@@ -78,6 +77,28 @@ RSpec.describe ApplicationHelper do
     end
   end
 
+  describe '#phosphor_icon' do
+    it 'returns an svg with the icon and options' do
+      result = helper.phosphor_icon('arrows-clockwise', class: :test, data: { hidden: true })
+      svg = Nokogiri::HTML5.fragment(result).at_css('svg')
+
+      expect(svg.classes)
+        .to contain_exactly('icon', 'phosphor-arrows-clockwise', 'test')
+      expect(svg['data-hidden']).to eq('true')
+      expect(svg['aria-hidden']).to eq('true')
+    end
+
+    it 'appends whitespace by default' do
+      expect(helper.phosphor_icon('arrows-clockwise'))
+        .to end_with('</svg> ')
+    end
+
+    it 'can omit trailing whitespace' do
+      expect(helper.phosphor_icon('arrows-clockwise', whitespace: false))
+        .to end_with('</svg>')
+    end
+  end
+
   describe 'open_registrations?' do
     it 'returns true when open for registrations' do
       allow(Setting).to receive(:[]).with('registrations_mode').and_return('open')
@@ -94,14 +115,14 @@ RSpec.describe ApplicationHelper do
     end
   end
 
-  describe 'available_sign_up_path' do
+  describe 'available_sign_up_url' do
     context 'when registrations are closed' do
       before do
         allow(Setting).to receive(:[]).with('registrations_mode').and_return 'none'
       end
 
       it 'redirects to joinmastodon site' do
-        expect(helper.available_sign_up_path).to match(/joinmastodon.org/)
+        expect(helper.available_sign_up_url).to match(/joinmastodon.org/)
       end
     end
 
@@ -113,13 +134,13 @@ RSpec.describe ApplicationHelper do
       end
 
       it 'redirects to joinmastodon site' do
-        expect(helper.available_sign_up_path).to match(/joinmastodon.org/)
+        expect(helper.available_sign_up_url).to match(/joinmastodon.org/)
       end
     end
 
     context 'when registrations are allowed' do
       it 'returns a link to the registration page' do
-        expect(helper.available_sign_up_path).to eq(new_user_registration_path)
+        expect(helper.available_sign_up_url).to eq(new_user_registration_url)
       end
     end
   end

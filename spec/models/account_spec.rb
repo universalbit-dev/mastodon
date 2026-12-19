@@ -3,8 +3,13 @@
 require 'rails_helper'
 
 RSpec.describe Account do
-  it_behaves_like 'Account::Search'
   it_behaves_like 'Reviewable'
+
+  describe 'Associations' do
+    it { is_expected.to have_many(:account_notes).inverse_of(:account) }
+    it { is_expected.to have_many(:action_logs).class_name('Admin::ActionLog') }
+    it { is_expected.to have_many(:targeted_account_notes).inverse_of(:target_account) }
+  end
 
   context 'with an account record' do
     subject { Fabricate(:account) }
@@ -128,6 +133,30 @@ RSpec.describe Account do
     end
   end
 
+  describe '#display_name_or_username' do
+    subject { account.display_name_or_username }
+
+    let(:account) { Fabricate.build(:account, username: 'alice', display_name:) }
+
+    context 'when the display name is present' do
+      let(:display_name) { 'Alice' }
+
+      it { is_expected.to eq 'Alice' }
+    end
+
+    context 'when the display name is nil' do
+      let(:display_name) { nil }
+
+      it { is_expected.to eq 'alice' }
+    end
+
+    context 'when the display name is empty' do
+      let(:display_name) { '' }
+
+      it { is_expected.to eq 'alice' }
+    end
+  end
+
   describe '#save_with_optional_media!' do
     before do
       stub_request(:get, 'https://remote.test/valid_avatar').to_return(request_fixture('avatar.txt'))
@@ -241,9 +270,10 @@ RSpec.describe Account do
   end
 
   describe '#keypair' do
-    it 'returns an RSA key pair' do
+    it 'returns a Keypair object with a RSA key pair' do
       account = Fabricate(:account)
-      expect(account.keypair).to be_instance_of OpenSSL::PKey::RSA
+      expect(account.keypair).to be_instance_of Keypair
+      expect(account.keypair.keypair).to be_instance_of OpenSSL::PKey::RSA
     end
   end
 
@@ -428,6 +458,42 @@ RSpec.describe Account do
     it 'matches usernames containing uppercase characters' do
       expect(subject.match('Hello to @aLice@Example.com from me')[1]).to eq 'aLice@Example.com'
     end
+
+    it 'matches usernames ascii mention' do
+      expect(subject.match('hi @bob@example.com here')[1]).to eq 'bob@example.com'
+    end
+
+    it 'matches with trailing punctuation' do
+      expect(subject.match('greet @arnt@grå.org, then go')[1]).to eq 'arnt@grå.org'
+    end
+
+    it 'matches implausible host' do
+      expect(subject.match('hi @arnt@nope not')[1]).to eq 'arnt@nope'
+    end
+
+    it 'does not match after a slash (inside a URL path)' do
+      expect(subject.match('hi https://example.com/@arnt@grå.org')).to be_nil
+    end
+
+    it 'matches username with IDN domain name' do
+      expect(subject.match('hi @arnt@grå.org')[1]).to eq 'arnt@grå.org'
+    end
+
+    it 'does not match after a word character' do
+      expect(subject.match('hi foo@arnt@grå.org')).to be_nil
+    end
+
+    it 'matches a local @user (no host)' do
+      expect(subject.match('@bob says hi')[1]).to eq 'bob'
+    end
+
+    it 'finds first mention, with two mentions in one string' do
+      expect(subject.match('@arnt@grå.org and @bob@example.com')[1]).to eq 'arnt@grå.org'
+    end
+
+    it 'matches a CJK-IDN mention' do
+      expect(subject.match('hi @user@慕田峪长城.网址 today')[1]).to eq 'user@慕田峪长城.网址'
+    end
   end
 
   describe 'Callbacks' do
@@ -541,13 +607,7 @@ RSpec.describe Account do
 
       it { is_expected.to_not allow_values(account_note_over_limit).for(:note) }
 
-      it { is_expected.to allow_value(fields_empty_name_value).for(:fields) }
-      it { is_expected.to_not allow_values(fields_over_limit, fields_empty_name).for(:fields) }
-
-      it { is_expected.to validate_absence_of(:followers_url).on(:create) }
-      it { is_expected.to validate_absence_of(:inbox_url).on(:create) }
-      it { is_expected.to validate_absence_of(:shared_inbox_url).on(:create) }
-      it { is_expected.to validate_absence_of(:uri).on(:create) }
+      it { is_expected.to validate_absence_of(:inbox_url, :followers_url, :shared_inbox_url, :uri).on(:create) }
 
       it { is_expected.to allow_values([], ['example.com'], (1..domains_limit).to_a).for(:attribution_domains) }
       it { is_expected.to_not allow_values(['example com'], ['@'], (1..(domains_limit + 1)).to_a).for(:attribution_domains) }
@@ -563,6 +623,8 @@ RSpec.describe Account do
 
         it { is_expected.to_not allow_values('username', 'Username').for(:username) }
       end
+
+      it { is_expected.to validate_length_of(:username).is_at_most(described_class::USERNAME_LENGTH_HARD_LIMIT) }
 
       it { is_expected.to allow_values('the-doctor', username_over_limit).for(:username) }
       it { is_expected.to_not allow_values('the doctor').for(:username) }
@@ -582,18 +644,6 @@ RSpec.describe Account do
 
     def account_note_over_limit
       'a' * described_class::NOTE_LENGTH_LIMIT * 2
-    end
-
-    def fields_empty_name_value
-      Array.new(4) { { 'name' => '', 'value' => '' } }
-    end
-
-    def fields_over_limit
-      Array.new(described_class::DEFAULT_FIELDS_SIZE + 1) { { 'name' => 'Name', 'value' => 'Value', 'verified_at' => '01/01/1970' } }
-    end
-
-    def fields_empty_name
-      [{ 'name' => '', 'value' => 'Value', 'verified_at' => '01/01/1970' }]
     end
   end
 
@@ -743,10 +793,9 @@ RSpec.describe Account do
     it 'generates keys' do
       account = described_class.create!(domain: nil, username: 'user_without_keys')
 
-      expect(account)
-        .to be_private_key
-        .and be_public_key
-      expect(account.keypair)
+      expect(account.public_key).to eq ''
+
+      expect(account.keypair.keypair)
         .to be_private
         .and be_public
     end
@@ -755,18 +804,15 @@ RSpec.describe Account do
   context 'when is remote' do
     it 'does not generate keys' do
       key = OpenSSL::PKey::RSA.new(1024).public_key
-      account = described_class.create!(domain: 'remote', uri: 'https://remote/actor', username: 'remote_user_with_public', public_key: key.to_pem)
-      expect(account.keypair.params).to eq key.params
+      account = described_class.create!(domain: 'remote', uri: 'https://remote/actor', inbox_url: 'https://remote/actor/inbox', username: 'remote_user_with_public', public_key: key.to_pem)
+      expect(account.keypair.keypair.params).to eq key.params
     end
 
     it 'normalizes domain' do
-      account = described_class.create!(domain: 'にゃん', uri: 'https://xn--r9j5b5b/actor', username: 'remote_user_with_idn_domain')
+      account = described_class.create!(domain: 'にゃん', uri: 'https://xn--r9j5b5b/actor', inbox_url: 'https://xn--r9j5b5b/actor/inbox', username: 'remote_user_with_idn_domain')
       expect(account.domain).to eq 'xn--r9j5b5b'
     end
   end
-
-  it_behaves_like 'AccountAvatar', :account
-  it_behaves_like 'AccountHeader', :account
 
   describe '#increment_count!' do
     subject { Fabricate(:account) }
@@ -782,17 +828,43 @@ RSpec.describe Account do
     end
   end
 
-  describe '#featureable?' do
-    subject { Fabricate.build(:account, domain: (local ? nil : 'example.com'), discoverable:) }
+  describe '#featureable_by?' do
+    subject { Fabricate.build(:account, domain: (local ? nil : 'example.com'), discoverable:, locked:, feature_approval_policy:) }
+
+    let(:locked) { false }
+    let(:local_account) { Fabricate(:account) }
 
     context 'when account is local' do
       let(:local) { true }
+      let(:feature_approval_policy) { 0 }
 
       context 'when account is discoverable' do
         let(:discoverable) { true }
 
-        it 'returns `true`' do
-          expect(subject.featureable?).to be true
+        context 'when the account is not locked' do
+          let(:locked) { false }
+
+          it 'returns `true`' do
+            expect(subject.featureable_by?(local_account)).to be true
+          end
+        end
+
+        context 'when the account is locked' do
+          let(:locked) { true }
+
+          it 'returns `false`' do
+            expect(subject.featureable_by?(local_account)).to be false
+          end
+
+          context 'when the other account is a follower' do
+            before do
+              local_account.follow!(subject)
+            end
+
+            it 'returns `true`' do
+              expect(subject.featureable_by?(local_account)).to be true
+            end
+          end
         end
       end
 
@@ -800,7 +872,7 @@ RSpec.describe Account do
         let(:discoverable) { false }
 
         it 'returns `false`' do
-          expect(subject.featureable?).to be false
+          expect(subject.featureable_by?(local_account)).to be false
         end
       end
     end
@@ -808,9 +880,52 @@ RSpec.describe Account do
     context 'when account is remote' do
       let(:local) { false }
       let(:discoverable) { true }
+      let(:feature_approval_policy) { (0b10 << 16) | 0 }
 
-      it 'returns `false`' do
-        expect(subject.featureable?).to be false
+      context 'when the policy allows it' do
+        it 'returns `true`' do
+          expect(subject.featureable_by?(local_account)).to be true
+        end
+      end
+
+      context 'when the policy forbids it' do
+        let(:feature_approval_policy) { 0 }
+
+        it 'returns `false`' do
+          expect(subject.featureable_by?(local_account)).to be false
+        end
+      end
+    end
+  end
+
+  describe '#needs_background_refresh?' do
+    subject { account.needs_background_refresh? }
+
+    context 'when account is local' do
+      let(:account) { Fabricate(:account) }
+
+      it { is_expected.to be false }
+    end
+
+    context 'when account is remote' do
+      let(:account) { Fabricate(:remote_account, last_webfingered_at:) }
+
+      context 'when account has never been updated or last update is unknown' do
+        let(:last_webfingered_at) { nil }
+
+        it { is_expected.to be true }
+      end
+
+      context 'when account has not been updated for over a week' do
+        let(:last_webfingered_at) { 8.days.ago }
+
+        it { is_expected.to be true }
+      end
+
+      context 'when account has been updated in the last week' do
+        let(:last_webfingered_at) { 4.days.ago }
+
+        it { is_expected.to be false }
       end
     end
   end

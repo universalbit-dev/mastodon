@@ -64,11 +64,11 @@ class SearchService < BaseService
   end
 
   def default_results
-    { accounts: [], hashtags: [], statuses: [] }
+    { accounts: [], hashtags: [], statuses: [], collections: [] }
   end
 
   def url_query?
-    @resolve && %r{\Ahttps?://}.match?(@query)
+    @resolve && %r{\Ahttps?://}i.match?(@query)
   end
 
   def url_resource_results

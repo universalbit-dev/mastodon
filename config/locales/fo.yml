@@ -12,7 +12,9 @@ fo:
     followers:
       one: Fylgjari
       other: Fylgjarar
-    following: Fylgir
+    following:
+      one: Fylgi
+      other: Fylgi
     instance_actor_flash: Hendan kontan er ein tykisligur aktørur, sum verður brúktur til at umboða ambætaran sjálvan og ikki nakran ávísan brúkara. Hon verður brúkt til sameind endamál og eigur ikki at vera tikin úr gildi.
     last_active: virkin seinast
     link_verified_on: Eigaraskapur av hesum leinki var eftirkannaður tann %{date}
@@ -26,10 +28,8 @@ fo:
     self_follow_error: Tað er ikki loyvt at fylgja tíni egnu kontu
   admin:
     account_actions:
-      action: Frem atgerð
       already_silenced: Hendan kontan er longu avmarkað.
       already_suspended: Hendan kontan er longu ógildað.
-      title: Frem umsjónaratgerð á %{acct}
     account_moderation_notes:
       create: Skriva umsjónarviðmerking
       created_msg: Umsjónarviðmerking stovnað!
@@ -54,6 +54,7 @@ fo:
         label: Broyt leiklut
         no_role: Eingin leiklutur
         title: Broyt leiklut hjá %{username}
+      collections: Søvn
       confirm: Vátta
       confirmed: Váttað
       confirming: Váttar
@@ -210,11 +211,9 @@ fo:
         disable_2fa_user: Ger 2FA óvirkið
         disable_custom_emoji: Ger serligt kenslutekn óvirkið
         disable_relay: Ger reiðlag óvirkið
-        disable_sign_in_token_auth_user: Ger váttan við teldupostateknum óvirkna fyri brúkara
         disable_user: Ger brúkara óvirknan
         enable_custom_emoji: Ger serligt kenslutekn virkið
         enable_relay: Ger reiðlag virkið
-        enable_sign_in_token_auth_user: Ger váttan við teldupostateknum virkna fyri brúkara
         enable_user: Ger brúkara virknan
         memorialize_account: Minnst til Konto
         promote_user: Vís fram Brúkara
@@ -264,6 +263,7 @@ fo:
         demote_user_html: "%{name} lækkaði tignina hjá brúkaranum %{target}"
         destroy_announcement_html: "%{name} strikaðar fráboðanir %{target}"
         destroy_canonical_email_block_html: "%{name} strikaði blokeringina av teldupostin við hashkodu %{target}"
+        destroy_collection_html: "%{name} slettaði savnið hjá %{target}"
         destroy_custom_emoji_html: "%{name} strikaði kensluteknið %{target}"
         destroy_domain_allow_html: "%{name} havnaði sameining við navnaøkið %{target}"
         destroy_domain_block_html: "%{name} strikaði blokering av navnaøkinum %{target}"
@@ -278,11 +278,9 @@ fo:
         disable_2fa_user_html: "%{name} slepti kravið um váttan í tveimum stigum fyri brúkaran %{target}"
         disable_custom_emoji_html: "%{name} gjørdi kensluteknið %{target} óvirkið"
         disable_relay_html: "%{name} gjørdi reiðlagið %{target} óvirkið"
-        disable_sign_in_token_auth_user_html: "%{name} gjørdi váttan við teldupostteknum óvirkna fyri %{target}"
         disable_user_html: "%{name} gjørdi innritan hjá brúkaranum %{target} óvirkna"
         enable_custom_emoji_html: "%{name} gjørdi kensluteknið %{target} virkið"
         enable_relay_html: "%{name} gjørdi reiðlagið %{target} virkið"
-        enable_sign_in_token_auth_user_html: "%{name} gjørdi váttan við teldupostteknum virkna fyri %{target}"
         enable_user_html: "%{name} gjørdi innritan virkna fyri brúkaran %{target}"
         memorialize_account_html: "%{name} broytti kontuna hjá %{target} til eina minnissíðu"
         promote_user_html: "%{name} flutti brúkaran %{target} fram"
@@ -303,6 +301,7 @@ fo:
         unsilence_account_html: "%{name} strikaði avmarkingina av kontuni hjá %{target}"
         unsuspend_account_html: "%{name} setti kontuna hjá %{target} í gildi aftur"
         update_announcement_html: "%{name} dagførdi kunngerðina %{target}"
+        update_collection_html: "%{name} dagførdi savnið hjá %{target}"
         update_custom_emoji_html: "%{name} dagførdi kensluteknið %{target}"
         update_domain_block_html: "%{name} dagførdi navnaøkisblokeringina hjá %{target}"
         update_ip_block_html: "%{name} broytti IP-reglurnar %{target}"
@@ -338,6 +337,15 @@ fo:
       unpublish: Tak útgávu aftur
       unpublished_msg: Kunngerð tikin aftur!
       updated_msg: Kunngerð dagførd!
+    collections:
+      accounts: Kontur
+      collection_title: Savn hjá %{name}
+      contents: Innihald
+      number_of_accounts:
+        one: 1 konta
+        other: "%{count} kontur"
+      open: Opin
+      view_publicly: Vís fyri øllum
     critical_update_pending: Kritisk dagføring bíðar
     custom_emojis:
       assign_category: Tilluta bólk
@@ -512,8 +520,6 @@ fo:
           description: Tú hevur móttikið eina skráseting frá einum FASP. Avvís, um tú ikki setti hetta í gongd. Um tú setti tað í gongd, so skal tú vandaliga samanbera navn og lyklafingramerki, áðrenn tú góðkennir skrásetingina.
           reject: Avvís
           title: Vátta FASP-skráseting
-        save: Goym
-        select_capabilities: Vel evni
         sign_in: Rita inn
         status: Støða
         title: Fediverse Auxiliary Service Providers
@@ -637,9 +643,7 @@ fo:
       disable: Ger óvirkið
       disabled: Óvirkið
       enable: Set í gildi
-      enable_hint: Tá tað er virkið, so teknar ambætarnir hjá tær seg fyri allar almennum postum frá hesum reiðlagi, og sendir almennar postar frá tínum ambætara til reiðlagið.
       enabled: Virkið
-      inbox_url: URL hjá reiðlagi
       pending: Bíðar eftir góðkenning frá reiðlagi
       save_and_enable: Goym og ger virkið
       setup: Set upp samband við reiðlag
@@ -657,13 +661,8 @@ fo:
       action_log: Skoðanarloggur
       action_taken_by: Atgerð tikin av
       actions:
-        delete_description_html: Meldaðu postarnir verða strikaðir og ein atsókn verður skrásett, soleiðis at tú veist, um onnur stig skulu takast, um sama konta ger fleiri brot í framtíðini.
         mark_as_sensitive_description_html: Miðlarnir í meldaðu postunum verða merkir sum viðkvæmir, og ein atsókn verður skrásett, soleiðis at tú veist, um onnur stig skulu takast, um sama konta ger fleiri brot í framtíðini.
-        other_description_html: Sí fleiri valmøguleikar at stýra atferðini hjá kontuni og at tillagað samskiftið við meldaðu kontuni.
         resolve_description_html: Eingin atgerð verður tikin móti meldaðu kontuni, eingin atsókn verður skrásett og meldingin verður lukkað.
-        silence_description_html: Kontan verður einans sjónlig hjá teimum, sum longu fylgja henni ella leita eftir henni við hond, og tað minkar nógv um, hvussu langt hon røkkur. Kann altíð angrast. Lukkar allar rapporteringar um hesa kontuna.
-        suspend_description_html: Kontan og alt innihald hjá kontuni gerast óatkomulig og við tíðini strikaði, og tað verður ógjørligt at samvirka við henni. Kann angrast innan 30 dagar. Lukkar allar rapporteringar av hesi kontuni.
-      actions_description_html: Ger av hvør atgerð skal takast fyri at avgreiða hesa meldingina. Revsitiltøk móti meldaðu kontuni føra við sær, at ein teldupostfráboðan verður send teimum, undantikið tá <strong>Ruskpostur</strong> verður valdur.
       actions_description_remote_html: Tak avgerð um hvat skal gerast fyri at avgreiða hesa rapporteringina. Hetta fer einans at ávirka, hvussu <strong>tín</strong> ambætari samskiftir við hesa fjarkontuna og hvussu hann handfer tilfar frá henni.
       actions_no_posts: Hendan fráboðanin hevur ongar viðkomandi postar at strika
       add_to_report: Legg meira afturat meldingini
@@ -677,13 +676,13 @@ fo:
       cancel: Angra
       category: Bólkur
       category_description_html: Orsøkin, at hendan kontan og/ella tilfarið var melda verður fráboðað í samskifti við meldaðu kontuni
+      collections: Søvn (%{count})
       comment:
         none: Eingin
       comment_description_html: 'Fyri at veita fleiri upplýsingar skrivaði %{name}:'
       confirm: Vátta
       confirm_action: Vátta umsjónaratgerð móti @%{acct}
       created_at: Meldað
-      delete_and_resolve: Strika postar
       forwarded: Víðarisent
       forwarded_replies_explanation: Hendan fráboðanin er frá einum fjarbrúkara og er viðvíkjandi tilfari á einum fjarum ambætara. Tað er sent til tín, tí fráboðaða innihaldið er í svari til ein av tínum brúkarum.
       forwarded_to: Víðarisent til %{domain}
@@ -706,12 +705,13 @@ fo:
       report: 'Melding #%{id}'
       reported_account: Meldað konta
       reported_by: Meldað av
+      reported_content: Meldað innihald
       reported_with_application: Fráboðað við umsókn
       resolved: Loyst
       resolved_msg: Melding avgreidd!
       skip_to_actions: Leyp til atgerðir
       status: Støða
-      statuses: Meldað innihald
+      statuses: Postar (%{count})
       statuses_description_html: Tilfarið, sum brotið viðvíkur, fer at vera siterað í samskifti við meldaðu kontuni
       summary:
         action_preambles:
@@ -800,6 +800,7 @@ fo:
         view_devops_description: Gevur brúkarum atgongd til Sidekiq- og pgHero-kunningarbretti
         view_feeds: Vís beinleiðis rásir og evnisrásir
         view_feeds_description: Loyvir brúkarum atgongd til beinleiðis rásir og evnisrásir, óansæð ambætisstillingar
+      requires_2fa: Krevur váttan í tveimum stigum
       title: Leiklutir
     rules:
       add_new: Ger nýggja reglu
@@ -842,10 +843,8 @@ fo:
       discovery:
         follow_recommendations: Tilmæli um at fylgja
         preamble: At fáa áhugavert innihald í ljósmála er avgerandi fyri at nýggir brúkarar, sum kanska ongan kenna á Mastodon, kunnu koma væl umborð. Stýr, hvussu hentleikarnir at uppdaga ymiskt rigga á ambætaranum hjá tær.
-        privacy: Privatlív
         profile_directory: Vangaskrá
         public_timelines: Almennar tíðarlinjur
-        publish_statistics: Legg hagtøl út
         title: Uppdaging
         trends: Rák
         wrapstodon: Wrapstodon
@@ -858,11 +857,6 @@ fo:
           authenticated: Einans váttaðir brúkarar
           disabled: Krev serstakan brúkaraleiklut
           public: Øll
-      landing_page:
-        values:
-          about: Um
-          local_feed: Lokal rás
-          trends: Rák
       registrations:
         moderation_recommandation: Vinarliga tryggja tær, at tú hevur eitt nøktandi og klárt umsjónartoymi, áðreen tú letur upp fyri skrásetingum frá øllum!
         preamble: Stýr, hvør kann stovna eina kontu á tínum ambætara.
@@ -875,7 +869,6 @@ fo:
         warning_hint: Vit mæla til at brúka "Góðkenning kravd fyri tilmelding" uttan so at tú er fullvís/ur í, at umsjónartoymið hjá tær kann handfara ruskpost og óndsinnaðar skrásetingar so hvørt.
       security:
         authorized_fetch: Krev samgildi frá sameindum ambætarum
-        authorized_fetch_hint: At krevja samgildi frá sameindum ambætarum ger strangari útinning av blokkum bæði á brúkara- og ambætara-stigi møguliga. Tó so, kostnaðurin er ein avriksstraffur, minkar um hvussu langt svarini hjá tær røkka og kann viðføra sambæristruplleikar við summar sameindar tænastur. Harafturat forðar hetta ikki teimum, ið miðvíst leggja seg eftir at heinta tínar almennu postar og kontur.
         authorized_fetch_overridden_hint: Í løtuni er ikki møguligt hjá tær at broyta hesa stillingina, tí hon verður ógildað av einum umhvørvisbrigdli.
         federation_authentication: Tvungið sameint samgildi
       title: Ambætarastillingar
@@ -939,50 +932,6 @@ fo:
       appeal_approved: Kært
       appeal_pending: Kæra bíðar eftir avgerð
       appeal_rejected: Kæra vrakað
-    system_checks:
-      database_schema_check:
-        message_html: Dátugrunnaflytingar bíða. Vinarliga koyr flytingarnar fyri at tryggja at skipanin skikkar sær sum hon skal
-      elasticsearch_analysis_index_mismatch:
-        message_html: Elasticsearch indeks greiningar-stillingar eru avoldaðar. Vinarliga koyr <code>tootctl search deploy --only-mapping --only=%{value}</code>
-      elasticsearch_health_red:
-        message_html: Elasticsearch cluster er ósunt (reyð støða), leitimøguleikar eru ikki tøkir
-      elasticsearch_health_yellow:
-        message_html: Elasticsearch cluster er ósunt (gul støða), kanska tú vil kanna, hvør orsøkin er
-      elasticsearch_index_mismatch:
-        message_html: Elasticsearch indeks-mappingar eru avoldaðar. Vinarliga koyr <code>tootctl search deploy --only=%{value}</code>
-      elasticsearch_preset:
-        action: Sí skjalfesting
-        message_html: Elasticsearch cluster'ið hjá tær hevur meira enn eina nodu, men Mastodon er ikki sett upp at brúka tær.
-      elasticsearch_preset_single_node:
-        action: Sí skjalfesting
-        message_html: Elasticsearch cluster'ið hjá tær hevur einans eina nodu, <code>ES_PRESET</code> átt at verið sett til <code>single_node_cluster</code>.
-      elasticsearch_reset_chewy:
-        message_html: Elasticsearch skipanar-indeksið hjá tær er avoldað orsakað av eini broyting í stillingunum. Vinarliga koyr <code>tootctl search deploy --reset-chewy</code> fyri at dagføra tað.
-      elasticsearch_running_check:
-        message_html: Fekk ikki samband við Elasticsearch. Vinarliga kanna eftir, at tað koyrir, ella ger fulltekstaleiting óvirkna
-      elasticsearch_version_check:
-        message_html: 'Elasticsearch útgávan er ikki sambær: %{value}'
-        version_comparison: Elasticsearch %{running_version} koyrir, men %{required_version} er kravd
-      rules_check:
-        action: Stýr ambætarareglum
-        message_html: Tú hevur ikki ásett nakrar ambætarareglur.
-      sidekiq_process_check:
-        message_html: Eingin Sidekiq gongd koyrir fyri %{value} bíðirøðina(r). Vinarliga eftirkanna Sidekiq uppsetingina
-      software_version_check:
-        action: Sí tøkar dagføringar
-        message_html: Ein Mastodon-dagføring er tøk.
-      software_version_critical_check:
-        action: Sí tøkar dagføringar
-        message_html: Ein kritisk Mastodon-dagføring er tøk, vinarliga dagfør sum skjótast.
-      software_version_patch_check:
-        action: Sí tøkar dagføringar
-        message_html: Ein Mastdon-dagføring við feilrættingum er tøk.
-      upload_check_privacy_error:
-        action: Kekka her fyri at fáa fleiri upplýsingar
-        message_html: "<strong>Vevambætarin hjá tær er skeivt uppsettur. Privatlívið hjá brúkarunum hjá tær er í vanda.</strong>"
-      upload_check_privacy_error_object_storage:
-        action: Kekka her fyri at fáa fleiri upplýsingar
-        message_html: "<strong>Objekt-goymslan hjá tær er skeivt uppsett. Privatlívið hjá brúkarunum hjá tær er í vanda.</strong>"
     tags:
       moderation:
         not_trendable: Ikki rákbært
@@ -1057,7 +1006,6 @@ fo:
           one: Deilt av einum persóni seinastu vikuna
           other: Deilt av %{count} persónum seinastu vikuna
         title: Vælumtókt leinki
-        usage_comparison: Deilt %{today} ferð í dag, samanborið við %{yesterday} ferð í gjár
       not_allowed_to_trend: Ikki loyvt at gerast rák
       only_allowed: Einans loyvd
       pending_review: Bíðar eftir eftirkannan
@@ -1102,7 +1050,6 @@ fo:
         trendable: Kann síggjast undir ráki
         trending_rank: 'Rák #%{rank}'
         usable: Kann verða brúkt
-        usage_comparison: Brúkt %{today} ferð í dag, samanborið við %{yesterday} ferð í gjár
         used_by_over_week:
           one: Brúkt av einum brúkara seinastu vikuna
           other: Brúkt av %{count} brúkarum seinastu vikuna
@@ -1130,9 +1077,6 @@ fo:
     warning_presets:
       add_new: Legg afturat
       delete: Strika
-      edit_preset: Rætta ávaringar-undanstilling
-      empty: Tú hevur ikki ásett nakrar ávaringar-undanstillingar enn.
-      title: Undanstillingar fyri ávaring
     webhooks:
       add_new: Legg endapunkt afturat
       delete: Strika
@@ -1203,7 +1147,6 @@ fo:
     animations_and_accessibility: Teknimyndagerð og atkomuligheit
     boosting_preferences: Stimbranarynski
     boosting_preferences_info_html: "<strong>Góð ráð:</strong> Óansæð stillingar, so verður beinan vegin stimbrað, um trýst verður á <kbd>Shift</kbd> + <kbd>klikk</kbd> á %{icon} stimbranar-ímyndina."
-    discovery: Uppdaging
     localization:
       body: Mastodon er umsett av sjálvbodnum.
       guide_link: https://crowdin.com/project/mastodon
@@ -1212,7 +1155,6 @@ fo:
   application_mailer:
     notification_preferences: Broyt teldupostastillingar
     salutation: "%{name}"
-    settings: 'Broyt teldupostastillingar: %{link}'
     unsubscribe: Strika hald
     view: 'Vís:'
     view_profile: Vís vanga
@@ -1350,7 +1292,6 @@ fo:
   deletes:
     challenge_not_passed: Upplýsingin, sum tú las inn, var ikki røtt
     confirm_password: Skriva títt núverandi loyniorð fyri at vátta tín samleika
-    confirm_username: Skriva títt brúkranavn fyri at vátta mannagongdina
     proceed: Strika kontu
     success_msg: Konta tín var strikað
     warning:
@@ -1394,10 +1335,6 @@ fo:
       your_appeal_approved: Kæra tín er góðkend
       your_appeal_pending: Tú hevur kært
       your_appeal_rejected: Kæra tín er vrakað
-  edit_profile:
-    basic_information: Grundleggjandi upplýsingar
-    hint_html: "<strong>Tillaga tað, sum fólk síggja á tínum almenna vanga og við síðna av tínum postum.</strong> Sannlíkindini fyri, at onnur fylgja tær og virka saman við tær eru størri, tá tú hevur fylt út vangan og eina vangamynd."
-    other: Onnur
   emoji_styles:
     auto: Sjálvvirkandi
     native: Upprunalig
@@ -1436,10 +1373,8 @@ fo:
     mutes: Tú doyvir
     storage: Miðlagoymsla
   featured_tags:
-    add_new: Legg afturat
     errors:
       limit: Tú hevur longu varpað loyvda talið av frámerkjum
-    hint_html: "<strong>Hvat eru varpaði frámerki?</strong> Tey verða víst sjónliga á almenna vanga tínum og loyva fólki at kaga gjøgnum tínar almennu postar, sum hava tey frámerkini. Tey eru serliga vælegnaði at fylgja við skapandi arbeiði ella langtíðarverkætlanum."
   filters:
     contexts:
       account: Vangar
@@ -1511,7 +1446,6 @@ fo:
       empty: Tóm CSV fíla
       incompatible_type: Ikki sambærligt við valda innflytingarslagnum
       invalid_csv_file: 'Ógildug CSV-fíla. Error: %{error}'
-      over_rows_processing_limit: hevur fleiri enn %{count} rekkjur
       too_large: Fílan er ov stór
     failures: Brek
     imported: Innflutt
@@ -1632,21 +1566,6 @@ fo:
     failed_sign_in_html: Miseydnað innritanarroynd við %{method} frá %{ip} (%{browser})
     successful_sign_in_html: Eydnað innritan við %{method} frá %{ip} (%{browser})
     title: Samgildissøga
-  mail_subscriptions:
-    unsubscribe:
-      action: Ja, strika hald
-      complete: Hald strikað
-      confirmation_html: Ert tú vís/ur í, at tú vil gevast at móttaka %{type} fyri Mastodon á %{domain} til tína teldupostadressu á %{email}? Tú kanst altíð gera haldið virkið aftur frá tínum <a href="%{settings_path}">teldupostfráboðanarstillingum</a>.
-      emails:
-        notification_emails:
-          favourite: yndisfráboðanarteldupostar
-          follow: fylg fráboðanarteldupostar
-          follow_request: fylg umbønir um teldupost
-          mention: nevn fráboðanarteldupostar
-          reblog: framhevja fráboðanarpostar
-      resubscribe_html: Um tú hevur strikað haldið av misgávum, so kanst tú tekna haldið av nýggjum í tínum <a href="%{settings_path}">teldupostfráboðarstillingum</a>.
-      success_html: Tú fer ikki longur at móttaka %{type} fyri Mastodon á %{domain} til tín teldupost á %{email}.
-      title: Strika hald
   media_attachments:
     validations:
       images_and_video: Kann ikki viðfesta sjónfílu til ein post, sum longu inniheldur myndir
@@ -1669,7 +1588,6 @@ fo:
     incoming_migrations_html: Fyri at flyta frá eini aðrari kontu til hesa, so er fyrst neyðugt at <a href="%{path}">stovna eitt tøkuheiti til kontuna</a>.
     moved_msg: Konta tín verður nú víðaribeind til %{acct} og fylgjarar tínir verða fluttir yvir.
     not_redirecting: Konta tín verður ikki víðaribeind til nakra aðra kontu í løtuni.
-    on_cooldown: Tú hevur nýliga flutt tína kontu. Hesin valmøguleikin verður tøkur aftur um %{count} dagar.
     past_migrations: Eldri flytingar
     proceed_with_move: Flyt fylgjarar
     redirected_msg: Konta tín verður nú víðaribeind til %{acct}.
@@ -1763,7 +1681,6 @@ fo:
     next: Næsta
     older: Eldri
     prev: Fyrra
-    truncate: "&hellip;"
   polls:
     errors:
       already_voted: Tú hevur longu atkvøtt í hesi atkvøðugreiðsluni
@@ -1833,8 +1750,6 @@ fo:
       account: Almennir postar frá @%{acct}
       tag: 'Almennir postar við frámerkinum #%{hashtag}'
   scheduled_statuses:
-    over_daily_limit: Tú er komin at markinum, sum er %{limit} skrálagdir postar, í dag
-    over_total_limit: Tú er komin at markinum, sum er %{limit} skrálagdir postar
     too_soon: dagfesting má vera í framtíðini
   self_destruct:
     lead_html: Tíverri, <strong>%{domain}</strong> er í ferð við at blíva lukkað niður med alla. Um tú hevði eina kontu har, so ber ikki til framhaldandi at brúka hana, men tú kann framvegis biðja um trygdaravrit av tínum dátum.
@@ -1892,7 +1807,6 @@ fo:
     appearance: Útsjónd
     authorized_apps: Góðkendar appir
     back: Aftur til Mastodon
-    delete: Striking av kontu
     development: Menning
     edit_profile: Rætta vanga
     export: Flyt út
@@ -2019,10 +1933,7 @@ fo:
     review_link: Eftirkanna tænastutreytir
     title: Tænastutreytirnar á %{domain} verða broyttar
   themes:
-    contrast: Mastodon (høgur kontrastur)
-    default: Mastodon (myrkt)
-    mastodon-light: Mastodon (ljóst)
-    system: Sjálvvirkandi (brúka vanligt uppsetingareyðkenni)
+    default: Mastodon
   time:
     formats:
       default: "%b %d, %Y, %H:%M"
@@ -2047,6 +1958,8 @@ fo:
     recovery_codes: Tak trygdaravrit av kodum til endurgerð
     recovery_codes_regenerated: Kodur til endurgerð gjørdar av nýggjum
     recovery_instructions_html: Missir tú atgongd til telefonina, so kanst tú brúka eina av kodunum til endurgerð niðanfyri at fáa atgongd aftur til kontu tína. <strong>Goym kodurnar til endurgerð trygt</strong>. Til dømis kanst tú prenta tær og goyma tær saman við øðrum týdningarmiklum skjølum.
+    resume_app_authorization: Tak góðkenning av applikatión uppaftur
+    role_requirement: "%{domain} krevur, at tú setur upp váttan í tveimum stigum áðrenn tú kann brúka Mastodon."
     webauthn: Trygdarlyklar
   user_mailer:
     announcement_published:
@@ -2194,7 +2107,6 @@ fo:
     nickname_hint: Skriva eyknevni á tínum nýggja trygdarlykli
     not_enabled: Tú hevur ikki gjørt WebAuthn virkið enn
     not_supported: Hesin kagin stuðlar ikki uppundir trygdarlyklar
-    otp_required: Fyri at brúka trygdarlyklar er neyðugt at gera váttan í tveimum stigum virkna fyrst.
     registered_on: Skrásett %{date}
   wrapstodon:
     description: Sí hvussu %{name} brúkti Mastodon í ár!

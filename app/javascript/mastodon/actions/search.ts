@@ -2,15 +2,17 @@ import { createAction } from '@reduxjs/toolkit';
 
 import { apiGetSearch } from 'mastodon/api/search';
 import type { ApiSearchType } from 'mastodon/api_types/search';
-import type {
-  RecentSearch,
-  SearchType as RecentSearchType,
-} from 'mastodon/models/search';
+import type { RecentSearch, RecentSearchType } from 'mastodon/models/search';
 import { searchHistory } from 'mastodon/settings';
 import {
   createDataLoadingThunk,
   createAppAsyncThunk,
 } from 'mastodon/store/typed_functions';
+
+import {
+  fetchAccountsForCollectionPreview,
+  importFetchedCollections,
+} from '../reducers/slices/collections';
 
 import { fetchRelationships } from './accounts';
 import { importFetchedAccounts, importFetchedStatuses } from './importer';
@@ -29,7 +31,7 @@ export const submitSearch = createDataLoadingThunk(
       limit: 11,
     });
   },
-  (data, { dispatch }) => {
+  async (data, { dispatch }) => {
     if (data.accounts.length > 0) {
       dispatch(importFetchedAccounts(data.accounts));
       dispatch(fetchRelationships(data.accounts.map((account) => account.id)));
@@ -37,6 +39,11 @@ export const submitSearch = createDataLoadingThunk(
 
     if (data.statuses.length > 0) {
       dispatch(importFetchedStatuses(data.statuses));
+    }
+
+    if (data.collections.length > 0) {
+      dispatch(importFetchedCollections(data.collections));
+      await fetchAccountsForCollectionPreview(data.collections, dispatch);
     }
 
     return data;
@@ -60,7 +67,7 @@ export const expandSearch = createDataLoadingThunk(
       offset,
     });
   },
-  (data, { dispatch }) => {
+  async (data, { dispatch }) => {
     if (data.accounts.length > 0) {
       dispatch(importFetchedAccounts(data.accounts));
       dispatch(fetchRelationships(data.accounts.map((account) => account.id)));
@@ -68,6 +75,11 @@ export const expandSearch = createDataLoadingThunk(
 
     if (data.statuses.length > 0) {
       dispatch(importFetchedStatuses(data.statuses));
+    }
+
+    if (data.collections.length > 0) {
+      dispatch(importFetchedCollections(data.collections));
+      await fetchAccountsForCollectionPreview(data.collections, dispatch);
     }
 
     return data;

@@ -47,7 +47,7 @@ class Links extends PureComponent {
       return (
         <div className='explore__links scrollable scrollable--flex'>
           <div className='empty-column-indicator'>
-            <FormattedMessage id='empty_column.explore_statuses' defaultMessage='Nothing is trending right now. Check back later!' />
+            <FormattedMessage id='empty_column.explore_statuses' defaultMessage='Nothing is trending right now. Check back later!' tagName='span' />
           </div>
         </div>
       );
@@ -57,7 +57,7 @@ class Links extends PureComponent {
       <div className='explore__links scrollable' data-nosnippet>
         {isLoading ? (<LoadingIndicator />) : links.map((link, i) => (
           <Story
-            key={link.get('id')}
+            key={link.get('url')}
             expanded={i === 0}
             lang={link.get('language')}
             url={link.get('url')}

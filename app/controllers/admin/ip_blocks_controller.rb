@@ -2,10 +2,12 @@
 
 module Admin
   class IpBlocksController < BaseController
+    rescue_from IPAddr::InvalidAddressError, with: :invalid_ip_query
+
     def index
       authorize :ip_block, :index?
 
-      @ip_blocks = IpBlock.order(ip: :asc).page(params[:page])
+      @ip_blocks = filter_by_ip(IpBlock.order(ip: :asc).page(params[:page]))
       @form      = Form::IpBlockBatch.new
     end
 
@@ -43,6 +45,10 @@ module Admin
 
     private
 
+    def filter_by_ip(scope)
+      scope.tap { IPAddr.new(params[:ip]) && it.merge!(IpBlock.overlapping_with(params[:ip])) if params[:ip].present? }
+    end
+
     def resource_params
       params
         .expect(ip_block: [:ip, :severity, :comment, :expires_in])
@@ -55,6 +61,10 @@ module Admin
     def form_ip_block_batch_params
       params
         .expect(form_ip_block_batch: [ip_block_ids: []])
+    end
+
+    def invalid_ip_query
+      redirect_to admin_ip_blocks_path, alert: I18n.t('admin.ip_blocks.format_error')
     end
   end
 end

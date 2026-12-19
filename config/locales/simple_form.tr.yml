@@ -4,7 +4,7 @@ tr:
     hints:
       account:
         attribution_domains: Her satırda bir tane. Sahte atıflardan korur.
-        discoverable: Herkese açık gönderileriniz ve profiliniz Mastodon'un çeşitli kısımlarında öne çıkarılabilir veya önerilebilir ve profiliniz başka kullanıcılara önerilebilir.
+        discoverable: Diğer kullanıcılar tarafından oluşturulan koleksiyonlarda yer alabilirsiniz. Siz ve herkese açık paylaşımlarınız, Mastodon'daki diğer keşif deneyimlerinde kullanıcılara önerilebilir.
         display_name: Tam adınız veya kullanıcı adınız.
         fields: Ana sayfanız, zamirleriniz, yaşınız, istediğiniz herhangi bir şey.
         indexable: Herkese açık gönderileriniz Mastodon arama sonuçlarında görünebilir. Gönderilerinizle etkileşen kullanıcılar her halükarda onları arayabilirler.
@@ -16,12 +16,14 @@ tr:
       account_migration:
         acct: Taşımak istediğiniz hesabın kullanıcıadı@alanadını belirtin
       account_warning_preset:
+        action_category: Bu yanıtın hangi denetim eylemi için kullanılacağını seçin. Yanıt birden fazla eylem için geçerliyse "Tüm eylemler" seçeneğini seçin.
         text: Bğlantılar, etiketler ve bahsedenler gibi gönderi sözdizimini kullanabilirsiniz
         title: İsteğe bağlı. Alıcıya görünmez
       admin_account_action:
+        include_rule_violations: E-postada, moderasyon işleminin neden olduğu kural ihlallerinin hangileri olduğu belirtilecektir
         include_statuses: Kullanıcı hangi gönderilerin denetleme eylemi veya uyarısına neden olduğunu görecektir
         send_email_notification: Kullanıcı, hesabına ne olduğuna dair bir açıklama alacak
-        text_html: İsteğe bağlı. Gönderi sözdizimini kullanabilirsiniz. Zamandan kazanmak için <a href="%{path}">uyarı ön-ayarları ekleyebilirsiniz</a>
+        text: İsteğe bağlı. Gönderi sözdizimi kullanabilirsiniz. Hazır yanıtın altında görünecektir
         type_html: "<strong>%{acct}</strong> ile ne yapılacağını seçin"
         types:
           disable: Kullanıcının hesabını kullanmasını engelle ama içeriklerini silme veya gizleme.
@@ -29,7 +31,8 @@ tr:
           sensitive: Bu kullanıcının tüm medya eklerini hassas olarak işaretlemeye zorla.
           silence: Kullanıcının herkese açık şekilde gönderimde bulunmasını engelle, gönderilerini ve bildirimlerini onları takip etmeyen kişilerden gizle. Bu hesaba yönelik tüm bildirimleri kapatır.
           suspend: Bu hesaptan herhangi bir etkileşimi engelle ve içeriğini sil. 30 gün içerisinde geri alınabilir. Bu hesaba yönelik tüm bildirimleri kapatır.
-        warning_preset_id: İsteğe bağlı. Hazır ayarın sonuna hala özel metin ekleyebilirsiniz
+        warning_preset: İsteğe bağlı. Hazır ayarın sonuna hala özel metin ekleyebilirsiniz
+        warning_preset_explanation: Henüz kaydedilmiş hazır yanıtınız yok. Hazır yanıtlar, raporlarınızda kaydedip tekrar kullanabileceğiniz mesajlardır.
       announcement:
         all_day: İşaretlendiğinde, yalnızca zaman aralığındaki tarihler görüntülenir
         ends_at: İsteğe bağlı. Duyuru, bu tarihte otomatik olarak yayından kaldırılacak
@@ -61,12 +64,11 @@ tr:
         setting_default_quote_policy_private: Mastodon'da sadece takipçilere yönelik gönderiler başkaları tarafından alıntılanamaz.
         setting_default_quote_policy_unlisted: İnsanlar sizden alıntı yaptığında, onların gönderileri de trend zaman tünellerinden gizlenecektir.
         setting_default_sensitive: Hassas medya varsayılan olarak gizlidir ve bir tıklama ile gösterilebilir
-        setting_display_media_default: Hassas olarak işaretlenmiş medyayı gizle
-        setting_display_media_hide_all: Medyayı her zaman gizle
-        setting_display_media_show_all: Medyayı her zaman göster
+        setting_display_media_default: Hassas olarak işaretlenmiş medya öğelerini göstermeden önce uyarı ver
+        setting_display_media_hide_all: Tüm medya öğelerini göstermeden önce uyarı ver
+        setting_display_media_show_all: Hassas olarak işaretlenmiş medya dahil olmak üzere tüm medyayı uyarı vermeden göster
         setting_emoji_style: Emojiler nasıl görüntülensin. "Otomatik" seçeneği yerel emojileri kullanmaya çalışır, ancak eski tarayıcılar için Twemoji'yi kullanır.
         setting_quick_boosting_html: Etkinleştirildiğinde, %{boost_icon} Öne Çıkar simgesine tıklandığında, öne çıkar/alıntı açılır menüsünü görüntüleme yerine hemen öne çıkarma işlemi gerçekleştirilir. Alıntı işlevi %{options_icon} (Seçenekler) menüsüne taşınır.
-        setting_system_scrollbars_ui: Yalnızca Safari ve Chrome tabanlı masaüstü tarayıcılar için geçerlidir
         setting_use_blurhash: Gradyenler gizli görsellerin renklerine dayanır, ancak detayları gizler
         setting_use_pending_items: Akışı otomatik olarak kaydırmak yerine, zaman çizelgesi güncellemelerini tek bir tıklamayla gizleyin
         username: Harfleri, sayıları veya alt çizgi kullanabilirsiniz
@@ -92,12 +94,16 @@ tr:
         closed_registrations_message: Kayıt olma kapalıyken görüntülenir
         content_cache_retention_period: Diğer sunuculardaki (öne çıkarma ve yanıtlar da dahil olmak üzere) tüm gönderiler belirlenen gün sonunda, yerel bir kullanıcının etkileşimine bakılmadan, silinecektir. Yerel bir kullanıcının yerimlerine veya favorilerine eklediği gönderiler de dahildir. Farklı sunuculardaki kullanıcılar arasındaki özel bahsetmeler de kaybolacak ve geri getirilmeleri mümkün olmayacaktır. Bu ayarın kullanımı özel amaçlı sunucular içindir ve genel amaçlı kullanımda etkinleştirildiğinde kullanıcı beklentilerini karşılamayabilir.
         custom_css: Mastodon'un web sürümüne özel biçimler uygulayabilirsiniz.
+        custom_robots_html: <a href="%{path}">Sözdizimi</a>
+        email_footer_text: Yalnızca haber bülteni e-postalarının altbilgisinde görünen isteğe bağlı metin.
         favicon: WEBP, PNG, GIF veya JPG. Varsayılan Mastodon simgesini isteğe bağlı bir simgeyle değiştirir.
         landing_page: Yeni ziyaretçilerin sunucunuza ilk geldiklerinde görecekleri sayfayı seçer. "Öne çıkanlar" seçeneğini seçerseniz, Keşif Ayarlarında öne çıkanların etkinleştirilmesi gerekir. "Yerel akış" seçeneğini seçerseniz, Keşif Ayarlarında "Yerel gönderileri içeren canlı akışlara erişim" seçeneğinin "Herkes" olarak ayarlanması gerekir.
         mascot: Gelişmiş web arayüzündeki illüstrasyonu geçersiz kılar.
         media_cache_retention_period: Uzak kullanıcıların gönderilerindeki ortam dosyaları sunucunuzda önbelleklenir. Pozitif bir değer verildiğinde, ortam dosyaları belirlenen gün sonunda silinecektir. Eğer ortam dosyaları silindikten sonra istenirse, kaynak içerik hala mevcutsa, tekrar indirilecektir. Bağlantı önizleme kartlarının üçüncü parti siteleri yoklamasına ilişkin kısıtlamalar nedeniyle, bu değeri en azından 14 gün olarak ayarlamanız önerilir, yoksa bağlantı önizleme kartları bu süreden önce isteğe bağlı olarak güncellenmeyecektir.
         min_age: Kullanıcılardan kayıt olurken doğum tarihlerini doğrulamaları istenecektir
+        override_robots: İyi davranış gösteren botlar için erişim kurallarını özelleştirmenize olanak tanır
         peers_api_enabled: Bu sunucunun fediverse'te karşılaştığı alan adlarının bir listesi. İlgili sunucuyla birleştirme mi yapıyorsunuz yoksa sunucunuz sadece onu biliyor mu hakkında bir bilgi burada yok. Bu blgi genel olarak federasyın hakkında istatistik toplamak isteyen hizmetler tarafından kullanılıyor.
+        postpone_confirmation_emails: Bu ayar etkinleştirildiğinde, onay bekleyen hesaplar için onay e-postaları ancak söz konusu hesaplar onaylandıktan sonra gönderilir. Bu durum, kullanıcılar için daha olumsuz bir kayıt deneyimi yaratabilir, çünkü kullanıcılar e-postayı aldıktan sonra yine de e-posta adreslerini zamanında onaylamaları gerekecek, ancak e-postanın ne zaman gönderileceği konusunda artık kontrol sahibi olmayacaklardır. Ayrıca, Mastodon onaylanmadan önce geçersiz e-posta adresine sahip bekleyen hesapları filtreleyemeyeceği için bu durum denetçilerin iş yükünü artırabilir.
         profile_directory: Profil dizini keşfedilebilir olmayı kabul eden tüm kullanıcıları listeler.
         require_invite_text: Kayıt olmak elle doğrulama gerektiriyorsa, "Neden katılmak istiyorsunuz?" metin girdisini isteğe bağlı yerine zorunlu yapın
         site_contact_email: İnsanlar yasal konular veya destek hakkında bilgi edinmek için size nasıl ulaşabilir.
@@ -109,6 +115,7 @@ tr:
         status_page_url: İnsanların bir kesinti halinde sunucunun durumunu görebilecekleri bir sayfanın URL'si
         theme: Giriş yapmamış ziyaretçilerin ve yeni kullanıcıların gördüğü tema.
         thumbnail: Sunucu bilginizin yanında gösterilen yaklaşık 2:1'lik görüntü.
+        thumbnail_description: Görme engelli kişilerin resmin içeriğini anlamasına yardımcı olacak bir açıklama.
         trendable_by_default: Öne çıkan içeriğin elle incelenmesini atla. Tekil öğeler sonrada öne çıkanlardan kaldırılabilir.
         trends: Öne çıkanlar, sunucunuzda ilgi toplayan gönderileri, etiketleri ve haber yazılarını gösterir.
         wrapstodon: Yerel kullanıcılara, yıl boyunca Mastodon kullanımlarının eğlenceli bir özetini oluşturma imkanı sunun. Bu özellik, her yıl 10 Aralık ile 31 Aralık tarihleri arasında kullanılabilir ve yıl içinde en az bir adet Halka Açık veya Sessiz Halka Açık gönderi paylaşan ve en az bir hashtag kullanan kullanıcılara sunulur.
@@ -127,6 +134,13 @@ tr:
           sign_up_block: Yeni kayıtlar mümkün olmayacaktır
           sign_up_requires_approval: Yeni kayıt onayınızı gerektirir
         severity: Bu IP'den gelen isteklere ne olacağını seçin
+      relay:
+        acct: kullaniciadi@alanadi biçiminde.
+        direction: Aktarıcıya nasıl katılmak istersiniz
+        directions:
+          bidirectional: Aktarıcıya yayın yap ve aktarıcının diğer üyelerinden gelen içeriği kabul et
+          broadcast: Sadece aktarıcıya yayın yap
+        requires_opt_in: Sadece açıkça bu aktarıcıya katılmış kullanıcılar için aktarıcıya içerik gönder
       rule:
         hint: İsteğe bağlı. Kural hakkında daha fazla ayrıntı verin
         text: Bu sunucu üzerindeki kullanıcılar için bir kural veya gereksinimi tanımlayın. Kuralı kısa ve yalın tutmaya çalışın
@@ -134,6 +148,7 @@ tr:
         otp: 'Telefonunuzdaki two-factor kodunuzu giriniz veya kurtarma kodlarınızdan birini giriniz:'
         webauthn: Bir USB anahtarıysa, taktığınızdan ve gerekirse üzerine tıkladığınızdan emin olun.
       settings:
+        email_subscriptions: Devre dışı bırakma işlemi mevcut aboneleri korur ancak e-posta gönderimini durdurur.
         indexable: Profil sayfanız Google, Bing ve diğerlerindeki arama sonuçlarında görüntülenebilir.
         show_application: Ne olursa olsun gönderinizi yayınlayan uygulamayı her zaman görebileceksiniz.
       tag:
@@ -147,23 +162,25 @@ tr:
         arbitration_address: Yukarıdaki fiziksel adresle aynı olabilir, veya e-posta kullanıyorsanız "N/A".
         arbitration_website: Web formu olabilir, veya e-posta kullanıyorsanız "N/A".
         choice_of_law: Her türlü iddiayı yönetecek olan iç maddi yasalara ilişkin şehir, bölge, eyalet veya ülke.
-        dmca_address: ABD operatörleri için DMCA Atanmış Temsilci Dizininde kayıtlı adresi kullanın. Doğrudan taleple Posta Kutusu kullanımı mümkündür, Telif Hakkı Ofisine e-posta göndermek için DMCA Atanmış Temsilci Posta Kutusu Feragat Talebini kullanın ve eylemleriniz nedeniyle intikam veya cezalandırılmaktan çekinen ve herkese açık ev adresini kullanmamak için Posta Kutusu kullanması gereken ev tabanlı bir içerik moderatörü olduğunuzu açıklayın.
+        dmca_address: ABD operatörleri için DMCA Atanmış Temsilci Dizininde kayıtlı adresi kullanın. Doğrudan taleple Posta Kutusu kullanımı mümkündür, Telif Hakkı Ofisine e-posta göndermek için DMCA Atanmış Temsilci Posta Kutusu Feragat Talebini kullanın ve eylemleriniz nedeniyle intikam veya cezalandırılmaktan çekinen ve herkese açık ev adresini kullanmamak için Posta Kutusu kullanması gereken ev tabanlı bir içerik denetçisi olduğunuzu açıklayın.
         dmca_email: Yukarıdaki "Yasal bildirimler için e-posta adresi" için kullanılan e-posta ile aynı olabilir.
         domain: Sağladığınız çevrimiçi hizmetin benzersiz tanımlaması.
         jurisdiction: Faturaları ödeyen kişinin yaşadığı ülkeyi listeleyin. Bir şirket veya başka bir kuruluş ise, kurulduğu ülkeyi ve uygun şekilde şehri, bölgeyi, yöreyi veya eyaleti listeleyin.
         min_age: Tabi olduğunuz yasaların gerektirdiği yaştan düşük olmamalıdır.
       user:
-        chosen_languages: İşaretlendiğinde, yalnızca seçilen dillerdeki gönderiler genel zaman çizelgelerinde görüntülenir
+        chosen_languages: Bu seçenek seçilirse genel zaman akışlarında yalnızca seçilen dillerdeki gönderiler gösterilir. Bu ayar, Ana Sayfa zaman akışınızı ve listelerinizi etkilemez.
         date_of_birth:
           one: "%{domain} kullanmak için en az %{count} yaşında olduğunuzdan emin olmalıyız. Bu bilgiyi saklamıyoruz."
           other: "%{domain} kullanmak için en az %{count} yaşında olduğunuzdan emin olmalıyız. Bu bilgiyi saklamıyoruz."
         role: Rol, kullanıcıların sahip olduğu izinleri denetler.
       user_role:
+        collection_limit: Bu role sahip tek bir kullanıcının oluşturabileceği Koleksiyon sayısını sınırlar. Bu sayıyı azalttığınızda, halihazırda bu sınıra ulaşmış olan kullanıcıların mevcut Koleksiyonlarını kaybetmeyeceklerini lütfen unutmayın. Ancak bu kullanıcılar yeni Koleksiyonlar oluşturamayacaklardır.
         color: Arayüz boyunca rol için kullanılacak olan renk, hex biçiminde RGB
         highlighted: Bu rolü herkese açık hale getirir
         name: Rolün, eğer rozet olarak görüntülenmesi ayarlandıysa kullanılacak herkese açık ismi
         permissions_as_keys: Bu role sahip kullanıcıların şunlara erişimi var...
         position: Belirli durumlarda çatışmayı çözmek için daha yüksek rol belirleyicidir. Bazı eylemler ancak daha düşük öncelikteki rollere uygulanabilir
+        require_2fa: Bu role sahip kullanıcıların Mastodon'u kullanmak için iki aşamalı kimlik doğrulama ayarlamaları gerekecektir
       username_block:
         allow_with_approval: Kayıt işlemini tamamen engellemek yerine, eşleşen kayıtlar onayınızı gerektirecektir
         comparison: Kısmi eşleşmeleri engellerken lütfen Scunthorpe Problemini aklınızda bulundurun
@@ -175,7 +192,7 @@ tr:
     labels:
       account:
         attribution_domains: Size atıf verebilecek websiteleri
-        discoverable: Profil ve gönderileri keşif algoritmalarında kullan
+        discoverable: Beni keşif deneyimlerinde öne çıkar
         fields:
           name: Etiket
           value: İçerik
@@ -183,24 +200,28 @@ tr:
         show_collections: Takipleri ve takipçileri profilde göster
         unlocked: Yeni takipçileri otomatik olarak kabul et
       account_alias:
-        acct: Eski hesabın tanıtıcısı
+        acct: Eski hesabın kullanıcı kimliği
       account_migration:
-        acct: Yeni hesabın tanıtıcısı
+        acct: Yeni hesabın kullanıcı kimliği
       account_warning_preset:
-        text: Ön ayarlı metin
+        action_category: Denetim eylemi ata
+        text: Yanıt metni
         title: Başlık
       admin_account_action:
+        canned_response_back_link: hazır yanıtları yönet
+        include_rule_violatins: Bildirilen kural ihlallerini dahil et
         include_statuses: Bildirilen gönderileri e-postaya dahil et
         send_email_notification: Kullanıcıyı e-posta ile bilgilendir
-        text: Özel uyarı
+        text: Özel yanıt
         type: Eylem
         types:
+          all_actions: Tüm eylemler
           disable: Dondur
           none: Hiç birşey
           sensitive: Hassas
           silence: Sınırla
           suspend: Hesap verilerini askıya alın ve geri alınamaz şekilde silin
-        warning_preset_id: Bir uyarı ön ayarı kullan
+        warning_preset_id: Hazır Yanıt
       announcement:
         all_day: Tüm gün etkinliği
         ends_at: Etkinliğin sonu
@@ -223,6 +244,7 @@ tr:
         email: E-posta adresi
         expires_in: Bitiş tarihi
         fields: Profil meta verisi
+        filter_action: Eylemi filtrele
         header: Kapak resmi
         honeypot: "%{label} (doldurmayın)"
         inbox_url: Aktarıcı gelen kutusunun URL'si
@@ -230,7 +252,7 @@ tr:
         locale: Arayüz dili
         max_uses: Maksimum kullanım sayısı
         new_password: Yeni parola
-        note: Kişisel bilgiler
+        note: Biyografi
         otp_attempt: İki adımlı doğrulama kodu
         password: Parola
         phrase: Anahtar kelime veya kelime öbeği
@@ -252,21 +274,26 @@ tr:
         setting_display_media_default: Varsayılan
         setting_display_media_hide_all: Tümünü gizle
         setting_display_media_show_all: Tümünü göster
+        setting_display_own_boosts: Ana akışımda kendi paylaşımlarımı göster
+        setting_display_own_posts: Ana akışımda kendi gönderilerimi göster
         setting_emoji_style: Emoji stili
         setting_expand_spoilers: İçerik uyarılarıyla işaretli gönderileri her zaman genişlet
         setting_hide_network: Sosyal grafiğini gizle
         setting_missing_alt_text_modal: Alternatif metni olmayan bir medya göndermeden önce beni uyar
         setting_quick_boosting: Hızlı öne çıkarmayı etkinleştir
         setting_reduce_motion: Animasyonlarda hareketi azalt
+        setting_show_stats_in_feed: Akışlarda etkileşim istatistiklerini göster
+        setting_split_default_privacy_discoverable: Gönderilerimin genel akışta ve arama sonuçlarında görünür olmasını sağla
         setting_system_font_ui: Sistemin varsayılan yazı tipini kullan
         setting_system_scrollbars_ui: Sistemin varsayılan kaydırma çubuğunu kullan
         setting_theme: Site teması
-        setting_trends: Bugünün gündemini göster
+        setting_theme_color: Tema rengi
         setting_unfollow_modal: Birini takip etmeden önce onay iletişim kutusu göster
         setting_use_blurhash: Gizli medya için renkli gradyanlar göster
         setting_use_pending_items: Yavaş mod
         severity: Önem derecesi
         sign_in_token_attempt: Güvenlik kodu
+        sign_in_token_resend: Güvenlik kodunu tekrar gönder
         title: Başlık
         type: İçeri aktarma türü
         username: Kullanıcı adı
@@ -289,6 +316,8 @@ tr:
         closed_registrations_message: Kayıt olma mevcut değilken gösterilen özel ileti
         content_cache_retention_period: Uzak içerik saklama süresi
         custom_css: Özel CSS
+        custom_robots: Özel robots.txt
+        email_footer_text: Ek altbilgi metni
         favicon: Yer imi simgesi
         landing_page: Yeni ziyaretçiler için giriş sayfası
         local_live_feed_access: Yerel gönderileri ön plana çıkaran canlı akışlara erişim
@@ -296,7 +325,9 @@ tr:
         mascot: Özel maskot (eski)
         media_cache_retention_period: Medya önbelleği saklama süresi
         min_age: Azami yaş gereksinimi
+        override_robots: Varsayılan robots.txt'yi geçersiz kıl
         peers_api_enabled: API'de keşfedilen sunucuların listesini yayınla
+        postpone_confirmation_emails: Onaylandıktan sonra onay e-postalarını ertele
         profile_directory: Profil dizinini etkinleştir
         registrations_mode: Kim kaydolabilir
         remote_live_feed_access: Uzaktan gönderileri ön plana çıkaran canlı akışlara erişim
@@ -313,9 +344,13 @@ tr:
         status_page_url: Durum sayfası URL'si
         theme: Öntanımlı tema
         thumbnail: Sunucu küçük resmi
+        thumbnail_description: Küçük resim alternatif metni
         trendable_by_default: Ön incelemesiz öne çıkanlara izin ver
         trends: Öne çıkanları etkinleştir
-        wrapstodon: Wrapstodonu Etkinleştir
+        wrapstodon: Wrapstodon'u Etkinleştir
+      form_email_subscriptions_confirmation:
+        agreement_email_volume: Bu özelliği etkinleştirmenin sunucudan gönderilen e-posta sayısını önemli ölçüde artırabileceğini ve ortaya çıkabilecek tüm masraflardan tamamen kendimin sorumlu olduğunu anlıyorum.
+        agreement_privacy_and_terms: Gizlilik Politikası ve Hizmet Şartları'nı güncelledim.
       interactions:
         must_be_follower: Takipçim olmayan kişilerden gelen bildirimleri engelle
         must_be_following: Takip etmediğim kişilerden gelen bildirimleri engelle
@@ -333,12 +368,14 @@ tr:
           sign_up_requires_approval: Kayıtları sınırla
         severity: Kural
       notification_emails:
-        appeal: Birisi, bir moderatör kararına itiraz ediyor
+        appeal: Birisi, bir denetçi kararına itiraz ediyor
         digest: Özet e-postaları gönder
+        end_of_support: Mastodon’un mevcut sürümünün destek süresi sona ermek üzere
         favourite: Birisi gönderinizi beğendi
         follow: Biri seni takip etti
         follow_request: Biri seni takip etmek istedi
         mention: Birisi senden bahsetti
+        moderation_suggestions: Otomatik denetim önerileri mevcut
         pending_account: Yeni hesabın incelenmesi gerekiyor
         quote: Birisi senden alıntı yaptı
         reblog: Birisi gönderini boostladı
@@ -350,10 +387,18 @@ tr:
           none: Güncellemeleri hiç bir zaman bildirme (önerilmiyor)
           patch: Yama güncellemelerini bildir
         trending_tag: Yeni eğilimin gözden geçmesi gerekiyor
+      relay:
+        acct: Aktarıcının adı
+        direction: Katılım düzeyi
+        directions:
+          bidirectional: Çift yönlü
+          broadcast: Sadece yayın
+        requires_opt_in: Kullanıcılar katılsın
       rule:
         hint: Ek bilgi
         text: Kural
       settings:
+        email_subscriptions: E-posta aboneliklerini etkinleştir
         indexable: Arama motorları profil sayfasını içersin
         show_application: Gönderiyi hangi uygulamadan gönderdiğiniz görüntülensin
       tag:
@@ -382,11 +427,13 @@ tr:
         role: Rol
         time_zone: Zaman dilimi
       user_role:
+        collection_limit: Bir kullanıcının sahip olabileceği maksimum Koleksiyon sayısı
         color: Rozet rengi
         highlighted: Rolü kullanıcıların profilinde rozet olarak görüntüle
         name: Ad
         permissions_as_keys: İzinler
         position: Öncelik
+        require_2fa: İki aşamalı kimlik doğrulama gerektir
       username_block:
         allow_with_approval: Onay ile kayıtlara izin ver
         comparison: Karşılaştırma yöntemi

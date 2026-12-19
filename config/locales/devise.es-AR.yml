@@ -21,7 +21,6 @@ es-AR:
     mailer:
       confirmation_instructions:
         action: Verificar dirección de correo electrónico
-        action_with_app: Confirmar y volver a %{app}
         explanation: Te creaste una cuenta en %{host} con esta dirección de correo electrónico. Estás a un clic de activarla. Si vos no te creaste ninguna cuenta acá, por favor, simplemente ignorá este mensaje.
         explanation_when_pending: Pediste una invitación para %{host} con esta dirección de correo electrónico. Una vez que confirmés esta dirección de correo, revisaremos tu pedido. Podés iniciar sesión para cambiar tus detalles o eliminar tu cuenta, pero no vas a poder acceder a la mayoría de las funciones hasta que no se apruebe tu cuenta. Si tu pedido es rechazado, se eliminarán tus datos, por lo que no vas a necesitar hacer nada en especial. Si vos no pediste ninguna cuenta acá, por favor, simplemente ignorá este mensaje.
         extra_html: Por favor, también leé <a href="%{terms_path}">las reglas del servidor</a> y <a href="%{policy_path}">nuestros términos del servicio</a>.
@@ -49,7 +48,7 @@ es-AR:
         subject: 'Mastodon: instrucciones para cambiar la contraseña'
         title: Cambiar contraseña
       two_factor_disabled:
-        explanation: Ahora es posible iniciar sesión utilizando sólo la dirección de correo electrónico y la contraseña.
+        explanation: Ahora es posible iniciar sesión utilizando solo la dirección de correo electrónico y la contraseña.
         subject: 'Mastodon: autenticación de dos factores, deshabilitada'
         subtitle: Se deshabilitó la autenticación de dos factores para tu cuenta.
         title: 2FA deshabilitada
@@ -76,7 +75,7 @@ es-AR:
           title: Se eliminó una de tus llaves de seguridad
       webauthn_disabled:
         explanation: Se deshabilitó la autenticación con claves de seguridad para tu cuenta.
-        extra: Ahora es posible iniciar sesión utilizando sólo la clave numérica ("token") generada por la aplicación TOTP emparejada.
+        extra: Ahora es posible iniciar sesión utilizando solo la clave numérica ("token") generada por la aplicación TOTP emparejada.
         subject: 'Mastodon: autenticación con llaves de seguridad, deshabilitada'
         title: Llaves de seguridad deshabilitadas
       webauthn_enabled:

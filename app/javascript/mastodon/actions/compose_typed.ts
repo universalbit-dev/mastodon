@@ -3,23 +3,35 @@ import { defineMessages } from 'react-intl';
 import { createAction } from '@reduxjs/toolkit';
 import type { List as ImmutableList, Map as ImmutableMap } from 'immutable';
 
-import { apiUpdateMedia } from 'mastodon/api/compose';
-import { apiGetSearch } from 'mastodon/api/search';
-import type { ApiMediaAttachmentJSON } from 'mastodon/api_types/media_attachments';
-import type { MediaAttachment } from 'mastodon/models/media_attachment';
+import { apiUpdateMedia } from '@/mastodon/api/compose';
+import { apiGetSearch } from '@/mastodon/api/search';
+import type { ApiMediaAttachmentJSON } from '@/mastodon/api_types/media_attachments';
+import type { ApiQuotePolicy } from '@/mastodon/api_types/quotes';
+import type { MediaAttachment } from '@/mastodon/models/media_attachment';
+import type {
+  MediaAttachmentShape,
+  Status,
+  StatusVisibility,
+} from '@/mastodon/models/status';
+import type { RootState } from '@/mastodon/store';
 import {
   createDataLoadingThunk,
   createAppThunk,
-} from 'mastodon/store/typed_functions';
+} from '@/mastodon/store/typed_functions';
 
-import type { ApiQuotePolicy } from '../api_types/quotes';
-import type { Status, StatusVisibility } from '../models/status';
-import type { RootState } from '../store';
+import { selectComposerIsChanged } from '../reducers/slices/composer';
 
 import { showAlert } from './alerts';
-import { changeCompose, focusCompose } from './compose';
+import {
+  changeCompose,
+  focusCompose,
+  replyCompose,
+  uploadCompose,
+} from './compose';
 import { importFetchedStatuses } from './importer';
 import { openModal } from './modal';
+
+export const PRIVATE_QUOTE_MODAL_ID = 'quote/private_notify';
 
 const messages = defineMessages({
   quoteErrorEdit: {
@@ -49,7 +61,7 @@ const messages = defineMessages({
 });
 
 type SimulatedMediaAttachmentJSON = ApiMediaAttachmentJSON & {
-  unattached?: boolean;
+  attached?: boolean;
 };
 
 const simulateModifiedApiResponse = (
@@ -58,16 +70,20 @@ const simulateModifiedApiResponse = (
 ): SimulatedMediaAttachmentJSON => {
   const [x, y] = (params.focus ?? '').split(',');
 
+  const jsMedia = media.toJS() as MediaAttachmentShape;
+
   const data = {
-    ...media.toJS(),
+    ...jsMedia,
     ...params,
     meta: {
+      ...jsMedia.meta,
       focus: {
         x: parseFloat(x ?? '0'),
         y: parseFloat(y ?? '0'),
       },
     },
-  } as unknown as SimulatedMediaAttachmentJSON;
+    attached: true,
+  } as SimulatedMediaAttachmentJSON;
 
   return data;
 };
@@ -137,11 +153,46 @@ export const changeUploadCompose = createDataLoadingThunk(
   (media: SimulatedMediaAttachmentJSON) => {
     return {
       media,
-      attached: typeof media.unattached !== 'undefined' && !media.unattached,
+      attached: typeof media.attached !== 'undefined' && media.attached,
     };
   },
   {
     useLoadingBar: false,
+  },
+);
+
+export const rearrangeComposeAttachments = createAction<string[]>(
+  'compose/rearrangeAttachments',
+);
+
+export const replyComposeById = createAppThunk(
+  (
+    { statusId, force = false }: { statusId?: string; force?: boolean },
+    { dispatch, getState },
+  ) => {
+    if (!statusId) {
+      return;
+    }
+
+    let status = getState().statuses.get(statusId);
+    if (!status) {
+      return;
+    }
+
+    const touched = selectComposerIsChanged(getState());
+    if (touched && !force) {
+      dispatch(
+        openModal({ modalType: 'CONFIRM_REPLY', modalProps: { statusId } }),
+      );
+      return;
+    }
+
+    // Set the account as the reducer doesn't check the plain account field for ID.
+    const account = getState().accounts.get(status.get('account') as string);
+    if (account) {
+      status = status.set('account', account);
+    }
+    dispatch(replyCompose(status));
   },
 );
 
@@ -154,17 +205,20 @@ export const quoteCompose = createAppThunk(
 );
 
 export const quoteComposeByStatus = createAppThunk(
-  (status: Status, { dispatch, getState }) => {
+  (
+    { status, force = false }: { status: Status; force?: boolean },
+    { dispatch, getState },
+  ) => {
     const state = getState();
     const composeState = state.compose;
     const mediaAttachments = composeState.get('media_attachments');
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-    const wasQuietPostHintModalDismissed: boolean =
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
-      state.settings.getIn(
-        ['dismissed_banners', 'quote/quiet_post_hint'],
-        false,
-      );
+
+    const wasQuietPostHintModalDismissed = !!state.settings.getIn(
+      ['dismissed_banners', 'quote/quiet_post_hint'],
+      false,
+    );
+
+    const statusId = status.get('id') as string;
 
     if (composeState.get('id')) {
       dispatch(showAlert({ message: messages.quoteErrorEdit }));
@@ -198,6 +252,13 @@ export const quoteComposeByStatus = createAppThunk(
           modalProps: { status },
         }),
       );
+    } else if (composeState.get('in_reply_to') && statusId && !force) {
+      dispatch(
+        openModal({
+          modalType: 'COMPOSER_ADD_QUOTE',
+          modalProps: { statusId },
+        }),
+      );
     } else {
       dispatch(quoteCompose(status));
     }
@@ -205,10 +266,13 @@ export const quoteComposeByStatus = createAppThunk(
 );
 
 export const quoteComposeById = createAppThunk(
-  (statusId: string, { dispatch, getState }) => {
+  (
+    { statusId, force = false }: { statusId: string; force?: boolean },
+    { dispatch, getState },
+  ) => {
     const status = getState().statuses.get(statusId);
     if (status) {
-      dispatch(quoteComposeByStatus(status));
+      dispatch(quoteComposeByStatus({ status, force }));
     }
   },
 );
@@ -252,7 +316,9 @@ export const pasteLinkCompose = createDataLoadingThunk(
         data.statuses[0].quote_approval?.current_user ?? 'denied',
       )
     ) {
-      dispatch(quoteComposeById(data.statuses[0].id));
+      dispatch(
+        quoteComposeById({ statusId: data.statuses[0].id, force: true }),
+      );
     }
   },
   {
@@ -272,4 +338,55 @@ export const quoteComposeCancel = createAction('compose/quoteComposeCancel');
 
 export const setComposeQuotePolicy = createAction<ApiQuotePolicy>(
   'compose/setQuotePolicy',
+);
+
+export const setDragUploadEnabled = createAction<boolean>(
+  'compose/setDragUploadEnabled',
+);
+
+export const addPollOption = createAppThunk(
+  'compose/addPollOption',
+  (_arg, { getState }) => ({
+    maxOptions:
+      getState().server.server.item?.configuration.polls.max_options ?? 4,
+  }),
+);
+
+export const updatePollOption = createAppThunk(
+  'compose/updatePollOption',
+  (
+    arg: {
+      index: number;
+      text: string;
+    },
+    { getState },
+  ) => {
+    return {
+      ...arg,
+      maxOptions:
+        getState().server.server.item?.configuration.polls.max_options ?? 4,
+    };
+  },
+);
+
+export const deletePollOption = createAction<{ index: number }>(
+  'compose/deletePollOption',
+);
+
+const urlLikeRegex = /^https?:\/\/[^\s]+\/[^\s]+$/i;
+
+export const processPasteOrDrop = createAppThunk(
+  (transfer: DataTransfer, { dispatch }) => {
+    if (transfer.files.length === 1) {
+      dispatch(uploadCompose(transfer.files));
+    } else if (transfer.files.length === 0) {
+      const data = transfer.getData('text/plain');
+      if (!urlLikeRegex.exec(data)) return;
+
+      try {
+        const url = new URL(data).toString();
+        void dispatch(pasteLinkCompose({ url }));
+      } catch {}
+    }
+  },
 );

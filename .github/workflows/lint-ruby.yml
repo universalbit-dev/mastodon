@@ -1,0 +1,49 @@
+name: Ruby Linting
+on:
+  merge_group:
+  push:
+    branches:
+      - 'main'
+      - 'stable-*'
+    paths: &paths
+      - '.github/workflows/lint-ruby.yml'
+      - '.haml-lint*.yml'
+      - '.rubocop*.yml'
+      - '.ruby-version'
+      - '**/*.haml'
+      - '**/*.rake'
+      - '**/*.rb'
+      - 'bin/brakeman'
+      - 'bin/haml-lint'
+      - 'bin/rubocop'
+      - 'Gemfile*'
+
+  pull_request:
+    paths: *paths
+
+jobs:
+  lint:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+
+    env:
+      BUNDLE_ONLY: development
+
+    steps:
+      - name: Clone repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          bundler-cache: true
+
+      - parallel:
+          - name: Run rubocop
+            run: bin/rubocop --format github
+
+          - name: Run brakeman
+            run: bin/brakeman
+
+          - name: Run haml-lint
+            run: bin/haml-lint --reporter github

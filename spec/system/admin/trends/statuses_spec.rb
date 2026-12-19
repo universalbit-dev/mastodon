@@ -17,7 +17,7 @@ RSpec.describe 'Admin::Trends::Statuses' do
         click_on button_for_allow
 
         expect(page)
-          .to have_content(selection_error_text)
+          .to have_text(selection_error_text)
       end
     end
 
@@ -75,7 +75,7 @@ RSpec.describe 'Admin::Trends::Statuses' do
 
     def check_item
       within '.batch-table__row' do
-        find('input[type=checkbox]').check
+        find_field(type: 'checkbox').check
       end
     end
 

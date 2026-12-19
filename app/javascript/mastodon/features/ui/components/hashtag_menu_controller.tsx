@@ -4,18 +4,22 @@ import { useIntl, defineMessages } from 'react-intl';
 
 import { useLocation } from 'react-router-dom';
 
-import Overlay from 'react-overlays/Overlay';
-import type {
-  OffsetValue,
-  UsePopperOptions,
-} from 'react-overlays/esm/usePopper';
-
+import { useHashtag } from '@/mastodon/hooks/useHashtag';
 import { DropdownMenu } from 'mastodon/components/dropdown_menu';
+import { Popover } from 'mastodon/components/popover';
 import { useIdentity } from 'mastodon/identity_context';
 import type { MenuItem } from 'mastodon/models/dropdown_menu';
 import { useAppSelector } from 'mastodon/store';
 
 const messages = defineMessages({
+  follow: {
+    id: 'hashtag.follow',
+    defaultMessage: 'Follow hashtag',
+  },
+  unfollow: {
+    id: 'hashtag.unfollow',
+    defaultMessage: 'Unfollow hashtag',
+  },
   browseHashtag: {
     id: 'hashtag.browse',
     defaultMessage: 'Browse posts in #{hashtag}',
@@ -26,9 +30,6 @@ const messages = defineMessages({
   },
   muteHashtag: { id: 'hashtag.mute', defaultMessage: 'Mute #{hashtag}' },
 });
-
-const offset = [5, 5] as OffsetValue;
-const popperConfig = { strategy: 'fixed' } as UsePopperOptions;
 
 const isHashtagLink = (
   element: HTMLAnchorElement | null,
@@ -53,6 +54,8 @@ export const HashtagMenuController: React.FC = () => {
   const [target, setTarget] = useState<TargetParams | null>(null);
   const { element = null, accountId, hashtag } = target ?? {};
   const open = !!element;
+
+  const { tag, toggleFollow } = useHashtag(hashtag);
 
   const account = useAppSelector((state) =>
     accountId ? state.accounts.get(accountId) : undefined,
@@ -101,26 +104,41 @@ export const HashtagMenuController: React.FC = () => {
   }, []);
 
   const menu = useMemo(() => {
-    const arr: MenuItem[] = [
+    if (!tag) {
+      return [];
+    }
+
+    const arr: MenuItem[] = signedIn
+      ? [
+          {
+            text: intl.formatMessage(
+              tag.following ? messages.unfollow : messages.follow,
+            ),
+            action: toggleFollow,
+          },
+        ]
+      : [];
+
+    arr.push(
       {
         text: intl.formatMessage(messages.browseHashtag, {
-          hashtag,
+          hashtag: tag.name,
         }),
-        to: `/tags/${hashtag}`,
+        to: `/tags/${encodeURIComponent(tag.name)}`,
       },
       {
         text: intl.formatMessage(messages.browseHashtagFromAccount, {
           hashtag,
           name: account?.username,
         }),
-        to: `/@${account?.acct}/tagged/${hashtag}`,
+        to: `/@${account?.acct}/tagged/${encodeURIComponent(tag.name)}`,
       },
-    ];
+    );
 
     if (signedIn) {
       arr.push(null, {
         text: intl.formatMessage(messages.muteHashtag, {
-          hashtag,
+          hashtag: tag.name,
         }),
         href: '/filters',
         dangerous: true,
@@ -128,37 +146,26 @@ export const HashtagMenuController: React.FC = () => {
     }
 
     return arr;
-  }, [intl, hashtag, account, signedIn]);
+  }, [tag, intl, toggleFollow, hashtag, account, signedIn]);
 
   if (!open) {
     return null;
   }
 
   return (
-    <Overlay
-      show={open}
-      offset={offset}
-      placement='bottom'
-      flip
-      target={element}
-      popperConfig={popperConfig}
-    >
-      {({ props, arrowProps, placement }) => (
-        <div {...props}>
-          <div className={`dropdown-animation dropdown-menu ${placement}`}>
-            <div
-              className={`dropdown-menu__arrow ${placement}`}
-              {...arrowProps}
-            />
-
-            <DropdownMenu
-              items={menu}
-              onClose={handleClose}
-              openedViaKeyboard={false}
-            />
-          </div>
+    <Popover isOpen offset={5} reference={element} onClose={handleClose}>
+      {({ props, placement }) => (
+        <div
+          {...props}
+          className={`dropdown-animation dropdown-menu ${placement}`}
+        >
+          <DropdownMenu
+            items={menu}
+            onClose={handleClose}
+            openedViaKeyboard={false}
+          />
         </div>
       )}
-    </Overlay>
+    </Popover>
   );
 };

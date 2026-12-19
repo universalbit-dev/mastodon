@@ -20,11 +20,17 @@ RSpec.describe ActivityPub::Activity::Delete do
   let(:object_json) { ActivityPub::TagManager.instance.uri_for(status) }
 
   describe '#perform' do
-    subject { described_class.new(json, sender) }
+    subject { described_class.new(json, sender, forwardable_json: json) }
 
-    it 'deletes sender\'s status' do
-      subject.perform
-      expect(Status.find_by(id: status.id)).to be_nil
+    it 'deletes sender\'s status and calls the forwarder' do
+      forwarder_double = instance_double(ActivityPub::Forwarder, forwardable?: true, forward!: nil)
+      allow(ActivityPub::Forwarder).to receive(:new).and_return(forwarder_double)
+
+      expect { subject.perform }
+        .to change { Status.find_by(id: status.id) }.to(nil)
+
+      expect(ActivityPub::Forwarder).to have_received(:new).with(sender, json, status)
+      expect(forwarder_double).to have_received(:forward!)
     end
 
     context 'when the status has been reblogged' do
@@ -117,6 +123,29 @@ RSpec.describe ActivityPub::Activity::Delete do
       it 'revokes the authorization' do
         expect { subject.perform }
           .to change { quote.reload.state }.to('revoked')
+      end
+    end
+
+    context 'with a FeatureAuthorization' do
+      let(:recipient) { Fabricate(:account) }
+      let(:approval_uri) { 'https://example.com/authorizations/1' }
+      let(:collection) { Fabricate(:collection, account: recipient) }
+      let!(:collection_item) { Fabricate(:collection_item, collection:, account: sender, state: :accepted, approval_uri:) }
+      let(:json) do
+        {
+          'id' => 'https://example.com/accepts/1',
+          'type' => 'Delete',
+          'actor' => sender.uri,
+          'to' => ActivityPub::TagManager.instance.uri_for(recipient),
+          'object' => approval_uri,
+        }
+      end
+
+      it 'revokes the collection item and federates a `Delete` activity' do
+        subject.perform
+
+        expect(collection_item.reload).to be_revoked
+        expect(ActivityPub::CollectionRawDistributionWorker).to have_enqueued_sidekiq_job
       end
     end
   end

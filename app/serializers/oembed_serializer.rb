@@ -30,7 +30,7 @@ class OEmbedSerializer < ActiveModel::Serializer
       margin-top: 16px;
     CSS
     div_view: <<~CSS.squish,
-      font-weight: 500;
+      font-weight: bold;
     CSS
   }.freeze
 
@@ -52,7 +52,7 @@ class OEmbedSerializer < ActiveModel::Serializer
   end
 
   def author_name
-    object.account.display_name.presence || object.account.username
+    object.account.display_name_or_username
   end
 
   def author_url

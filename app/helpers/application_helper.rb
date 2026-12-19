@@ -34,11 +34,11 @@ module ApplicationHelper
     Setting.registrations_mode == 'none'
   end
 
-  def available_sign_up_path
+  def available_sign_up_url
     if closed_registrations? || omniauth_only?
-      'https://joinmastodon.org/#getting-started'
+      'https://joinmastodon.org/'
     else
-      ENV.fetch('SSO_ACCOUNT_SIGN_UP', new_user_registration_path)
+      ENV.fetch('SSO_ACCOUNT_SIGN_UP', new_user_registration_url)
     end
   end
 
@@ -89,12 +89,6 @@ module ApplicationHelper
     Rails.env.production? ? site_title : "#{site_title} (Dev)"
   end
 
-  def page_color_scheme
-    return content_for(:force_color_scheme) if content_for(:force_color_scheme)
-
-    color_scheme
-  end
-
   def label_for_scope(scope)
     safe_join [
       tag.samp(scope, class: { 'scope-danger' => SessionActivation::DEFAULT_SCOPES.include?(scope.to_s) }),
@@ -133,6 +127,25 @@ module ApplicationHelper
     )
   end
 
+  def phosphor_icon(icon, attributes = {})
+    whitespace = attributes.delete(:whitespace) { true }
+    safe_join(
+      [
+        inline_svg_tag(
+          "regular/#{icon}.svg",
+          attributes.reverse_merge(aria_hidden: true).merge(
+            class: ['icon', "phosphor-#{icon}"].concat(attributes[:class].to_s.split)
+          )
+        ),
+        whitespace ? ' ' : '',
+      ]
+    )
+  end
+
+  def emptyphaunt
+    inline_svg_tag 'elephant_ui.svg'
+  end
+
   def check_icon
     inline_svg_tag 'check.svg'
   end
@@ -159,13 +172,16 @@ module ApplicationHelper
     tag.meta(content: content, property: property)
   end
 
-  def html_attributes
+  def html_attributes(theme: nil)
+    theme ||= current_theme
+
     base = {
       lang: I18n.locale,
       class: html_classes,
       'data-contrast': contrast.parameterize,
       'data-color-scheme': page_color_scheme.parameterize,
-    }
+      'data-theme-color': page_theme_color(theme)&.parameterize,
+    }.compact
 
     base[:'data-system-theme'] = 'true' if page_color_scheme == 'auto'
 
@@ -236,9 +252,8 @@ module ApplicationHelper
     state_params[:owner] = Account.local.without_suspended.without_internal.first if single_user_mode?
 
     json = ActiveModelSerializers::SerializableResource.new(InitialStatePresenter.new(state_params), serializer: InitialStateSerializer).to_json
-    # rubocop:disable Rails/OutputSafety
+    # rubocop:disable-next Rails/OutputSafety
     content_tag(:script, json_escape(json).html_safe, id: 'initial-state', type: 'application/json')
-    # rubocop:enable Rails/OutputSafety
   end
 
   def grouped_scopes(scopes)

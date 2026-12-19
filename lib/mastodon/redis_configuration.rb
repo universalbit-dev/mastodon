@@ -17,15 +17,15 @@ class Mastodon::RedisConfiguration
 
   def cache
     @cache ||= setup_config(prefix: 'CACHE_')
-               .merge({
-                 namespace: 'cache',
-                 expires_in: 10.minutes,
-                 connect_timeout: 5,
-                 pool: {
-                   size: Sidekiq.server? ? Sidekiq.default_configuration[:concurrency] : Integer(ENV['MAX_THREADS'] || 5),
-                   timeout: 5,
-                 },
-               })
+      .merge({
+        namespace: 'cache',
+        expires_in: 10.minutes,
+        connect_timeout: 5,
+        pool: {
+          size: Sidekiq.server? ? Sidekiq.default_configuration[:concurrency] : Integer(ENV['MAX_THREADS'] || 5),
+          timeout: 5,
+        },
+      })
   end
 
   private
@@ -85,8 +85,8 @@ class Mastodon::RedisConfiguration
     return nil if host.blank?
 
     Addressable::URI.parse("redis://#{host}:#{port}/#{db}").tap do |uri|
-      uri.user = user if user.present?
-      uri.password = password if password.present?
+      uri.user = Addressable::URI.encode_component(user, Addressable::URI::CharacterClasses::UNRESERVED) if user.present?
+      uri.password = Addressable::URI.encode_component(password, Addressable::URI::CharacterClasses::UNRESERVED) if password.present?
     end.normalize.to_str
   end
 

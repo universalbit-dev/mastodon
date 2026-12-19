@@ -36,10 +36,10 @@ RSpec.describe Mastodon::CLI::Accounts do
 
     shared_examples 'a new user with given email address and username' do
       it 'creates user and accounts from options and displays success message' do
-        allow(SecureRandom).to receive(:hex).and_return('test_password')
+        allow(SecureRandom).to receive(:hex).and_return('0abcdef0')
 
         expect { subject }
-          .to output_results('OK', 'New password: test_password')
+          .to output_results('OK', 'New password: 0abcdef0')
         expect(user_from_options).to be_present
         expect(account_from_options).to be_present
       end
@@ -193,6 +193,20 @@ RSpec.describe Mastodon::CLI::Accounts do
           end
 
           it_behaves_like 'a new user with given email address and username'
+        end
+
+        context "when account's user is not present and account was previously deleted" do
+          let(:options) { { email: 'tootctl@example.com', reattach: true } }
+
+          before do
+            Fabricate(:account, username: 'tootctl_username', user: nil, requested_deletion_at: 10.days.ago)
+          end
+
+          it 'removes requested deletion timestamp' do
+            expect { subject }
+              .to output_results('OK')
+              .and change { Account.find_local('tootctl_username').requested_deletion_at }.to(nil)
+          end
         end
       end
     end
@@ -363,7 +377,7 @@ RSpec.describe Mastodon::CLI::Accounts do
 
         let(:user) { Fabricate(:user, password: original_password) }
         let(:original_password) { 'foobar12345' }
-        let(:new_password) { 'new_password12345' }
+        let(:new_password) { '0abcdef0' }
 
         it 'returns a new password for the user' do
           allow(SecureRandom).to receive(:hex).and_return(new_password)
@@ -374,7 +388,7 @@ RSpec.describe Mastodon::CLI::Accounts do
             .to output_results(new_password)
 
           expect(user).to have_received(:change_password!).with(new_password)
-          expect(user.reload).to_not be_external_or_valid_password(original_password)
+          expect(user.reload).to_not be_valid_password(original_password)
         end
       end
 
@@ -386,6 +400,30 @@ RSpec.describe Mastodon::CLI::Accounts do
           expect { subject }
             .to output_results('OK')
             .and change { user.reload.otp_required_for_login }.from(true).to(false)
+        end
+      end
+
+      context 'with --disable-sign-in-token option' do
+        let(:user) { Fabricate(:user, current_sign_in_at: 8.months.ago) }
+        let(:options) { { disable_sign_in_token: true } }
+
+        it 'disables the sign in token for the user' do
+          expect { subject }
+            .to output_results('OK')
+            .and change { user.reload.suspicious_inactive_sign_in? }.from(true).to(false)
+        end
+      end
+
+      context 'with --enable-sign-in-token option' do
+        let(:user) { Fabricate(:user, current_sign_in_at: 8.months.ago) }
+        let(:options) { { enable_sign_in_token: true } }
+
+        before { user.disable_sign_in_token! }
+
+        it 'enables the sign in token for the user' do
+          expect { subject }
+            .to output_results('OK')
+            .and change { user.reload.suspicious_inactive_sign_in? }.from(false).to(true)
         end
       end
 
@@ -644,25 +682,6 @@ RSpec.describe Mastodon::CLI::Accounts do
         expect(unfollow_service).to have_received(:call).with(follower_chris, target_account).once
         expect(unfollow_service).to have_received(:call).with(follower_rambo, target_account).once
         expect(unfollow_service).to have_received(:call).with(follower_ana, target_account).once
-      end
-    end
-  end
-
-  describe '#fix_duplicates' do
-    let(:action) { :fix_duplicates }
-    let(:service_double) { instance_double(ActivityPub::FetchRemoteAccountService, call: nil) }
-    let(:uri) { 'https://host.example/same/value' }
-
-    context 'when there are duplicate URI accounts' do
-      before do
-        Fabricate.times(2, :account, domain: 'host.example', uri: uri)
-        allow(ActivityPub::FetchRemoteAccountService).to receive(:new).and_return(service_double)
-      end
-
-      it 'finds the duplicates and calls fetch remote account service' do
-        expect { subject }
-          .to output_results('Duplicates found')
-        expect(service_double).to have_received(:call).with(uri)
       end
     end
   end
@@ -951,15 +970,15 @@ RSpec.describe Mastodon::CLI::Accounts do
       let(:arguments) { [account.username] }
 
       it 'correctly rotates keys for the specified account' do
-        old_private_key = account.private_key
-        old_public_key = account.public_key
+        old_private_key = account.keypair.private_key
+        old_public_key = account.keypair.public_key
 
         expect { subject }
           .to output_results('OK')
         account.reload
 
-        expect(account.private_key).to_not eq(old_private_key)
-        expect(account.public_key).to_not eq(old_public_key)
+        expect(account.keypair.private_key).to_not eq(old_private_key)
+        expect(account.keypair.public_key).to_not eq(old_public_key)
       end
 
       it 'broadcasts the new keys for the specified account' do
@@ -986,15 +1005,15 @@ RSpec.describe Mastodon::CLI::Accounts do
       let(:options) { { all: true } }
 
       it 'correctly rotates keys for all local accounts' do
-        old_private_keys = accounts.map(&:private_key)
-        old_public_keys = accounts.map(&:public_key)
+        old_private_keys = accounts.map { |account| account.keypair.private_key }
+        old_public_keys = accounts.map { |account| account.keypair.public_key }
 
         expect { subject }
           .to output_results('rotated')
         accounts.each(&:reload)
 
-        expect(accounts.map(&:private_key)).to_not eq(old_private_keys)
-        expect(accounts.map(&:public_key)).to_not eq(old_public_keys)
+        expect(accounts.map { |account| account.keypair.private_key }).to_not eq(old_private_keys)
+        expect(accounts.map { |account| account.keypair.public_key }).to_not eq(old_public_keys)
       end
 
       it 'broadcasts the new keys for each account' do
@@ -1006,107 +1025,6 @@ RSpec.describe Mastodon::CLI::Accounts do
         accounts.each do |account|
           expect(ActivityPub::UpdateDistributionWorker).to have_received(:perform_in).with(anything, account.id, anything).once
         end
-      end
-    end
-  end
-
-  describe '#merge' do
-    let(:action) { :merge }
-
-    shared_examples 'an account not found' do |acct|
-      it 'exits with an error message indicating that there is no such account' do
-        expect { subject }
-          .to raise_error(Thor::Error, "No such account (#{acct})")
-      end
-    end
-
-    context 'when "from_account" is not found' do
-      let(:to_account) { Fabricate(:account, domain: 'example.com') }
-      let(:arguments)  { ['non_existent_username@domain.com', "#{to_account.username}@#{to_account.domain}"] }
-
-      it_behaves_like 'an account not found', 'non_existent_username@domain.com'
-    end
-
-    context 'when "from_account" is a local account' do
-      let(:from_account) { Fabricate(:account, domain: nil, username: 'bob') }
-      let(:to_account)   { Fabricate(:account, domain: 'example.com') }
-      let(:arguments)    { [from_account.username, "#{to_account.username}@#{to_account.domain}"] }
-
-      it_behaves_like 'an account not found', 'bob'
-    end
-
-    context 'when "to_account" is not found' do
-      let(:from_account) { Fabricate(:account, domain: 'example.com') }
-      let(:arguments)    { ["#{from_account.username}@#{from_account.domain}", 'non_existent_username'] }
-
-      it_behaves_like 'an account not found', 'non_existent_username'
-    end
-
-    context 'when "to_account" is local' do
-      let(:from_account) { Fabricate(:account, domain: 'example.com') }
-      let(:to_account)   { Fabricate(:account, domain: nil, username: 'bob') }
-      let(:arguments) do
-        ["#{from_account.username}@#{from_account.domain}", "#{to_account.username}@#{to_account.domain}"]
-      end
-
-      it_behaves_like 'an account not found', 'bob@'
-    end
-
-    context 'when "from_account" and "to_account" public keys do not match' do
-      let(:from_account) { instance_double(Account, username: 'bob', domain: 'example1.com', local?: false, public_key: 'from_account') }
-      let(:to_account)   { instance_double(Account, username: 'bob', domain: 'example2.com', local?: false, public_key: 'to_account') }
-      let(:arguments) do
-        ["#{from_account.username}@#{from_account.domain}", "#{to_account.username}@#{to_account.domain}"]
-      end
-
-      before do
-        allow(Account).to receive(:find_remote).with(from_account.username, from_account.domain).and_return(from_account)
-        allow(Account).to receive(:find_remote).with(to_account.username, to_account.domain).and_return(to_account)
-      end
-
-      it 'exits with an error message indicating that the accounts do not have the same pub key' do
-        expect { subject }
-          .to raise_error(Thor::Error, "Accounts don't have the same public key, might not be duplicates!\nOverride with --force\n")
-      end
-
-      context 'with --force option' do
-        let(:options) { { force: true } }
-
-        before do
-          allow(to_account).to receive(:merge_with!)
-          allow(from_account).to receive(:destroy)
-        end
-
-        it 'merges `from_account` into `to_account` and deletes `from_account`' do
-          expect { subject }
-            .to output_results('OK')
-
-          expect(to_account).to have_received(:merge_with!).with(from_account).once
-          expect(from_account).to have_received(:destroy).once
-        end
-      end
-    end
-
-    context 'when "from_account" and "to_account" public keys match' do
-      let(:from_account) { instance_double(Account, username: 'bob', domain: 'example1.com', local?: false, public_key: 'pub_key') }
-      let(:to_account)   { instance_double(Account, username: 'bob', domain: 'example2.com', local?: false, public_key: 'pub_key') }
-      let(:arguments) do
-        ["#{from_account.username}@#{from_account.domain}", "#{to_account.username}@#{to_account.domain}"]
-      end
-
-      before do
-        allow(Account).to receive(:find_remote).with(from_account.username, from_account.domain).and_return(from_account)
-        allow(Account).to receive(:find_remote).with(to_account.username, to_account.domain).and_return(to_account)
-        allow(to_account).to receive(:merge_with!)
-        allow(from_account).to receive(:destroy)
-      end
-
-      it 'merges "from_account" into "to_account" and deletes from_account' do
-        expect { subject }
-          .to output_results('OK')
-
-        expect(to_account).to have_received(:merge_with!).with(from_account).once
-        expect(from_account).to have_received(:destroy)
       end
     end
   end

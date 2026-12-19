@@ -4,20 +4,9 @@ class FetchLinkCardService < BaseService
   include Redisable
   include Lockable
 
-  URL_PATTERN = %r{
-    (#{Twitter::TwitterText::Regex[:valid_url_preceding_chars]})                                                                #   $1 preceding chars
-    (                                                                                                                           #   $2 URL
-      (https?://)                                                                                                               #   $3 Protocol (required)
-      (#{Twitter::TwitterText::Regex[:valid_domain]})                                                                           #   $4 Domain(s)
-      (?::(#{Twitter::TwitterText::Regex[:valid_port_number]}))?                                                                #   $5 Port number (optional)
-      (/#{Twitter::TwitterText::Regex[:valid_url_path]}*)?                                                                      #   $6 URL Path and anchor
-      (\?#{Twitter::TwitterText::Regex[:valid_url_query_chars]}*#{Twitter::TwitterText::Regex[:valid_url_query_ending_chars]})? #   $7 Query String
-    )
-  }iox
-
-  def call(status)
+  def call(status, original_url = nil)
     @status       = status
-    @original_url = parse_urls
+    @original_url = original_url || parse_urls
 
     return if @original_url.nil? || @status.with_preview_card? || @status.with_media? || @status.quote.present?
 
@@ -78,7 +67,12 @@ class FetchLinkCardService < BaseService
 
   def parse_urls
     urls = if @status.local?
-             @status.text.scan(URL_PATTERN).map { |array| Addressable::URI.parse(array[1]).normalize }
+             # extract_entities_with_indices runs the URL match alongside
+             # the mention match and resolves overlap, so something like
+             # "@bob@example.com" yields a mention, not a URL.
+             Extractor.extract_entities_with_indices(@status.text).filter_map do |entity|
+               Addressable::URI.parse(entity[:url]).normalize if entity[:url]
+             end
            else
              document = Nokogiri::HTML5(@status.text)
              links = document.css('a')
@@ -159,7 +153,14 @@ class FetchLinkCardService < BaseService
 
     @card = PreviewCard.find_or_initialize_by(url: link_details_extractor.canonical_url) if link_details_extractor.canonical_url != @card.url
     @card.assign_attributes(link_details_extractor.to_preview_card_attributes)
-    @card.author_account = linked_account if linked_account&.can_be_attributed_from?(domain) || provider&.trendable?
+
+    if linked_account.present?
+      # There is an overlap in the two conditions when `provider` is trendable. This is on purpose to give users
+      # a heads-up before we remove the `provider&.trendable?` condition.
+      @card.author_account = linked_account if linked_account.can_be_attributed_from?(domain) || provider&.trendable?
+      @card.unverified_author_account = linked_account if linked_account.local? && !linked_account.can_be_attributed_from?(domain)
+    end
+
     @card.save_with_optional_image! unless @card.title.blank? && @card.html.blank?
   end
 end

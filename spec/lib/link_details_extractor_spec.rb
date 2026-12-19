@@ -279,12 +279,47 @@ RSpec.describe LinkDetailsExtractor do
         </html>
       HTML
 
-      it 'gives correct author_name' do
-        expect(subject.author_name).to eq 'Author 1'
+      it 'gives correct author_name and provider_name' do
+        expect(subject)
+          .to have_attributes(
+            author_name: 'Author 1',
+            provider_name: 'Pet News'
+          )
       end
+    end
 
-      it 'gives provider_name' do
-        expect(subject.provider_name).to eq 'Pet News'
+    context 'with headline and description as language tagged strings' do
+      let(:ld_json) do
+        {
+          '@context' => 'https://schema.org',
+          '@type' => 'NewsArticle',
+          'headline' => {
+            '@value' => 'Title in English',
+            '@language' => 'en',
+          },
+          'description' => {
+            '@value' => 'Text in English.',
+            '@language' => 'en',
+          },
+        }.to_json
+      end
+      let(:html) { <<~HTML }
+        <!doctype html>
+        <html>
+        <body>
+          <script type="application/ld+json">
+            #{ld_json}
+          </script>
+        </body>
+        </html>
+      HTML
+
+      it 'gives correct title and description' do
+        expect(subject)
+          .to have_attributes(
+            title: 'Title in English',
+            description: 'Text in English.'
+          )
       end
     end
   end
